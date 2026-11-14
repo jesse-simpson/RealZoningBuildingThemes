@@ -228,5 +228,18 @@
   "Options.TogglePanel": "Ouvrir ou fermer le panneau des zones",
   "Options.TogglePanelDesc": "Raccourci clavier du panneau des zones. Effacez-le pour désactiver le raccourci.",
   "Options.ResetHotkey": "Réinitialiser le raccourci",
-  "Options.ResetHotkeyDesc": "Rétablit le raccourci Maj+Z."
+  "Options.ResetHotkeyDesc": "Rétablit le raccourci Maj+Z.",
+  "Rules.Front": "Retrait avant",
+  "Rules.FrontTip": "Du bord avant de la parcelle à la partie la plus proche du bâtiment ; porches, perrons et auvents comptent. Toute combinaison possible.",
+  "Front.buildto": "À l'alignement",
+  "Front.buildtoTip": "Sur le trottoir : moins de 1 m",
+  "Front.shallow": "Faible",
+  "Front.shallowTip": "Petite cour avant ou perron : de 1 à 5 m",
+  "Front.deep": "Profond",
+  "Front.deepTip": "Pelouse avant : 5 m ou plus",
+  "Why.Front": "Retrait avant de {m} m",
+  "List.PacksTip": "N'afficher que les bâtiments des zones, packs d'assets et assets personnalisés choisis",
+  "List.PacksNone": "Sources personnalisées",
+  "List.PacksSome": "{n} sources personnalisées",
+  "List.PacksClear": "Effacer"
 }

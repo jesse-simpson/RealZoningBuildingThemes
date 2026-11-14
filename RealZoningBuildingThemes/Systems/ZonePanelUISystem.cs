@@ -313,7 +313,8 @@ namespace RealZoningBuildingThemes.Systems
         /// <summary>
         /// The index as compact rows: [name, use, theme, packs, level, lotWidth, lotDepth, height,
         /// setback (null without model data; can be negative when the model overhangs the lot), parking (0/1), signature (0/1), thumbnail,
-        /// zone type (Find It's, plus lowrent), origin (game/pack/custom), custom source, Paradox Mods id]. Thumbnails usually share one
+        /// zone type (Find It's, plus lowrent), origin (game/pack/custom), custom source, Paradox Mods id,
+        /// front setback (null without model data; negative when the model overhangs the lot's front)]. Thumbnails usually share one
         /// pattern around the prefab name; then "thumb" holds that pattern with {0} for the name and
         /// the per-row thumbnail is left empty.
         /// </summary>
@@ -359,6 +360,7 @@ namespace RealZoningBuildingThemes.Systems
                     b.Origin,
                     b.Source,
                     b.ModId,
+                    b.FrontSetback.HasValue ? (object)Math.Round(b.FrontSetback.Value, 2) : null,
                 });
             }
 

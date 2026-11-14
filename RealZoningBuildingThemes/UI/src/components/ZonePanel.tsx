@@ -267,7 +267,7 @@ const ZoneWorkspace = ({ entry, draft, buildings, installed, sources, onChange, 
             <RulesEditor zone={draft} installed={installed} sources={sources} onChange={onChange} />
           </Scrollable>
         </div>
-        <BuildingList zone={draft} buildings={buildings} installed={installed} onChange={onChange} />
+        <BuildingList zone={draft} buildings={buildings} installed={installed} sources={sources} onChange={onChange} />
       </div>
 
       {changes > 0 ? (

@@ -59,6 +59,18 @@ namespace RealZoningBuildingThemes.Zones
 
         [JsonProperty("maxSetback", NullValueHandling = NullValueHandling.Ignore)] public float? MaxSetback;
 
+        /// <summary>
+        /// Allowed front setback classes, from the lot's front edge to the model's furthest-forward
+        /// point (porches, stoops and awnings count), any combination: "buildto" (under 1 m),
+        /// "shallow" (1 to 5 m), "deep" (5 m and over). Empty means any.
+        /// </summary>
+        [JsonProperty("fronts")] public List<string> Fronts = new List<string>();
+
+        /// <summary>Exact front setback range in metres; overrides the classes when set.</summary>
+        [JsonProperty("minFront", NullValueHandling = NullValueHandling.Ignore)] public float? MinFront;
+
+        [JsonProperty("maxFront", NullValueHandling = NullValueHandling.Ignore)] public float? MaxFront;
+
         /// <summary>"any", "onlot" (driveways, lots or garages) or "none".</summary>
         [JsonProperty("parking")] public string Parking = "any";
 
@@ -180,6 +192,7 @@ namespace RealZoningBuildingThemes.Zones
 
             z.Setback = null;
             z.Setbacks = z.Setbacks.Where(c => c == "attached" || c == "narrow" || c == "detached").Distinct().ToList();
+            z.Fronts = (z.Fronts ?? new List<string>()).Where(c => c == "buildto" || c == "shallow" || c == "deep").Distinct().ToList();
             z.Parking = string.IsNullOrEmpty(z.Parking) ? "any" : z.Parking;
             z.Retired |= z.Deleted; // a deleted zone is always out of the toolbar
             foreach (var use in z.Uses.Where(u => !UseKeys.Contains(u)))
@@ -329,28 +342,31 @@ namespace RealZoningBuildingThemes.Zones
             }
         }
 
+        /// <summary>
+        /// The zones a new install starts with (written only when there is no zones.json yet, so
+        /// existing libraries are never changed). Each mixes every theme and region pack of its
+        /// uses; players narrow them in the panel.
+        /// </summary>
         private static ZoneLibraryFile StarterLibrary()
         {
+            ZoneDefinition Zone(string id, string name, params string[] uses)
+            {
+                var zone = new ZoneDefinition { Id = id, Name = name };
+                zone.Uses.AddRange(uses);
+                return zone;
+            }
+
             return new ZoneLibraryFile
             {
                 Zones = new List<ZoneDefinition>
                 {
-                    // Keeps the Phase 2 test zone (same prefab name), so painted cells survive.
-                    new ZoneDefinition
-                    {
-                        Id = "TestRowhouses", Name = "Test: Rowhouses",
-                        Uses = { "rrow" }, Themes = { "EU", "NA", "USNE", "UK" },
-                    },
-                    new ZoneDefinition
-                    {
-                        Id = "StreetcarSuburb", Name = "Streetcar Suburb",
-                        Uses = { "rlow", "rrow" }, Themes = { "NA", "USNE" }, MaxHeight = 14f,
-                    },
-                    new ZoneDefinition
-                    {
-                        Id = "MainStreetMixed", Name = "Main Street Mixed",
-                        Uses = { "rmix", "clow" }, Setbacks = { "attached" }, MaxHeight = 20f,
-                    },
+                    Zone("ResidentialLow", "Residential Low", "rlow"),
+                    Zone("Rowhomes", "Rowhomes", "rrow"),
+                    Zone("ResidentialMedium", "Residential Medium", "rmed"),
+                    Zone("MixedUse", "Mixed Use", "rmix"),
+                    Zone("CommercialLow", "Commercial Low", "clow"),
+                    Zone("CommercialOfficeHigh", "Commercial/Office High", "chigh", "ohigh"),
+                    Zone("IndustrialOfficeLow", "Industrial/Office Low", "iman", "iware", "olow"),
                 },
             };
         }

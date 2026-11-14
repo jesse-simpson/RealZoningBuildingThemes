@@ -228,5 +228,18 @@
   "Options.TogglePanel": "Abrir ou fechar o painel de zonas",
   "Options.TogglePanelDesc": "Atalho de teclado do painel de zonas. Apague-o para desativar o atalho.",
   "Options.ResetHotkey": "Redefinir atalho",
-  "Options.ResetHotkeyDesc": "Volta o atalho para Shift+Z."
+  "Options.ResetHotkeyDesc": "Volta o atalho para Shift+Z.",
+  "Rules.Front": "Recuo frontal",
+  "Rules.FrontTip": "Da borda frontal do lote até a parte mais próxima do edifício; varandas, escadas e toldos contam. Qualquer combinação.",
+  "Front.buildto": "No alinhamento",
+  "Front.buildtoTip": "Na calçada: menos de 1 m",
+  "Front.shallow": "Raso",
+  "Front.shallowTip": "Pequeno jardim frontal ou escada: de 1 a 5 m",
+  "Front.deep": "Profundo",
+  "Front.deepTip": "Gramado frontal: 5 m ou mais",
+  "Why.Front": "Recuo frontal de {m} m",
+  "List.PacksTip": "Mostrar só edifícios das zonas, pacotes de assets e assets personalizados escolhidos",
+  "List.PacksNone": "Fontes personalizadas",
+  "List.PacksSome": "{n} fontes personalizadas",
+  "List.PacksClear": "Limpar"
 }

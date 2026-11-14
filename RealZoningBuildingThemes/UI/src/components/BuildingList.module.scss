@@ -303,3 +303,56 @@
     background-color: var(--hoverColor);
   }
 }
+
+// Custom source filter beside the theme toggles
+
+.packToggle {
+  margin-left: 8rem;
+  max-width: 260rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.packToggleOn {
+  background-color: var(--accentColorNormal);
+}
+
+.packList {
+  margin: 2rem 0 6rem 0;
+}
+
+.packListTop {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.packSearch {
+  flex: 1;
+}
+
+.packClear {
+  margin: 0 0 6rem 8rem;
+  padding: 4rem 10rem;
+  border-width: 0;
+  border-radius: 4rem;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: var(--textColor);
+  font-family: var(--fontFamily);
+  font-size: var(--fontSizeS);
+
+  &:hover {
+    background-color: var(--hoverColor);
+  }
+}
+
+.packItems {
+  max-height: 200rem;
+}
+
+.packCount {
+  margin-left: 8rem;
+  font-size: var(--fontSizeXS);
+  color: var(--textColorDisabled);
+}

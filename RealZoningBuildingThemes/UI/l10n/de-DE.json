@@ -228,5 +228,18 @@
   "Options.TogglePanel": "Zonenfenster öffnen oder schließen",
   "Options.TogglePanelDesc": "Tastenkürzel für das Zonenfenster. Leeren, um das Kürzel abzuschalten.",
   "Options.ResetHotkey": "Tastenkürzel zurücksetzen",
-  "Options.ResetHotkeyDesc": "Setzt das Kürzel auf Umschalt+Z zurück."
+  "Options.ResetHotkeyDesc": "Setzt das Kürzel auf Umschalt+Z zurück.",
+  "Rules.Front": "Vorderer Abstand",
+  "Rules.FrontTip": "Von der vorderen Grundstücksgrenze bis zum nächsten Gebäudeteil; Veranden, Treppen und Markisen zählen mit. Beliebige Kombination wählbar.",
+  "Front.buildto": "Straßenkante",
+  "Front.buildtoTip": "Am Gehweg: unter 1 m",
+  "Front.shallow": "Gering",
+  "Front.shallowTip": "Kleiner Vorgarten oder Treppe: 1 bis 5 m",
+  "Front.deep": "Tief",
+  "Front.deepTip": "Vorgarten mit Rasen: 5 m oder mehr",
+  "Why.Front": "{m} m vorderer Abstand",
+  "List.PacksTip": "Nur Gebäude aus den gewählten eigenen Zonen, Asset-Paketen und Assets zeigen",
+  "List.PacksNone": "Eigene Quellen",
+  "List.PacksSome": "{n} eigene Quellen",
+  "List.PacksClear": "Leeren"
 }

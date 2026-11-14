@@ -228,5 +228,18 @@
   "Options.TogglePanel": "打开或关闭区域面板",
   "Options.TogglePanelDesc": "区域面板的键盘快捷键。清除即可关闭此快捷键。",
   "Options.ResetHotkey": "重置快捷键",
-  "Options.ResetHotkeyDesc": "将快捷键恢复为 Shift+Z。"
+  "Options.ResetHotkeyDesc": "将快捷键恢复为 Shift+Z。",
+  "Rules.Front": "前方退界",
+  "Rules.FrontTip": "从地块前缘到建筑最近部分的距离；门廊、台阶和遮阳篷都计算在内。可任意组合。",
+  "Front.buildto": "贴线",
+  "Front.buildtoTip": "紧邻人行道：小于 1 米",
+  "Front.shallow": "浅",
+  "Front.shallowTip": "小前院或台阶：1 至 5 米",
+  "Front.deep": "深",
+  "Front.deepTip": "前院草坪：5 米或以上",
+  "Why.Front": "前方退界 {m} 米",
+  "List.PacksTip": "只显示所选自定义分区、资产包和资产中的建筑",
+  "List.PacksNone": "自定义来源",
+  "List.PacksSome": "{n} 个自定义来源",
+  "List.PacksClear": "清除"
 }

@@ -12,6 +12,7 @@ import controls from "./controls.module.scss";
 import styles from "./ZonePanel.module.scss";
 
 const SETBACK_CLASSES = ["attached", "narrow", "detached"];
+const FRONT_CLASSES = ["buildto", "shallow", "deep"];
 
 const HEIGHT_MAX = 60; // the slider's top end means "no maximum"
 
@@ -74,13 +75,6 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
 
   const low = zone.minHeight ?? 0;
   const high = zone.maxHeight ?? HEIGHT_MAX;
-  // Exact mode is its own state: a range with no ends set must not switch it off.
-  const hasRange = zone.minSetback != null || zone.maxSetback != null;
-  const [exact, setExact] = useState(hasRange);
-  useEffect(() => setExact(hasRange), [zone.id]);
-  const showExact = exact || hasRange;
-  const toggleClass = (c: string) =>
-    onChange({ ...zone, minSetback: null, maxSetback: null, setbacks: zone.setbacks.includes(c) ? zone.setbacks.filter((x) => x !== c) : [...zone.setbacks, c] });
 
   return (
     <div className={styles.rules}>
@@ -136,44 +130,32 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
         </div>
         <LotRange label={t("Rules.LotWidth")} tip={t("Rules.LotWidthTip")} min={zone.minLotWidth} max={zone.maxLotWidth} onChange={(a, b) => onChange({ ...zone, minLotWidth: a, maxLotWidth: b })} />
         <LotRange label={t("Rules.LotDepth")} tip={t("Rules.LotDepthTip")} min={zone.minLotDepth} max={zone.maxLotDepth} onChange={(a, b) => onChange({ ...zone, minLotDepth: a, maxLotDepth: b })} />
-        <div className={styles.optionRow}>
-          <Tooltip tooltip={t("Rules.SetbackTip")}>
-            <div className={styles.optionLabel}>{t("Rules.Setback")}</div>
-          </Tooltip>
-          <div className={classNames(controls.segmented, controls.segmentedSmall)}>
-            {SETBACK_CLASSES.map((c) => (
-              <Tooltip key={c} tooltip={t(`Setback.${c}Tip`)}>
-                <button className={classNames(controls.segment, !showExact && zone.setbacks.includes(c) && controls.segmentOn)} onClick={() => { setExact(false); toggleClass(c); }}>
-                  {t(`Setback.${c}`)}
-                </button>
-              </Tooltip>
-            ))}
-            <button
-              className={classNames(controls.segment, !showExact && zone.setbacks.length === 0 && controls.segmentOn)}
-              onClick={() => { setExact(false); onChange({ ...zone, setbacks: [], minSetback: null, maxSetback: null }); }}
-            >
-              {t("Common.Any")}
-            </button>
-            <Tooltip tooltip={t("Rules.ExactTip")}>
-              <button
-                className={classNames(controls.segment, showExact && controls.segmentOn)}
-                onClick={() => { setExact(true); onChange({ ...zone, setbacks: [], minSetback: zone.minSetback ?? 0.5, maxSetback: zone.maxSetback ?? null }); }}
-              >
-                {t("Rules.Exact")}
-              </button>
-            </Tooltip>
-          </div>
-        </div>
-        {showExact ? (
-          <div className={styles.optionRow}>
-            <div className={styles.optionLabelDim}>{t("Rules.From")}</div>
-            <div className={styles.row}>
-              <Stepper value={zone.minSetback ?? -2.5} step={0.5} min={-2.5} max={20} format={(v) => (v <= -2.5 ? t("Rules.NoMin") : t("Rules.Metres", { n: v }))} onChange={(v) => onChange({ ...zone, minSetback: v <= -2.5 ? null : v })} />
-              <span className={styles.rangeDash}>{t("Rules.ToUnder")}</span>
-              <Stepper value={zone.maxSetback ?? 20} step={0.5} min={-2} max={20} format={(v) => (v >= 20 ? t("Rules.NoMax") : t("Rules.Metres", { n: v }))} onChange={(v) => onChange({ ...zone, maxSetback: v >= 20 ? null : v })} />
-            </div>
-          </div>
-        ) : null}
+        <SetbackRule
+          zoneId={zone.id}
+          label={t("Rules.Setback")}
+          tip={t("Rules.SetbackTip")}
+          classes={SETBACK_CLASSES}
+          labelKey="Setback"
+          on={zone.setbacks}
+          min={zone.minSetback}
+          max={zone.maxSetback}
+          top={20}
+          firstMin={0.5}
+          onChange={(on, min, max) => onChange({ ...zone, setbacks: on, minSetback: min, maxSetback: max })}
+        />
+        <SetbackRule
+          zoneId={zone.id}
+          label={t("Rules.Front")}
+          tip={t("Rules.FrontTip")}
+          classes={FRONT_CLASSES}
+          labelKey="Front"
+          on={zone.fronts}
+          min={zone.minFront}
+          max={zone.maxFront}
+          top={30}
+          firstMin={1}
+          onChange={(on, min, max) => onChange({ ...zone, fronts: on, minFront: min, maxFront: max })}
+        />
         <div className={styles.optionRow}>
           <Tooltip tooltip={t("Rules.ParkingTip")}>
             <div className={styles.optionLabel}>{t("Rules.Parking")}</div>
@@ -247,6 +229,64 @@ const CustomRow = ({ sources, on, count, onAll, onSource }: { sources: CustomSou
         </div>
       ) : null}
     </div>
+  );
+};
+
+/**
+ * A setback rule (side or front): any combination of classes, Any, or an exact metre range
+ * (from, and to under). Exact mode is its own state, so a range with no ends set stays in it.
+ */
+const SetbackRule = ({ zoneId, label, tip, classes, labelKey, on, min, max, top, firstMin, onChange }: {
+  zoneId: string; label: string; tip: string; classes: string[]; labelKey: string; on: string[];
+  min?: number | null; max?: number | null; top: number; firstMin: number;
+  onChange: (on: string[], min: number | null, max: number | null) => void;
+}) => {
+  const hasRange = min != null || max != null;
+  const [exact, setExact] = useState(hasRange);
+  useEffect(() => setExact(hasRange), [zoneId]);
+  const showExact = exact || hasRange;
+  const toggle = (c: string) => onChange(on.includes(c) ? on.filter((x) => x !== c) : [...on, c], null, null);
+  return (
+    <>
+      <div className={styles.optionRow}>
+        <Tooltip tooltip={tip}>
+          <div className={styles.optionLabel}>{label}</div>
+        </Tooltip>
+        <div className={classNames(controls.segmented, controls.segmentedSmall)}>
+          {classes.map((c) => (
+            <Tooltip key={c} tooltip={t(`${labelKey}.${c}Tip`)}>
+              <button className={classNames(controls.segment, !showExact && on.includes(c) && controls.segmentOn)} onClick={() => { setExact(false); toggle(c); }}>
+                {t(`${labelKey}.${c}`)}
+              </button>
+            </Tooltip>
+          ))}
+          <button
+            className={classNames(controls.segment, !showExact && on.length === 0 && controls.segmentOn)}
+            onClick={() => { setExact(false); onChange([], null, null); }}
+          >
+            {t("Common.Any")}
+          </button>
+          <Tooltip tooltip={t("Rules.ExactTip")}>
+            <button
+              className={classNames(controls.segment, showExact && controls.segmentOn)}
+              onClick={() => { setExact(true); onChange([], min ?? firstMin, max ?? null); }}
+            >
+              {t("Rules.Exact")}
+            </button>
+          </Tooltip>
+        </div>
+      </div>
+      {showExact ? (
+        <div className={styles.optionRow}>
+          <div className={styles.optionLabelDim}>{t("Rules.From")}</div>
+          <div className={styles.row}>
+            <Stepper value={min ?? -2.5} step={0.5} min={-2.5} max={top} format={(v) => (v <= -2.5 ? t("Rules.NoMin") : t("Rules.Metres", { n: v }))} onChange={(v) => onChange([], v <= -2.5 ? null : v, max ?? null)} />
+            <span className={styles.rangeDash}>{t("Rules.ToUnder")}</span>
+            <Stepper value={max ?? top} step={0.5} min={-2} max={top} format={(v) => (v >= top ? t("Rules.NoMax") : t("Rules.Metres", { n: v }))} onChange={(v) => onChange([], min ?? null, v >= top ? null : v)} />
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 };
 

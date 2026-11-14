@@ -228,5 +228,18 @@
   "Options.TogglePanel": "ゾーンパネルを開く／閉じる",
   "Options.TogglePanelDesc": "ゾーンパネルのキーボードショートカット。消去するとショートカットは無効になります。",
   "Options.ResetHotkey": "ホットキーをリセット",
-  "Options.ResetHotkeyDesc": "ショートカットを Shift+Z に戻します。"
+  "Options.ResetHotkeyDesc": "ショートカットを Shift+Z に戻します。",
+  "Rules.Front": "前面セットバック",
+  "Rules.FrontTip": "区画の前端から建物の最も近い部分までの距離。ポーチ、玄関階段、日よけも含みます。組み合わせは自由です。",
+  "Front.buildto": "道路沿い",
+  "Front.buildtoTip": "歩道に面する：1 m 未満",
+  "Front.shallow": "浅い",
+  "Front.shallowTip": "小さな前庭や玄関階段：1～5 m",
+  "Front.deep": "深い",
+  "Front.deepTip": "前庭の芝生：5 m 以上",
+  "Why.Front": "前面セットバック {m} m",
+  "List.PacksTip": "選んだカスタムゾーン、アセットパック、アセットの建物だけを表示",
+  "List.PacksNone": "カスタムソース",
+  "List.PacksSome": "カスタムソース {n} 件",
+  "List.PacksClear": "クリア"
 }

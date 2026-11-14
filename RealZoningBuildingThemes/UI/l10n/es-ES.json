@@ -228,5 +228,18 @@
   "Options.TogglePanel": "Abrir o cerrar el panel de zonas",
   "Options.TogglePanelDesc": "Atajo de teclado del panel de zonas. Bórralo para desactivar el atajo.",
   "Options.ResetHotkey": "Restablecer atajo",
-  "Options.ResetHotkeyDesc": "Restablece el atajo a Mayús+Z."
+  "Options.ResetHotkeyDesc": "Restablece el atajo a Mayús+Z.",
+  "Rules.Front": "Retranqueo frontal",
+  "Rules.FrontTip": "Desde el borde frontal de la parcela hasta la parte más cercana del edificio; porches, escalinatas y toldos cuentan. Elige cualquier combinación.",
+  "Front.buildto": "Alineado",
+  "Front.buildtoTip": "En la acera: menos de 1 m",
+  "Front.shallow": "Corto",
+  "Front.shallowTip": "Pequeño jardín delantero o escalinata: de 1 a 5 m",
+  "Front.deep": "Profundo",
+  "Front.deepTip": "Césped delantero: 5 m o más",
+  "Why.Front": "Retranqueo frontal de {m} m",
+  "List.PacksTip": "Mostrar solo edificios de las zonas, paquetes de assets y assets personalizados que elijas",
+  "List.PacksNone": "Fuentes personalizadas",
+  "List.PacksSome": "{n} fuentes personalizadas",
+  "List.PacksClear": "Borrar"
 }

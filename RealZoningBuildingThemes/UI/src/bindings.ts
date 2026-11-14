@@ -24,7 +24,10 @@ export const buildingsJson$ = bindValue<string>(GROUP, "buildings", '{"thumb":nu
 export function parseZones(json: string): ZoneEntry[] {
   try {
     const zones = JSON.parse(json) as ZoneEntry[];
-    zones.forEach((z) => (z.def.setbacks = z.def.setbacks ?? []));
+    zones.forEach((z) => {
+      z.def.setbacks = z.def.setbacks ?? [];
+      z.def.fronts = z.def.fronts ?? [];
+    });
     return zones;
   } catch {
     return [];

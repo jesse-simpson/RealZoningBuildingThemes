@@ -41,6 +41,10 @@ export interface ZoneDef {
   setbacks: string[];
   minSetback?: number | null;
   maxSetback?: number | null;
+  /** Allowed front setback classes, any combination of "buildto", "shallow", "deep"; empty = any. */
+  fronts: string[];
+  minFront?: number | null;
+  maxFront?: number | null;
   parking: string;
   include: string[];
   exclude: string[];
@@ -61,6 +65,8 @@ export interface Bldg {
   lotD: number;
   height: number;
   setback: number | null;
+  /** Lot front (road edge) to the model's furthest-forward point, porches and awnings included; negative overhangs. */
+  front: number | null;
   parking: boolean;
   signature: boolean;
   thumb: string;
@@ -96,6 +102,7 @@ export function parseBuildings(json: string): Bldg[] {
       origin: r[13] ?? "game",
       source: r[14] ?? "",
       modId: r[15] ?? "",
+      front: r[16] ?? null,
     }));
   } catch {
     return [];
@@ -263,6 +270,9 @@ export function withThemes(z: ZoneDef, on: Set<string>, keys: string[]): ZoneDef
 /** Setback class on the narrower side; negative means the model overhangs the lot. */
 export const setbackClass = (s: number) => (s < 0.5 ? "attached" : s < 3 ? "narrow" : "detached");
 
+/** Front setback class: build-to (under 1 m), shallow (1 to 5 m), deep (5 m and over). */
+export const frontClass = (f: number) => (f < 1 ? "buildto" : f < 5 ? "shallow" : "deep");
+
 /** Why the zone's rules (ignoring hand-picks) reject a building; null when they accept it. */
 export function ruleFailure(z: ZoneDef, b: Bldg): string | null {
   const reasons: string[] = [];
@@ -285,6 +295,14 @@ export function ruleFailure(z: ZoneDef, b: Bldg): string | null {
     if (b.setback == null) reasons.push(t("Why.NoSetbackData"));
     else if (exact ? (z.minSetback != null && b.setback < z.minSetback) || (z.maxSetback != null && b.setback >= z.maxSetback) : !z.setbacks.includes(setbackClass(b.setback)))
       reasons.push(t("Why.Setback", { m: b.setback }));
+  }
+
+  const exactFront = z.minFront != null || z.maxFront != null;
+  const fronts = z.fronts ?? [];
+  if (exactFront || fronts.length > 0) {
+    if (b.front == null) reasons.push(t("Why.NoSetbackData"));
+    else if (exactFront ? (z.minFront != null && b.front < z.minFront) || (z.maxFront != null && b.front >= z.maxFront) : !fronts.includes(frontClass(b.front)))
+      reasons.push(t("Why.Front", { m: b.front }));
   }
 
   if (z.parking === "onlot" && !b.parking) reasons.push(t("Why.NoParking"));
@@ -357,7 +375,7 @@ export const STATUS_LABEL: Record<Status, string> = { rule: "Included by rule", 
 
 // ---- Pending changes
 
-const FIELDS: (keyof ZoneDef)[] = ["name", "uses", "themes", "includeShared", "minHeight", "maxHeight", "minLotWidth", "maxLotWidth", "minLotDepth", "maxLotDepth", "setbacks", "minSetback", "maxSetback", "parking", "preferSameDesign"];
+const FIELDS: (keyof ZoneDef)[] = ["name", "uses", "themes", "includeShared", "minHeight", "maxHeight", "minLotWidth", "maxLotWidth", "minLotDepth", "maxLotDepth", "setbacks", "minSetback", "maxSetback", "fronts", "minFront", "maxFront", "parking", "preferSameDesign"];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 

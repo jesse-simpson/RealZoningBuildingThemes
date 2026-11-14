@@ -228,5 +228,18 @@
   "Options.TogglePanel": "구역 패널 열기/닫기",
   "Options.TogglePanelDesc": "구역 패널 단축키입니다. 지우면 단축키가 꺼집니다.",
   "Options.ResetHotkey": "단축키 초기화",
-  "Options.ResetHotkeyDesc": "단축키를 Shift+Z로 되돌립니다."
+  "Options.ResetHotkeyDesc": "단축키를 Shift+Z로 되돌립니다.",
+  "Rules.Front": "전면 이격",
+  "Rules.FrontTip": "부지 앞쪽 경계에서 건물의 가장 가까운 부분까지의 거리이며 현관, 계단, 차양도 포함합니다. 원하는 대로 조합하세요.",
+  "Front.buildto": "가로변",
+  "Front.buildtoTip": "보도에 붙음: 1 m 미만",
+  "Front.shallow": "얕음",
+  "Front.shallowTip": "작은 앞마당이나 계단: 1~5 m",
+  "Front.deep": "깊음",
+  "Front.deepTip": "앞 잔디밭: 5 m 이상",
+  "Why.Front": "전면 이격 {m} m",
+  "List.PacksTip": "선택한 사용자 구역, 에셋 팩, 에셋의 건물만 표시",
+  "List.PacksNone": "사용자 소스",
+  "List.PacksSome": "사용자 소스 {n}개",
+  "List.PacksClear": "지우기"
 }

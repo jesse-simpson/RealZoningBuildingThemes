@@ -7,7 +7,7 @@ Tired of micromanaging 20 different zone types or plopping buildings by hand to 
 ## Features
 
 - **Custom zones**: each zone is based on a game zone (its demand, services and toolbar icon) and can be customized however you would like.
-- **Zoning rules**: restrict what grows by its use, theme or region pack, height, lot width and depth, side setbacks, and parking.
+- **Zoning rules**: restrict what grows by its use, theme or region pack, height, lot width and depth, side and front setbacks, and parking.
 - **Per-building control**: include or exclude any building by hand, with thumbnails and filters.
 - **All sources**: vanilla, DLC, region packs and custom assets are all supported. Custom assets are grouped by the asset pack they came from.
 - **Saves that survive without the mod**: every save, autosaves included, is written with game zones in place of custom zones, so a city loads safely even if the mod is removed, broken by a game update, or no longer maintained. Your custom zones come back on load while the mod is installed.
@@ -51,7 +51,7 @@ This section is for modders and the curious. In the base game, every growable bu
 - use and theme, from its home zone;
 - lot width and depth;
 - height, from its model;
-- side setback on the narrower side, from its mesh bounds;
+- side setback on the narrower side, and front setback from the lot's front edge to the closest part of the building (porches and awnings count), from its mesh bounds;
 - whether it has parking on the lot (garages, parking spaces or parking lanes).
 
 A zone's rules filter on these facts, and a building must pass every rule that is set. Hand-picked exclusions always win, and hand-picked inclusions skip the rules. Signature buildings never grow from zones. The result is each zone's allow-list. Custom assets are matched by the pack or source they came from rather than by the vanilla theme they were made for, so subscribing to a new asset never changes an existing zone.

@@ -228,5 +228,18 @@
   "Options.TogglePanel": "Otwórz lub zamknij panel stref",
   "Options.TogglePanelDesc": "Skrót klawiszowy panelu stref. Wyczyść go, aby wyłączyć skrót.",
   "Options.ResetHotkey": "Przywróć skrót",
-  "Options.ResetHotkeyDesc": "Przywraca skrót Shift+Z."
+  "Options.ResetHotkeyDesc": "Przywraca skrót Shift+Z.",
+  "Rules.Front": "Odstęp od frontu",
+  "Rules.FrontTip": "Od przedniej granicy działki do najbliższej części budynku; ganki, schody i markizy się liczą. Dowolne połączenie.",
+  "Front.buildto": "Przy chodniku",
+  "Front.buildtoTip": "Przy chodniku: poniżej 1 m",
+  "Front.shallow": "Płytki",
+  "Front.shallowTip": "Mały ogródek lub schody: od 1 do 5 m",
+  "Front.deep": "Głęboki",
+  "Front.deepTip": "Trawnik przed domem: 5 m lub więcej",
+  "Why.Front": "Odstęp od frontu {m} m",
+  "List.PacksTip": "Pokaż tylko budynki z wybranych własnych stref, pakietów zasobów i zasobów",
+  "List.PacksNone": "Własne źródła",
+  "List.PacksSome": "Własne źródła: {n}",
+  "List.PacksClear": "Wyczyść"
 }

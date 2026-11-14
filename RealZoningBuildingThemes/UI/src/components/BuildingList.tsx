@@ -3,7 +3,7 @@ import classNames from "classnames";
 import { Scrollable, Tooltip } from "cs2/ui";
 import { useLocalization } from "cs2/l10n";
 import {
-  ACTION_LABEL, ALL_ICON, Bldg, CUSTOM_ALL, Evaluation, PLACEHOLDER, STATUS_LABEL, Sign, Status, THEMES, USE_FILTERS, USE_SHORT, ZONE_TYPES, ZoneDef, evaluate, passesValue,
+  ACTION_LABEL, ALL_ICON, Bldg, CUSTOM_ALL, CustomSource, Evaluation, PLACEHOLDER, STATUS_LABEL, Sign, Status, THEMES, USE_FILTERS, USE_SHORT, ZONE_TYPES, ZoneDef, evaluate, passesValue,
   actionLabel, prettyName, rowAction, sourceKind, sourceName, statusLabel, themeDef, themeName, useFilterName, useShortName, zoneTypeName,
 } from "model";
 import { reportMissingThumb } from "bindings";
@@ -13,6 +13,7 @@ import { Checkbox, IconToggle, Picker, RangeStepper, Segmented, ValueFilter } fr
 import searchIcon from "../images/search.svg";
 import customIcon from "../images/custom.svg";
 import styles from "./BuildingList.module.scss";
+import zoneStyles from "./ZonePanel.module.scss";
 
 const PAGE = 60;
 
@@ -24,6 +25,7 @@ interface Props {
   zone: ZoneDef;
   buildings: Bldg[];
   installed: Set<string>;
+  sources: CustomSource[];
   onChange: (z: ZoneDef) => void;
 }
 
@@ -32,7 +34,7 @@ interface Props {
  * depth, level, search, status) only change what is shown, never the zone; the row buttons and
  * bulk Include/Exclude change the zone's hand-picks (held until Apply).
  */
-export const BuildingList = ({ zone, buildings, installed, onChange }: Props) => {
+export const BuildingList = ({ zone, buildings, installed, sources, onChange }: Props) => {
   const { translate } = useLocalization();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<"all" | Status>("all");
@@ -40,6 +42,10 @@ export const BuildingList = ({ zone, buildings, installed, onChange }: Props) =>
   const [zoneType, setZoneType] = useState("");
   const [brokenThumbs, setBrokenThumbs] = useState<Set<string>>(new Set());
   const [themeFilter, setThemeFilter] = useState<string[]>([]);
+  // Single custom sources (custom zones, asset packs, assets) to show; empty = no source filter.
+  const [packFilter, setPackFilter] = useState<string[]>([]);
+  const [packsOpen, setPacksOpen] = useState(false);
+  const [packSearch, setPackSearch] = useState("");
   const [width, setWidth] = useState<[number | null, number | null]>([null, null]);
   const [depth, setDepth] = useState<[number | null, number | null]>([null, null]);
   const [level, setLevel] = useState<[number, Sign]>([0, "eq"]);
@@ -49,6 +55,27 @@ export const BuildingList = ({ zone, buildings, installed, onChange }: Props) =>
   // The game has no display names for most growables; fall back to a readable prefab name.
   const displayName = (b: Bldg) => translate(`Assets.NAME[${b.name}]`, null) ?? prettyName(b.name);
 
+  // Theme toggles and custom sources add up: with nothing picked everything shows; picked
+  // sources show their custom buildings (instead of all custom ones) beside any picked themes.
+  const themeShown = (b: Bldg) => {
+    if (themeFilter.length === 0 && packFilter.length === 0) return true;
+    if (b.origin !== "custom") return themeFilter.includes(b.theme);
+    return packFilter.length > 0 ? packFilter.includes(b.source) : themeFilter.includes(CUSTOM_ALL);
+  };
+  const toggleTheme = (key: string) => {
+    const on = themeFilter.includes(key);
+    setThemeFilter(on ? themeFilter.filter((k) => k !== key) : [...themeFilter, key]);
+    if (key === CUSTOM_ALL && !on) setPackFilter([]); // all custom buildings replaces single sources
+    resetPaging();
+  };
+  const togglePack = (source: string) => {
+    setPackFilter(packFilter.includes(source) ? packFilter.filter((k) => k !== source) : [...packFilter, source]);
+    setThemeFilter(themeFilter.filter((k) => k !== CUSTOM_ALL));
+    resetPaging();
+  };
+  const packQuery = packSearch.trim().toLowerCase();
+  const packsShown = packQuery === "" ? sources : sources.filter((src) => sourceName(src.source).toLowerCase().includes(packQuery) || src.modId.includes(packQuery));
+
   const evaluated = useMemo(() => buildings.map((b) => ({ b, e: evaluate(zone, b) })), [buildings, zone]);
 
   const viewable = useMemo(() => {
@@ -57,13 +84,13 @@ export const BuildingList = ({ zone, buildings, installed, onChange }: Props) =>
     return evaluated.filter(({ b }) =>
       (uses.length === 0 || uses.includes(b.use)) &&
       (zoneType === "" || b.zoneType === zoneType) &&
-      (themeFilter.length === 0 || (b.origin === "custom" ? themeFilter.includes(CUSTOM_ALL) : themeFilter.includes(b.theme))) &&
+      themeShown(b) &&
       inRange(b.lotW, width) &&
       inRange(b.lotD, depth) &&
       passesValue(b.level, level[0], level[1], 5) &&
       (q === "" || b.name.toLowerCase().includes(q) || displayName(b).toLowerCase().includes(q) || (b.origin === "custom" && sourceName(b.source).toLowerCase().includes(q))),
     );
-  }, [evaluated, useFilter, zoneType, themeFilter, width, depth, level, search]);
+  }, [evaluated, useFilter, zoneType, themeFilter, packFilter, width, depth, level, search]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: viewable.length, rule: 0, manual: 0, excluded: 0, nomatch: 0 };
@@ -138,19 +165,47 @@ export const BuildingList = ({ zone, buildings, installed, onChange }: Props) =>
         <div className={styles.filterRow}>
           <div className={styles.filterLabel}>{t("List.Theme")}</div>
           <div className={styles.themeFilters}>
-            <IconToggle on={themeFilter.length === 0} isAll src={ALL_ICON} label={t("List.AllThemes")} onClick={() => { setThemeFilter([]); resetPaging(); }} />
+            <IconToggle on={themeFilter.length === 0 && packFilter.length === 0} isAll src={ALL_ICON} label={t("List.AllThemes")} onClick={() => { setThemeFilter([]); setPackFilter([]); resetPaging(); }} />
             {visibleThemes.map((th, i) => (
               <div key={th.key} className={classNames(styles.themeFilterItem, i > 0 && visibleThemes[i - 1].row !== th.row && styles.themeSep)}>
                 <IconToggle
                   on={themeFilter.includes(th.key)}
                   src={th.icon}
                   label={th.full ? themeName(th.key) : ""}
-                  onClick={() => { setThemeFilter(themeFilter.includes(th.key) ? themeFilter.filter((k) => k !== th.key) : [...themeFilter, th.key]); resetPaging(); }}
+                  onClick={() => toggleTheme(th.key)}
                 />
               </div>
             ))}
+            {sources.length > 0 ? (
+              <Tooltip tooltip={t("List.PacksTip")}>
+                <button className={classNames(zoneStyles.customToggle, styles.packToggle, packFilter.length > 0 && styles.packToggleOn)} onClick={() => setPacksOpen(!packsOpen)}>
+                  {packFilter.length === 0 ? t("List.PacksNone") : packFilter.length === 1 ? sourceName(packFilter[0]) : t("List.PacksSome", { n: packFilter.length })}
+                  <img className={zoneStyles.customArrow} src={packsOpen ? "Media/Glyphs/ThickStrokeArrowUp.svg" : "Media/Glyphs/ThickStrokeArrowDown.svg"} />
+                </button>
+              </Tooltip>
+            ) : null}
           </div>
         </div>
+        {packsOpen && sources.length > 0 ? (
+          <div className={classNames(zoneStyles.customList, styles.packList)}>
+            <div className={styles.packListTop}>
+              <TextInput className={classNames(zoneStyles.customSearch, styles.packSearch)} value={packSearch} placeholder={t("Custom.Search")} onChange={(e) => setPackSearch(e.target.value)} />
+              {packFilter.length > 0 ? (
+                <button className={styles.packClear} onClick={() => { setPackFilter([]); resetPaging(); }}>{t("List.PacksClear")}</button>
+              ) : null}
+            </div>
+            <Scrollable className={styles.packItems} vertical trackVisibility="scrollable">
+              {packsShown.map((src) => (
+                <div key={src.source} className={zoneStyles.customItem} onClick={() => togglePack(src.source)}>
+                  <Checkbox on={packFilter.includes(src.source)} onChange={() => undefined /* the row's click toggles it */} />
+                  <div className={zoneStyles.customItemName}>{sourceName(src.source)}</div>
+                  <div className={styles.packCount}>{src.count}</div>
+                </div>
+              ))}
+              {packsShown.length === 0 ? <div className={zoneStyles.hint}>{t("Custom.NoMatch")}</div> : null}
+            </Scrollable>
+          </div>
+        ) : null}
         <div className={styles.filterRow}>
           <div className={styles.filterLabel}>{t("List.LotWidth")}</div>
           <RangeStepper min={width[0]} max={width[1]} limit={10} onChange={(a, b) => { setWidth([a, b]); resetPaging(); }} />

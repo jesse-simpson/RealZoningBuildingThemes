@@ -25,6 +25,7 @@ namespace RealZoningBuildingThemes.Zones
         public int LotDepth;      // cells back from the road
         public float Height;
         public float? SetbackMin; // narrower side, metres; null when the model has no mesh data
+        public float? FrontSetback; // lot front (road edge) to the model's furthest-forward point, porches and awnings included; negative when it overhangs
         public bool Parking;      // any on-lot parking, driveways included
         public bool Signature;
 
@@ -164,6 +165,7 @@ namespace RealZoningBuildingThemes.Zones
             {
                 float halfLot = building.m_LotSize.x * kCellSize * 0.5f;
                 info.SetbackMin = Math.Min(min.x + halfLot, halfLot - max.x);
+                info.FrontSetback = building.m_LotSize.y * kCellSize * 0.5f - max.z; // the lot's front is at +z
             }
 
             info.Parking = HasParking(em, entity);
@@ -511,7 +513,7 @@ namespace RealZoningBuildingThemes.Zones
                 return false;
             }
 
-            if (!SetbackMatches(zone, b))
+            if (!SetbackMatches(zone, b) || !FrontMatches(zone, b))
             {
                 return false;
             }
@@ -544,6 +546,7 @@ namespace RealZoningBuildingThemes.Zones
             if ((zone.MinLotWidth.HasValue && b.LotWidth < zone.MinLotWidth.Value) || (zone.MaxLotWidth.HasValue && b.LotWidth > zone.MaxLotWidth.Value)) return $"lot {b.LotWidth} wide";
             if ((zone.MinLotDepth.HasValue && b.LotDepth < zone.MinLotDepth.Value) || (zone.MaxLotDepth.HasValue && b.LotDepth > zone.MaxLotDepth.Value)) return $"lot {b.LotDepth} deep";
             if (!SetbackMatches(zone, b)) return b.SetbackMin.HasValue ? $"side setback {b.SetbackMin.Value:0.##} m" : "no model data for setback";
+            if (!FrontMatches(zone, b)) return b.FrontSetback.HasValue ? $"front setback {b.FrontSetback.Value:0.##} m" : "no model data for setback";
             if (zone.Parking == "onlot" && !b.Parking) return "no parking on the lot";
             if (zone.Parking == "none" && b.Parking) return "has parking on the lot";
             return "matches the rules";
@@ -571,6 +574,31 @@ namespace RealZoningBuildingThemes.Zones
             // Classes on the narrower side; negative means the model overhangs the lot (attached).
             string setbackClass = s < 0.5f ? "attached" : s < 3f ? "narrow" : "detached";
             return zone.Setbacks.Contains(setbackClass);
+        }
+
+        /// <summary>Front setback classes: "buildto" (under 1 m), "shallow" (1 to 5 m), "deep" (5 m and over).</summary>
+        public static string FrontClass(float metres) => metres < 1f ? "buildto" : metres < 5f ? "shallow" : "deep";
+
+        private static bool FrontMatches(ZoneDefinition zone, BuildingInfo b)
+        {
+            bool exact = zone.MinFront.HasValue || zone.MaxFront.HasValue;
+            if (!exact && zone.Fronts.Count == 0)
+            {
+                return true;
+            }
+
+            if (!b.FrontSetback.HasValue)
+            {
+                return false; // no mesh data: only "any" accepts it
+            }
+
+            float f = b.FrontSetback.Value;
+            if (exact)
+            {
+                return (!zone.MinFront.HasValue || f >= zone.MinFront.Value) && (!zone.MaxFront.HasValue || f < zone.MaxFront.Value);
+            }
+
+            return zone.Fronts.Contains(FrontClass(f));
         }
     }
 }

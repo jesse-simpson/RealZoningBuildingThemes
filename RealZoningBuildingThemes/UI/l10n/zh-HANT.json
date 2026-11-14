@@ -228,5 +228,18 @@
   "Options.TogglePanel": "開啟或關閉區域面板",
   "Options.TogglePanelDesc": "區域面板的鍵盤快捷鍵。清除即可關閉此快捷鍵。",
   "Options.ResetHotkey": "重設快捷鍵",
-  "Options.ResetHotkeyDesc": "將快捷鍵恢復為 Shift+Z。"
+  "Options.ResetHotkeyDesc": "將快捷鍵恢復為 Shift+Z。",
+  "Rules.Front": "前方退縮",
+  "Rules.FrontTip": "從地塊前緣到建築最近部分的距離；門廊、台階和遮陽篷都計算在內。可任意組合。",
+  "Front.buildto": "貼線",
+  "Front.buildtoTip": "緊鄰人行道：小於 1 公尺",
+  "Front.shallow": "淺",
+  "Front.shallowTip": "小前院或台階：1 至 5 公尺",
+  "Front.deep": "深",
+  "Front.deepTip": "前院草坪：5 公尺或以上",
+  "Why.Front": "前方退縮 {m} 公尺",
+  "List.PacksTip": "只顯示所選自訂分區、資產包和資產中的建築",
+  "List.PacksNone": "自訂來源",
+  "List.PacksSome": "{n} 個自訂來源",
+  "List.PacksClear": "清除"
 }

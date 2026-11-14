@@ -228,5 +228,18 @@
   "Options.TogglePanel": "Open or close the zone panel",
   "Options.TogglePanelDesc": "Keyboard shortcut for the zone panel. Clear it to turn the shortcut off.",
   "Options.ResetHotkey": "Reset hotkey",
-  "Options.ResetHotkeyDesc": "Sets the shortcut back to Shift+Z."
+  "Options.ResetHotkeyDesc": "Sets the shortcut back to Shift+Z.",
+  "Rules.Front": "Front setback",
+  "Rules.FrontTip": "From the lot's front edge to the closest part of the building; porches, stoops and awnings count. Pick any combination.",
+  "Front.buildto": "Build-to",
+  "Front.buildtoTip": "At the sidewalk: under 1 m",
+  "Front.shallow": "Shallow",
+  "Front.shallowTip": "Small front yard or stoop: 1 to 5 m",
+  "Front.deep": "Deep",
+  "Front.deepTip": "Front lawn: 5 m or more",
+  "Why.Front": "{m} m front setback",
+  "List.PacksTip": "Show only buildings from the custom zones, asset packs and assets you pick",
+  "List.PacksNone": "Custom sources",
+  "List.PacksSome": "{n} custom sources",
+  "List.PacksClear": "Clear"
 }
