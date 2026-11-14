@@ -402,6 +402,48 @@ namespace RealZoningBuildingThemes.Zones
             }
 
             Mod.log.Info($"AllowList: indexed {m_Index.Count} growables in {timer.ElapsedMilliseconds} ms ({custom} custom assets from {sources.Count} sources){(m_VariantBase.Count > 0 ? $"; {m_VariantBase.Count} Placemaker reshaped copies count as their designs" : string.Empty)}.");
+            ExportIndexOnce();
+        }
+
+        private bool m_Exported;
+
+        /// <summary>
+        /// Development aid: once per game session, writes the building index to
+        /// ModsData\RealZoningBuildingThemes\buildings-index.csv (one row per growable prefab), for
+        /// checking how buildings are spread over home zones and lot sizes. Never throws.
+        /// </summary>
+        private void ExportIndexOnce()
+        {
+            if (m_Exported || m_Index.Count == 0)
+            {
+                return;
+            }
+
+            m_Exported = true;
+            try
+            {
+                string Q(string v) => v == null ? string.Empty : (v.IndexOfAny(new[] { ',', '"', '\n', '\r' }) >= 0 ? "\"" + v.Replace("\"", "\"\"") + "\"" : v);
+                string F(float? v) => v.HasValue ? v.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : string.Empty;
+                var sb = new System.Text.StringBuilder(m_Index.Count * 160);
+                sb.AppendLine("Building,Design,HomeZone,HomeZonePaintable,Use,Theme,Origin,Source,Packs,Level,LotWidth,LotDepth,Height,SideSetback,FrontSetback,Parking,Signature");
+                foreach (BuildingInfo b in m_Index)
+                {
+                    sb.Append(Q(b.Name)).Append(',').Append(Q(b.Family)).Append(',').Append(Q(b.HomeZone)).Append(',')
+                        .Append(b.HomeZonePaintable ? 1 : 0).Append(',').Append(Q(b.Use)).Append(',').Append(Q(b.Theme)).Append(',')
+                        .Append(Q(b.Origin)).Append(',').Append(Q(b.Source)).Append(',').Append(Q(string.Join("|", b.Packs))).Append(',')
+                        .Append(b.Level).Append(',').Append(b.LotWidth).Append(',').Append(b.LotDepth).Append(',').Append(F(b.Height)).Append(',')
+                        .Append(F(b.SetbackMin)).Append(',').Append(F(b.FrontSetback)).Append(',').Append(b.Parking ? 1 : 0).Append(',')
+                        .Append(b.Signature ? 1 : 0).AppendLine();
+                }
+
+                string path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(ZoneLibrary.FilePath), "buildings-index.csv");
+                System.IO.File.WriteAllText(path, sb.ToString());
+                Mod.log.Info($"AllowList: wrote the building index ({m_Index.Count} rows) to {path}.");
+            }
+            catch (System.Exception e)
+            {
+                Mod.log.Warn($"AllowList: could not write the building index ({e.Message}).");
+            }
         }
 
         private void ApplyRules()
