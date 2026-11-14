@@ -270,8 +270,8 @@ export function withThemes(z: ZoneDef, on: Set<string>, keys: string[]): ZoneDef
 /** Setback class on the narrower side; negative means the model overhangs the lot. */
 export const setbackClass = (s: number) => (s < 0.5 ? "attached" : s < 3 ? "narrow" : "detached");
 
-/** Front setback class: build-to (under 1 m), shallow (1 to 5 m), deep (5 m and over). */
-export const frontClass = (f: number) => (f < 1 ? "buildto" : f < 5 ? "shallow" : "deep");
+/** Front setback class: build-to (under 1 m), shallow (1 to 3 m), deep (3 m and over). */
+export const frontClass = (f: number) => (f < 1 ? "buildto" : f < 3 ? "shallow" : "deep");
 
 /** Why the zone's rules (ignoring hand-picks) reject a building; null when they accept it. */
 export function ruleFailure(z: ZoneDef, b: Bldg): string | null {

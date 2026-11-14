@@ -62,7 +62,7 @@ namespace RealZoningBuildingThemes.Zones
         /// <summary>
         /// Allowed front setback classes, from the lot's front edge to the model's furthest-forward
         /// point (porches, stoops and awnings count), any combination: "buildto" (under 1 m),
-        /// "shallow" (1 to 5 m), "deep" (5 m and over). Empty means any.
+        /// "shallow" (1 to 3 m), "deep" (3 m and over). Empty means any.
         /// </summary>
         [JsonProperty("fronts")] public List<string> Fronts = new List<string>();
 

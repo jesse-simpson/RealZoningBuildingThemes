@@ -576,8 +576,8 @@ namespace RealZoningBuildingThemes.Zones
             return zone.Setbacks.Contains(setbackClass);
         }
 
-        /// <summary>Front setback classes: "buildto" (under 1 m), "shallow" (1 to 5 m), "deep" (5 m and over).</summary>
-        public static string FrontClass(float metres) => metres < 1f ? "buildto" : metres < 5f ? "shallow" : "deep";
+        /// <summary>Front setback classes: "buildto" (under 1 m), "shallow" (1 to 3 m), "deep" (3 m and over).</summary>
+        public static string FrontClass(float metres) => metres < 1f ? "buildto" : metres < 3f ? "shallow" : "deep";
 
         private static bool FrontMatches(ZoneDefinition zone, BuildingInfo b)
         {
