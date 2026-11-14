@@ -241,5 +241,9 @@
   "List.PacksTip": "Mostra solo gli edifici delle zone, dei pacchetti di asset e degli asset personalizzati scelti",
   "List.PacksNone": "Fonti personalizzate",
   "List.PacksSome": "{n} fonti personalizzate",
-  "List.PacksClear": "Cancella"
+  "List.PacksClear": "Cancella",
+  "Rules.Variety": "Mescola progetti simili",
+  "Rules.VarietyTip": "Ogni lotto riceve un progetto scelto a caso tra quelli entro il 10% dal migliore, invece che sempre il migliore (come fa il gioco, che ripete pochi progetti).",
+  "Rules.FairDepth": "Profondità equa",
+  "Rules.FairDepthTip": "Un progetto profondo una cella meno del lotto ottiene il credito per la cella dietro. Il gioco non lo dà, quindi sui lotti profondi 6 mette i progetti da 5 sotto quelli da 4."
 }

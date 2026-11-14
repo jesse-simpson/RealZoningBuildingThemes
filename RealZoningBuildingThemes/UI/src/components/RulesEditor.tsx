@@ -177,6 +177,18 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
         <div className={styles.optionLabel}>{t("Rules.PreferSame")}</div>
         <Switch on={zone.preferSameDesign} onChange={(v) => onChange({ ...zone, preferSameDesign: v })} />
       </div>
+      <div className={styles.optionRow}>
+        <Tooltip tooltip={t("Rules.VarietyTip")}>
+          <div className={styles.optionLabel}>{t("Rules.Variety")}</div>
+        </Tooltip>
+        <Switch on={zone.variety} onChange={(v) => onChange({ ...zone, variety: v })} />
+      </div>
+      <div className={styles.optionRow}>
+        <Tooltip tooltip={t("Rules.FairDepthTip")}>
+          <div className={styles.optionLabel}>{t("Rules.FairDepth")}</div>
+        </Tooltip>
+        <Switch on={zone.fairDepth} onChange={(v) => onChange({ ...zone, fairDepth: v })} />
+      </div>
     </div>
   );
 };

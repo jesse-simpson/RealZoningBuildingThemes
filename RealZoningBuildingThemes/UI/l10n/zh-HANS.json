@@ -241,5 +241,9 @@
   "List.PacksTip": "只显示所选自定义分区、资产包和资产中的建筑",
   "List.PacksNone": "自定义来源",
   "List.PacksSome": "{n} 个自定义来源",
-  "List.PacksClear": "清除"
+  "List.PacksClear": "清除",
+  "Rules.Variety": "混合相近的设计",
+  "Rules.VarietyTip": "每个地块从得分不低于最佳 10% 以内的设计中随机选一个建造，而不是总选最佳（游戏的做法，会重复少数设计）。",
+  "Rules.FairDepth": "公平的地块深度",
+  "Rules.FairDepthTip": "比地块浅一格的设计也计入其后方那一格。游戏不计入，因此在 6 格深的地块上会把 5 格深的设计排在 4 格深的之下。"
 }

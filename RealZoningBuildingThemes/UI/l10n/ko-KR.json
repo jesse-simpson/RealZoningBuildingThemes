@@ -241,5 +241,9 @@
   "List.PacksTip": "선택한 사용자 구역, 에셋 팩, 에셋의 건물만 표시",
   "List.PacksNone": "사용자 소스",
   "List.PacksSome": "사용자 소스 {n}개",
-  "List.PacksClear": "지우기"
+  "List.PacksClear": "지우기",
+  "Rules.Variety": "비슷한 디자인 섞기",
+  "Rules.VarietyTip": "각 부지에 항상 최고 점수의 디자인 대신, 최고 점수에서 10% 이내인 디자인 중 무작위로 고른 것을 짓습니다 (몇몇 디자인이 반복되는 게임의 방식과 다름).",
+  "Rules.FairDepth": "공정한 부지 깊이",
+  "Rules.FairDepthTip": "부지보다 한 칸 얕은 디자인에도 뒤쪽 칸을 점수에 반영합니다. 게임은 반영하지 않아 깊이 6 부지에서 깊이 5 디자인을 깊이 4보다 낮게 평가합니다."
 }

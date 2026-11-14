@@ -241,5 +241,9 @@
   "List.PacksTip": "Mostrar só edifícios das zonas, pacotes de assets e assets personalizados escolhidos",
   "List.PacksNone": "Fontes personalizadas",
   "List.PacksSome": "{n} fontes personalizadas",
-  "List.PacksClear": "Limpar"
+  "List.PacksClear": "Limpar",
+  "Rules.Variety": "Misturar projetos parecidos",
+  "Rules.VarietyTip": "Cada lote recebe um projeto sorteado entre os que pontuam até 10% abaixo do melhor, em vez de sempre o melhor (o jeito do jogo, que repete poucos projetos).",
+  "Rules.FairDepth": "Profundidade justa",
+  "Rules.FairDepthTip": "Um projeto uma célula mais raso que o lote ganha crédito pela célula de trás. O jogo não dá, e assim em lotes de 6 classifica projetos de 5 abaixo dos de 4."
 }

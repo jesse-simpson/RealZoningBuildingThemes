@@ -83,6 +83,20 @@ namespace RealZoningBuildingThemes.Zones
         [JsonProperty("preferSameDesign")] public bool PreferSameDesign = true;
 
         /// <summary>
+        /// Variety: each lot grows a design drawn at random from those scoring within 10% of the
+        /// best of their home zone, instead of always the best (the game's way, which repeats a
+        /// few designs). Missing in older files: on.
+        /// </summary>
+        [JsonProperty("variety")] public bool Variety = true;
+
+        /// <summary>
+        /// Fair depth: a design one cell shallower than the lot gets credit for the cell behind
+        /// it, like any other spare depth. The game gives none, so on 6-deep lots 4-deep designs
+        /// outscore 5-deep ones. Missing in older files: on.
+        /// </summary>
+        [JsonProperty("fairDepth")] public bool FairDepth = true;
+
+        /// <summary>
         /// Retired: out of the toolbar and the panel's main list, but still created at load, so
         /// any city that still has it painted keeps working. Retiring rezones the current city first.
         /// </summary>

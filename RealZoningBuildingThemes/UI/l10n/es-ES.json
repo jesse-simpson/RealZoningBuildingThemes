@@ -241,5 +241,9 @@
   "List.PacksTip": "Mostrar solo edificios de las zonas, paquetes de assets y assets personalizados que elijas",
   "List.PacksNone": "Fuentes personalizadas",
   "List.PacksSome": "{n} fuentes personalizadas",
-  "List.PacksClear": "Borrar"
+  "List.PacksClear": "Borrar",
+  "Rules.Variety": "Mezclar diseños parecidos",
+  "Rules.VarietyTip": "Cada parcela recibe un diseño al azar entre los que puntúan hasta un 10 % por debajo del mejor, en lugar de siempre el mejor (como hace el juego, que repite pocos diseños).",
+  "Rules.FairDepth": "Profundidad justa",
+  "Rules.FairDepthTip": "Un diseño una celda menos profundo que su parcela recibe crédito por la celda de detrás. El juego no lo da, así que en parcelas de 6 de fondo clasifica los diseños de 5 por debajo de los de 4."
 }

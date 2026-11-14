@@ -62,6 +62,12 @@ A zone's rules filter on these facts, and a building must pass every rule that i
 
 This is what lets one zone mix themes, densities, and uses such as residential and commercial. Residential candidates of different densities are ranked on the custom zone's own density demand, so a house and a row house compete on fit and location.
 
+Within a lot, candidates are grouped by home zone, and every home zone whose best design scores at least half the overall best gets an equal chance at the lot. Two zone settings, both on by default, reduce repetition further:
+- **Mix similar designs**: the lot grows a design drawn at random from those scoring within 10% of their home zone's best, instead of always the best (the game's way, which repeats a few designs).
+- **Fair lot depth**: lots always take the full depth of the zoned cells, and the game gives a design one cell shallower than its lot no credit for the cell behind it, so on 6-deep lots it ranks 5-deep designs below 4-deep ones. With this on, that cell counts like any other.
+
+Zoning depth also decides what grows: only about 1 in 8 level 1 designs is 6 cells deep, so zoning 4 or 5 cells deep, or setting a lot depth limit, brings shallower designs into play.
+
 **Keeping buildings.** The game's zone check condemns a grown building whose lot cells are not its home zone, which would include everything grown in a custom zone. The mod replaces that check with one that also accepts custom-zone cells that allow the building. When Plop the Growables is installed, this check runs in place of Plop the Growables' own and follows its despawn setting. A pardon pass stays as a safety net, lifting any such condemnation before the game can demolish the building.
 
 **Level-ups.** The game levels a building up by picking a random next-level design from its home zone. For buildings in custom zones, the mod:

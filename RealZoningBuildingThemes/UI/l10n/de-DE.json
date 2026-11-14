@@ -241,5 +241,9 @@
   "List.PacksTip": "Nur Gebäude aus den gewählten eigenen Zonen, Asset-Paketen und Assets zeigen",
   "List.PacksNone": "Eigene Quellen",
   "List.PacksSome": "{n} eigene Quellen",
-  "List.PacksClear": "Leeren"
+  "List.PacksClear": "Leeren",
+  "Rules.Variety": "Ähnliche Entwürfe mischen",
+  "Rules.VarietyTip": "Jedes Grundstück erhält einen zufälligen Entwurf aus denen, die höchstens 10 % unter dem besten liegen, statt immer des besten (so macht es das Spiel, das wenige Entwürfe wiederholt).",
+  "Rules.FairDepth": "Faire Grundstückstiefe",
+  "Rules.FairDepthTip": "Ein Entwurf, der eine Zelle weniger tief ist als sein Grundstück, bekommt die Zelle dahinter angerechnet. Das Spiel rechnet sie nicht an und stuft so auf 6 Zellen tiefen Grundstücken 5 tiefe Entwürfe unter 4 tiefe."
 }

@@ -500,6 +500,7 @@ namespace RealZoningBuildingThemes.Zones
                     return;
                 }
 
+                var candidates = new NativeList<Candidate>(64, Allocator.Temp);
                 var owners = chunk.GetNativeArray(ref ownerHandle);
                 var curvePositions = chunk.GetNativeArray(ref curvePositionHandle);
                 var blocks = chunk.GetNativeArray(ref blockHandle);
@@ -518,7 +519,7 @@ namespace RealZoningBuildingThemes.Zones
                         Entity zonePrefab = zonePrefabs[vacantLot.m_Type];
 
                         // Only our zones with a non-empty allow-list.
-                        if (!ourZoneLookup.HasComponent(zonePrefab) ||
+                        if (!ourZoneLookup.TryGetComponent(zonePrefab, out RzbtZone settings) ||
                             !allowedBuildingLookup.TryGetBuffer(zonePrefab, out var allowed) ||
                             allowed.Length == 0 ||
                             !zoneDataLookup.TryGetComponent(zonePrefab, out var zoneData))
@@ -545,19 +546,19 @@ namespace RealZoningBuildingThemes.Zones
                         int types = AllowedTypes(allowed);
                         if ((types & 1) != 0 && spawnResidential)
                         {
-                            TryAddLot(allowed, AreaType.Residential, ref bestResidential, ref random, owner.m_Owner, curvePosScalar, entity,
+                            TryAddLot(allowed, settings, ref candidates, AreaType.Residential, ref bestResidential, ref random, owner.m_Owner, curvePosScalar, entity,
                                 vacantLot.m_Area, vacantLot.m_Flags, vacantLot.m_Height, zoneData, true, false, rankDemand);
                         }
 
                         if ((types & 2) != 0 && spawnCommercial)
                         {
-                            TryAddLot(allowed, AreaType.Commercial, ref bestCommercial, ref random, owner.m_Owner, curvePosScalar, entity,
+                            TryAddLot(allowed, settings, ref candidates, AreaType.Commercial, ref bestCommercial, ref random, owner.m_Owner, curvePosScalar, entity,
                                 vacantLot.m_Area, vacantLot.m_Flags, vacantLot.m_Height, zoneData, true, false, rankDemand);
                         }
 
                         if ((types & 4) != 0 && (spawnIndustrial || spawnStorage))
                         {
-                            TryAddLot(allowed, AreaType.Industrial, ref bestIndustrial, ref random, owner.m_Owner, curvePosScalar, entity,
+                            TryAddLot(allowed, settings, ref candidates, AreaType.Industrial, ref bestIndustrial, ref random, owner.m_Owner, curvePosScalar, entity,
                                 vacantLot.m_Area, vacantLot.m_Flags, vacantLot.m_Height, zoneData, spawnIndustrial, spawnStorage, rankDemand);
                         }
                     }
@@ -577,6 +578,8 @@ namespace RealZoningBuildingThemes.Zones
                 {
                     industrialQ.Enqueue(bestIndustrial);
                 }
+
+                candidates.Dispose();
             }
 
             private bool IsLocked(Entity prefab) => lockedLookup.HasComponent(prefab) && lockedLookup.IsComponentEnabled(prefab);
@@ -614,7 +617,7 @@ namespace RealZoningBuildingThemes.Zones
                 return math.lerp(curvePosition.m_CurvePosition.x, curvePosition.m_CurvePosition.y, s);
             }
 
-            private void TryAddLot(DynamicBuffer<RzbtAllowedBuilding> allowed, AreaType type, ref ZoneSpawnSystem.SpawnLocation bestLocation,
+            private void TryAddLot(DynamicBuffer<RzbtAllowedBuilding> allowed, RzbtZone settings, ref NativeList<Candidate> candidates, AreaType type, ref ZoneSpawnSystem.SpawnLocation bestLocation,
                 ref Random random, Entity road, float curvePos, Entity entity, int4 area, LotFlags flags, int height,
                 ZoneData zoneData, bool normal, bool storage, int rankDemand)
             {
@@ -641,7 +644,7 @@ namespace RealZoningBuildingThemes.Zones
                 float landValue = landValueLookup[road].m_LandValue;
                 float maxHeight = height - position.y;
 
-                if (SelectBuilding(allowed, type, ref spawnLocation, ref random, availabilities, curvePos, pollution, landValue, maxHeight, normal, storage, rankDemand) &&
+                if (SelectBuilding(allowed, settings, ref candidates, type, ref spawnLocation, ref random, availabilities, curvePos, pollution, landValue, maxHeight, normal, storage, rankDemand) &&
                     spawnLocation.m_Priority > bestLocation.m_Priority)
                 {
                     bestLocation = spawnLocation;
@@ -658,7 +661,15 @@ namespace RealZoningBuildingThemes.Zones
                 public int m_Index;
             }
 
-            private bool SelectBuilding(DynamicBuffer<RzbtAllowedBuilding> allowed, AreaType type, ref ZoneSpawnSystem.SpawnLocation location,
+            /// <summary>A scored design, kept while a lot is evaluated so Variety can draw among the near-best.</summary>
+            public struct Candidate
+            {
+                public int m_Index;
+                public float m_Priority;
+                public Entity m_HomeZone;
+            }
+
+            private bool SelectBuilding(DynamicBuffer<RzbtAllowedBuilding> allowed, RzbtZone settings, ref NativeList<Candidate> candidates, AreaType type, ref ZoneSpawnSystem.SpawnLocation location,
                 ref Random random, DynamicBuffer<ResourceAvailability> availabilities,
                 float curvePos, float3 pollution, float landValue, float maxHeight, bool normal, bool storage, int rankDemand)
             {
@@ -668,6 +679,8 @@ namespace RealZoningBuildingThemes.Zones
                 // Best candidate per home zone (one theme and density of the game's), and overall.
                 var groups = new FixedList4096Bytes<GroupBest>();
                 float overallBest = 0f;
+                bool variety = settings.m_VarietyBand > 0f;
+                candidates.Clear();
 
                 for (int i = 0; i < allowed.Length; i++)
                 {
@@ -737,7 +750,15 @@ namespace RealZoningBuildingThemes.Zones
                         demand = math.max(rankDemand, minDemand); // rank on the zone's own density bar
                     }
 
+                    // The game gives no credit for spare cells when a design is exactly one cell
+                    // narrower or shallower than the lot. For width that is fair (a one-cell gap
+                    // beside a building holds nothing), but for depth it ranks 5-deep designs below
+                    // 4-deep ones on 6-deep lots; Fair depth credits the cell behind like any other.
                     int2 spare = math.select(maxLotSize - lotSize, 0, lotSize == maxLotSize - 1);
+                    if (settings.m_FullDepthCredit)
+                    {
+                        spare.y = maxLotSize.y - lotSize.y;
+                    }
                     float priority = lotSize.x * lotSize.y * random.NextFloat(1f, 1.05f);
                     priority += spare.x * lotSize.y * random.NextFloat(0.95f, 1f);
                     priority += maxLotSize.x * spare.y * random.NextFloat(0.55f, 0.6f);
@@ -782,6 +803,11 @@ namespace RealZoningBuildingThemes.Zones
                     }
 
                     overallBest = math.max(overallBest, priority);
+                    if (variety)
+                    {
+                        candidates.Add(new Candidate { m_Index = i, m_Priority = priority, m_HomeZone = spawnableData.m_ZonePrefab });
+                    }
+
                     int g = 0;
                     while (g < groups.Length && groups[g].m_HomeZone != spawnableData.m_ZonePrefab)
                     {
@@ -831,7 +857,33 @@ namespace RealZoningBuildingThemes.Zones
 
                     if (pick-- == 0)
                     {
-                        location.m_Building = allowed[groups[g].m_Index].m_Building;
+                        // Variety: any design of this home zone that scores within the band of its
+                        // best has an equal chance; without it, the best wins, as in the game.
+                        int chosen = groups[g].m_Index;
+                        if (variety)
+                        {
+                            float floor = groups[g].m_Priority * (1f - settings.m_VarietyBand);
+                            int near = 0;
+                            for (int c = 0; c < candidates.Length; c++)
+                            {
+                                if (candidates[c].m_HomeZone == groups[g].m_HomeZone && candidates[c].m_Priority >= floor)
+                                {
+                                    near++;
+                                }
+                            }
+
+                            int draw = near > 1 ? random.NextInt(near) : 0;
+                            for (int c = 0; c < candidates.Length; c++)
+                            {
+                                if (candidates[c].m_HomeZone == groups[g].m_HomeZone && candidates[c].m_Priority >= floor && draw-- == 0)
+                                {
+                                    chosen = candidates[c].m_Index;
+                                    break;
+                                }
+                            }
+                        }
+
+                        location.m_Building = allowed[chosen].m_Building;
                         location.m_AreaType = type;
                         chosenBuildingData = buildingLookup[location.m_Building];
                         location.m_Priority = overallBest;

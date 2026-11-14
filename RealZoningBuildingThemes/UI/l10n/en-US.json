@@ -241,5 +241,9 @@
   "List.PacksTip": "Show only buildings from the custom zones, asset packs and assets you pick",
   "List.PacksNone": "Custom sources",
   "List.PacksSome": "{n} custom sources",
-  "List.PacksClear": "Clear"
+  "List.PacksClear": "Clear",
+  "Rules.Variety": "Mix similar designs",
+  "Rules.VarietyTip": "Each lot grows a design drawn at random from those scoring within 10% of the best, instead of always the best one (the game's way, which repeats a few designs).",
+  "Rules.FairDepth": "Fair lot depth",
+  "Rules.FairDepthTip": "Give a design one cell shallower than its lot credit for the cell behind it. The game gives none, so on 6-deep lots it ranks 5-deep designs below 4-deep ones."
 }

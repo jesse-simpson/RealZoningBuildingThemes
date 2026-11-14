@@ -446,6 +446,9 @@ namespace RealZoningBuildingThemes.Zones
             }
         }
 
+        /// <summary>How far below the best a design may score and still be drawn, when a zone has Variety on.</summary>
+        public const float kVarietyBand = 0.1f;
+
         private void ApplyRules()
         {
             var timer = System.Diagnostics.Stopwatch.StartNew();
@@ -466,6 +469,11 @@ namespace RealZoningBuildingThemes.Zones
 
                     // A zone removed from the file keeps its prefab until restart, but allows nothing.
                     ZoneDefinition definition = ZoneLibrary.FindByPrefabName(prefabName);
+                    EntityManager.SetComponentData(zoneEntity, new RzbtZone
+                    {
+                        m_VarietyBand = definition != null && definition.Variety ? kVarietyBand : 0f,
+                        m_FullDepthCredit = definition != null && definition.FairDepth,
+                    });
                     var rules = new ZoneRules { Index = zoneIndex, PrefabName = prefabName, Definition = definition };
                     m_RulesByIndex[zoneIndex] = rules;
                     if (definition == null)

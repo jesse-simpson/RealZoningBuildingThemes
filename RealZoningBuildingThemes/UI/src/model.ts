@@ -49,6 +49,10 @@ export interface ZoneDef {
   include: string[];
   exclude: string[];
   preferSameDesign: boolean;
+  /** Draw among designs within 10% of the best for a lot, instead of always the best. */
+  variety: boolean;
+  /** Credit the cell behind a design one cell shallower than its lot (the game gives none). */
+  fairDepth: boolean;
   /** Out of the toolbar and main list; still loaded so other cities that use it keep working. */
   retired?: boolean;
 }
@@ -375,7 +379,7 @@ export const STATUS_LABEL: Record<Status, string> = { rule: "Included by rule", 
 
 // ---- Pending changes
 
-const FIELDS: (keyof ZoneDef)[] = ["name", "uses", "themes", "includeShared", "minHeight", "maxHeight", "minLotWidth", "maxLotWidth", "minLotDepth", "maxLotDepth", "setbacks", "minSetback", "maxSetback", "fronts", "minFront", "maxFront", "parking", "preferSameDesign"];
+const FIELDS: (keyof ZoneDef)[] = ["name", "uses", "themes", "includeShared", "minHeight", "maxHeight", "minLotWidth", "maxLotWidth", "minLotDepth", "maxLotDepth", "setbacks", "minSetback", "maxSetback", "fronts", "minFront", "maxFront", "parking", "preferSameDesign", "variety", "fairDepth"];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 

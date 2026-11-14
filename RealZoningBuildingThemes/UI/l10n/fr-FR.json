@@ -241,5 +241,9 @@
   "List.PacksTip": "N'afficher que les bâtiments des zones, packs d'assets et assets personnalisés choisis",
   "List.PacksNone": "Sources personnalisées",
   "List.PacksSome": "{n} sources personnalisées",
-  "List.PacksClear": "Effacer"
+  "List.PacksClear": "Effacer",
+  "Rules.Variety": "Mélanger les modèles proches",
+  "Rules.VarietyTip": "Chaque parcelle reçoit un modèle tiré au hasard parmi ceux à moins de 10 % du meilleur, au lieu de toujours le meilleur (la méthode du jeu, qui répète quelques modèles).",
+  "Rules.FairDepth": "Profondeur équitable",
+  "Rules.FairDepthTip": "Un modèle moins profond d'une case que sa parcelle est crédité de la case derrière lui. Le jeu ne la compte pas, et classe ainsi sur des parcelles de 6 les modèles de 5 sous ceux de 4."
 }

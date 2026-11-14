@@ -241,5 +241,9 @@
   "List.PacksTip": "Pokaż tylko budynki z wybranych własnych stref, pakietów zasobów i zasobów",
   "List.PacksNone": "Własne źródła",
   "List.PacksSome": "Własne źródła: {n}",
-  "List.PacksClear": "Wyczyść"
+  "List.PacksClear": "Wyczyść",
+  "Rules.Variety": "Mieszaj podobne projekty",
+  "Rules.VarietyTip": "Każda działka dostaje losowy projekt spośród tych, które mają wynik do 10% gorszy od najlepszego, zamiast zawsze najlepszego (jak robi gra, powtarzając kilka projektów).",
+  "Rules.FairDepth": "Sprawiedliwa głębokość",
+  "Rules.FairDepthTip": "Projekt o jedną komórkę płytszy niż działka dostaje punkty za komórkę za nim. Gra ich nie daje, więc na działkach o głębokości 6 stawia projekty o głębokości 5 niżej niż o głębokości 4."
 }
