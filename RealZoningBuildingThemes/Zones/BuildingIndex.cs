@@ -25,7 +25,9 @@ namespace RealZoningBuildingThemes.Zones
         public int LotDepth;      // cells back from the road
         public float Height;
         public float? SetbackMin; // narrower side, metres; null when the model has no mesh data
-        public float? FrontSetback; // lot front (road edge) to the model's furthest-forward point, porches and awnings included; negative when it overhangs
+        public float? FrontSetback;
+        public int Homes; // households the building holds; 0 for non-residential
+        public float? Density; // homes per acre of its own lot (gross of yards, net of streets); null for non-residential // lot front (road edge) to the model's furthest-forward point, porches and awnings included; negative when it overhangs
         public bool Parking;      // any on-lot parking, driveways included
         public bool Signature;
 
@@ -50,6 +52,7 @@ namespace RealZoningBuildingThemes.Zones
     public static class BuildingIndex
     {
         private const float kCellSize = 8f;
+        private const float kSquareMetresPerAcre = 4046.856f;
         private static readonly HashSet<string> s_UseWords = new HashSet<string> { "Residential", "Commercial", "Office", "Industrial" };
         private static readonly Regex s_Level = new Regex(@"_L[1-5](?=_|$)", RegexOptions.Compiled);
         private static readonly Regex s_PackPrefix = new Regex(@"^([A-Za-z0-9]+)-", RegexOptions.Compiled);
@@ -166,6 +169,16 @@ namespace RealZoningBuildingThemes.Zones
                 float halfLot = building.m_LotSize.x * kCellSize * 0.5f;
                 info.SetbackMin = Math.Min(min.x + halfLot, halfLot - max.x);
                 info.FrontSetback = building.m_LotSize.y * kCellSize * 0.5f - max.z; // the lot's front is at +z
+            }
+
+            if (em.HasComponent<BuildingPropertyData>(entity))
+            {
+                info.Homes = em.GetComponentData<BuildingPropertyData>(entity).m_ResidentialProperties;
+                int cells = building.m_LotSize.x * building.m_LotSize.y;
+                if (info.Homes > 0 && cells > 0)
+                {
+                    info.Density = info.Homes / (cells * kCellSize * kCellSize) * kSquareMetresPerAcre;
+                }
             }
 
             info.Parking = HasParking(em, entity);
@@ -505,6 +518,11 @@ namespace RealZoningBuildingThemes.Zones
                 return false;
             }
 
+            if (!DensityMatches(zone, b))
+            {
+                return false;
+            }
+
             if ((zone.MinLotWidth.HasValue && b.LotWidth < zone.MinLotWidth.Value) ||
                 (zone.MaxLotWidth.HasValue && b.LotWidth > zone.MaxLotWidth.Value) ||
                 (zone.MinLotDepth.HasValue && b.LotDepth < zone.MinLotDepth.Value) ||
@@ -543,6 +561,7 @@ namespace RealZoningBuildingThemes.Zones
             }
 
             if ((zone.MinHeight.HasValue && b.Height < zone.MinHeight.Value) || (zone.MaxHeight.HasValue && b.Height > zone.MaxHeight.Value)) return $"height {b.Height:0.#} m";
+            if (!DensityMatches(zone, b)) return $"density {b.Density:0} homes per acre";
             if ((zone.MinLotWidth.HasValue && b.LotWidth < zone.MinLotWidth.Value) || (zone.MaxLotWidth.HasValue && b.LotWidth > zone.MaxLotWidth.Value)) return $"lot {b.LotWidth} wide";
             if ((zone.MinLotDepth.HasValue && b.LotDepth < zone.MinLotDepth.Value) || (zone.MaxLotDepth.HasValue && b.LotDepth > zone.MaxLotDepth.Value)) return $"lot {b.LotDepth} deep";
             if (!SetbackMatches(zone, b)) return b.SetbackMin.HasValue ? $"side setback {b.SetbackMin.Value:0.##} m" : "no model data for setback";
@@ -574,6 +593,22 @@ namespace RealZoningBuildingThemes.Zones
             // Classes on the narrower side; negative means the model overhangs the lot (attached).
             string setbackClass = s < 0.5f ? "attached" : s < 3f ? "narrow" : "detached";
             return zone.Setbacks.Contains(setbackClass);
+        }
+
+        /// <summary>
+        /// Residential density in homes per acre of the building's own lot. Only residential
+        /// buildings are judged; others pass whatever the range. Each level is judged on its own,
+        /// so a maximum also stops level-ups at the level that would exceed it.
+        /// </summary>
+        private static bool DensityMatches(ZoneDefinition zone, BuildingInfo b)
+        {
+            if (!b.Density.HasValue)
+            {
+                return true;
+            }
+
+            float d = b.Density.Value;
+            return (!zone.MinDensity.HasValue || d >= zone.MinDensity.Value) && (!zone.MaxDensity.HasValue || d <= zone.MaxDensity.Value);
         }
 
         /// <summary>Front setback classes: "buildto" (under 1 m), "shallow" (1 to 3 m), "deep" (3 m and over).</summary>

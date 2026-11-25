@@ -425,7 +425,7 @@ namespace RealZoningBuildingThemes.Zones
                 string Q(string v) => v == null ? string.Empty : (v.IndexOfAny(new[] { ',', '"', '\n', '\r' }) >= 0 ? "\"" + v.Replace("\"", "\"\"") + "\"" : v);
                 string F(float? v) => v.HasValue ? v.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : string.Empty;
                 var sb = new System.Text.StringBuilder(m_Index.Count * 160);
-                sb.AppendLine("Building,Design,HomeZone,HomeZonePaintable,Use,Theme,Origin,Source,Packs,Level,LotWidth,LotDepth,Height,SideSetback,FrontSetback,Parking,Signature");
+                sb.AppendLine("Building,Design,HomeZone,HomeZonePaintable,Use,Theme,Origin,Source,Packs,Level,LotWidth,LotDepth,Height,SideSetback,FrontSetback,Parking,Signature,Homes,Density");
                 foreach (BuildingInfo b in m_Index)
                 {
                     sb.Append(Q(b.Name)).Append(',').Append(Q(b.Family)).Append(',').Append(Q(b.HomeZone)).Append(',')
@@ -433,7 +433,7 @@ namespace RealZoningBuildingThemes.Zones
                         .Append(Q(b.Origin)).Append(',').Append(Q(b.Source)).Append(',').Append(Q(string.Join("|", b.Packs))).Append(',')
                         .Append(b.Level).Append(',').Append(b.LotWidth).Append(',').Append(b.LotDepth).Append(',').Append(F(b.Height)).Append(',')
                         .Append(F(b.SetbackMin)).Append(',').Append(F(b.FrontSetback)).Append(',').Append(b.Parking ? 1 : 0).Append(',')
-                        .Append(b.Signature ? 1 : 0).AppendLine();
+                        .Append(b.Signature ? 1 : 0).Append(',').Append(b.Homes).Append(',').Append(F(b.Density)).AppendLine();
                 }
 
                 string path = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(ZoneLibrary.FilePath), "buildings-index.csv");

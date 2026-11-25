@@ -32,6 +32,9 @@ export interface ZoneDef {
   includeShared: boolean;
   minHeight?: number | null;
   maxHeight?: number | null;
+  /** Residential density range, homes per acre of the building's own lot; other uses pass. */
+  minDensity?: number | null;
+  maxDensity?: number | null;
   /** Lot width (cells along the road) and depth (cells back), inclusive; null = no limit. */
   minLotWidth?: number | null;
   maxLotWidth?: number | null;
@@ -71,6 +74,8 @@ export interface Bldg {
   setback: number | null;
   /** Lot front (road edge) to the model's furthest-forward point, porches and awnings included; negative overhangs. */
   front: number | null;
+  /** Homes per acre of its own lot; null for non-residential. */
+  density: number | null;
   parking: boolean;
   signature: boolean;
   thumb: string;
@@ -107,6 +112,7 @@ export function parseBuildings(json: string): Bldg[] {
       source: r[14] ?? "",
       modId: r[15] ?? "",
       front: r[16] ?? null,
+      density: r[17] ?? null,
     }));
   } catch {
     return [];
@@ -291,6 +297,8 @@ export function ruleFailure(z: ZoneDef, b: Bldg): string | null {
 
   if (z.minHeight != null && b.height < z.minHeight) reasons.push(t("Why.TooShort", { h: b.height }));
   if (z.maxHeight != null && b.height > z.maxHeight) reasons.push(t("Why.TooTall", { h: b.height }));
+  if (b.density != null && z.minDensity != null && b.density < z.minDensity) reasons.push(t("Why.TooSparse", { d: Math.round(b.density) }));
+  if (b.density != null && z.maxDensity != null && b.density > z.maxDensity) reasons.push(t("Why.TooDense", { d: Math.round(b.density) }));
   if ((z.minLotWidth != null && b.lotW < z.minLotWidth) || (z.maxLotWidth != null && b.lotW > z.maxLotWidth)) reasons.push(t("Why.LotWide", { n: b.lotW }));
   if ((z.minLotDepth != null && b.lotD < z.minLotDepth) || (z.maxLotDepth != null && b.lotD > z.maxLotDepth)) reasons.push(t("Why.LotDeep", { n: b.lotD }));
 
@@ -379,7 +387,7 @@ export const STATUS_LABEL: Record<Status, string> = { rule: "Included by rule", 
 
 // ---- Pending changes
 
-const FIELDS: (keyof ZoneDef)[] = ["name", "uses", "themes", "includeShared", "minHeight", "maxHeight", "minLotWidth", "maxLotWidth", "minLotDepth", "maxLotDepth", "setbacks", "minSetback", "maxSetback", "fronts", "minFront", "maxFront", "parking", "preferSameDesign", "variety", "fairDepth"];
+const FIELDS: (keyof ZoneDef)[] = ["name", "uses", "themes", "includeShared", "minHeight", "maxHeight", "minDensity", "maxDensity", "minLotWidth", "maxLotWidth", "minLotDepth", "maxLotDepth", "setbacks", "minSetback", "maxSetback", "fronts", "minFront", "maxFront", "parking", "preferSameDesign", "variety", "fairDepth"];
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 

@@ -38,6 +38,15 @@ namespace RealZoningBuildingThemes.Zones
 
         [JsonProperty("maxHeight", NullValueHandling = NullValueHandling.Ignore)] public float? MaxHeight;
 
+        /// <summary>
+        /// Residential density range, in homes per acre of the building's own lot (yards included,
+        /// streets not). Only residential buildings are judged; each level on its own, so a maximum
+        /// also caps how far buildings level up.
+        /// </summary>
+        [JsonProperty("minDensity", NullValueHandling = NullValueHandling.Ignore)] public float? MinDensity;
+
+        [JsonProperty("maxDensity", NullValueHandling = NullValueHandling.Ignore)] public float? MaxDensity;
+
         /// <summary>Lot width in cells along the road, inclusive; null means no limit.</summary>
         [JsonProperty("minLotWidth", NullValueHandling = NullValueHandling.Ignore)] public int? MinLotWidth;
 

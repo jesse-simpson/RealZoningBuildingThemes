@@ -16,6 +16,18 @@ const FRONT_CLASSES = ["buildto", "shallow", "deep"];
 
 const HEIGHT_MAX = 60; // the slider's top end means "no maximum"
 
+// Density slider stops, homes per acre: fine steps at the low end, where house types differ by a
+// few homes, coarser above. The last stop means "no maximum". In-game residential density runs
+// from about 3 (detached houses) to about 1,000 (high density, level 5).
+const DENSITY_STOPS = [0, 2, 4, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 600, 800, 1000];
+const DENSITY_TOP = DENSITY_STOPS.length - 1;
+const densityStop = (v?: number | null, fallback = 0) => {
+  if (v == null) return fallback;
+  let best = 0;
+  DENSITY_STOPS.forEach((s, i) => { if (Math.abs(s - v) < Math.abs(DENSITY_STOPS[best] - v)) best = i; });
+  return best;
+};
+
 interface Props {
   zone: ZoneDef;
   installed: Set<string>;
@@ -75,6 +87,8 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
 
   const low = zone.minHeight ?? 0;
   const high = zone.maxHeight ?? HEIGHT_MAX;
+  const densityLow = densityStop(zone.minDensity, 0);
+  const densityHigh = densityStop(zone.maxDensity, DENSITY_TOP);
 
   return (
     <div className={styles.rules}>
@@ -126,6 +140,21 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
             low={low}
             high={high}
             onChange={(l, h) => onChange({ ...zone, minHeight: l <= 0 ? null : l, maxHeight: h >= HEIGHT_MAX ? null : h })}
+          />
+        </div>
+        <div className={styles.heightRow}>
+          <div className={styles.optionRowTight}>
+            <Tooltip tooltip={t("Rules.DensityTip")}>
+              <div className={styles.optionLabel}>{t("Rules.Density")}</div>
+            </Tooltip>
+            <div className={styles.heightValue}>{densityText(zone.minDensity, zone.maxDensity)}</div>
+          </div>
+          <RangeSlider
+            min={0}
+            max={DENSITY_TOP}
+            low={densityLow}
+            high={densityHigh}
+            onChange={(l, h) => onChange({ ...zone, minDensity: l <= 0 ? null : DENSITY_STOPS[l], maxDensity: h >= DENSITY_TOP ? null : DENSITY_STOPS[h] })}
           />
         </div>
         <LotRange label={t("Rules.LotWidth")} tip={t("Rules.LotWidthTip")} min={zone.minLotWidth} max={zone.maxLotWidth} onChange={(a, b) => onChange({ ...zone, minLotWidth: a, maxLotWidth: b })} />
@@ -192,6 +221,9 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
     </div>
   );
 };
+
+const densityText = (min?: number | null, max?: number | null) =>
+  min != null && max != null ? t("Density.Range", { min, max }) : min != null ? t("Density.Min", { min }) : max != null ? t("Density.Max", { max }) : t("Density.Any");
 
 const heightText = (min?: number | null, max?: number | null) =>
   min != null && max != null ? t("Height.Range", { min, max }) : min != null ? t("Height.Min", { min }) : max != null ? t("Height.Max", { max }) : t("Height.Any");
