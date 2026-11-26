@@ -11,10 +11,10 @@ namespace RealZoningBuildingThemes
     public class Mod : IMod
     {
         public static ILog log = LogManager.GetLogger($"{nameof(RealZoningBuildingThemes)}.{nameof(Mod)}").SetShowsErrorsInUI(false);
-        private Setting m_Setting;
+        private RealZoningSettings m_Setting;
 
         /// <summary>The mod's settings (key bindings are read from here).</summary>
-        public static Setting Settings { get; private set; }
+        public static RealZoningSettings Settings { get; private set; }
 
         public void OnLoad(UpdateSystem updateSystem)
         {
@@ -30,13 +30,13 @@ namespace RealZoningBuildingThemes
                 modFolder = System.IO.Path.GetDirectoryName(asset.path);
             }
 
-            m_Setting = new Setting(this);
+            m_Setting = new RealZoningSettings(this);
             m_Setting.RegisterInOptionsUI();
             ModLocalization.Register(modFolder, m_Setting);
             m_Setting.RegisterKeyBindings();
             Settings = m_Setting;
 
-            AssetDatabase.global.LoadSettings(nameof(RealZoningBuildingThemes), m_Setting, new Setting(this));
+            AssetDatabase.global.LoadSettings(nameof(RealZoningBuildingThemes), m_Setting, new RealZoningSettings(this));
             log.Info($"Options at load: {m_Setting.Describe()}.");
 
 

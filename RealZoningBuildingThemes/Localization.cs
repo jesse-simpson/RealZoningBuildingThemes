@@ -16,7 +16,7 @@ namespace RealZoningBuildingThemes
     /// </summary>
     public static class ModLocalization
     {
-        public static void Register(string modFolder, Setting setting)
+        public static void Register(string modFolder, RealZoningSettings setting)
         {
             var manager = GameManager.instance.localizationManager;
             string folder = string.IsNullOrEmpty(modFolder) ? null : Path.Combine(modFolder, "l10n");
@@ -65,9 +65,9 @@ namespace RealZoningBuildingThemes
     public class LocaleFile : IDictionarySource
     {
         private readonly string m_Path;
-        private readonly Setting m_Setting;
+        private readonly RealZoningSettings m_Setting;
 
-        public LocaleFile(string path, Setting setting)
+        public LocaleFile(string path, RealZoningSettings setting)
         {
             m_Path = path;
             m_Setting = setting;
@@ -102,29 +102,29 @@ namespace RealZoningBuildingThemes
             }
 
             Map("Options.Name", m_Setting.GetSettingsLocaleID());
-            Map("Options.Tab", m_Setting.GetOptionTabLocaleID(Setting.kSection));
-            Map("Options.GroupZones", m_Setting.GetOptionGroupLocaleID(Setting.kZonesGroup));
-            Map("Options.GroupHotkey", m_Setting.GetOptionGroupLocaleID(Setting.kHotkeyGroup));
-            Map("Zones.Uninstall", m_Setting.GetOptionLabelLocaleID(nameof(Setting.PrepareUninstall)));
-            Map("Zones.UninstallTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.PrepareUninstall)));
-            Map("Zones.UninstallConfirm", m_Setting.GetOptionWarningLocaleID(nameof(Setting.PrepareUninstall)));
-            Map("Options.GroupGrowth", m_Setting.GetOptionGroupLocaleID(Setting.kGrowthGroup));
-            Map("Rules.Variety", m_Setting.GetOptionLabelLocaleID(nameof(Setting.Variety)));
-            Map("Rules.VarietyTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.Variety)));
-            Map("Options.VarietyBand", m_Setting.GetOptionLabelLocaleID(nameof(Setting.VarietyBand)));
-            Map("Options.VarietyBandDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.VarietyBand)));
-            Map("Rules.FairDepth", m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairDepth)));
-            Map("Rules.FairDepthTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.FairDepth)));
-            Map("Rules.PreferSame", m_Setting.GetOptionLabelLocaleID(nameof(Setting.PreferSameDesign)));
-            Map("Options.PreferSameDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.PreferSameDesign)));
-            Map("Options.MinDemand", m_Setting.GetOptionLabelLocaleID(nameof(Setting.MinDemand)));
-            Map("Options.MinDemandDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.MinDemand)));
-            Map("Options.TogglePanel", m_Setting.GetOptionLabelLocaleID(nameof(Setting.TogglePanelBinding)));
-            Map("Options.TogglePanelDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.TogglePanelBinding)));
-            Map("Options.TogglePanel", m_Setting.GetBindingKeyLocaleID(Setting.kTogglePanelAction));
+            Map("Options.Tab", m_Setting.GetOptionTabLocaleID(RealZoningSettings.kSection));
+            Map("Options.GroupZones", m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kZonesGroup));
+            Map("Options.GroupHotkey", m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kHotkeyGroup));
+            Map("Zones.Uninstall", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PrepareUninstall)));
+            Map("Zones.UninstallTip", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PrepareUninstall)));
+            Map("Zones.UninstallConfirm", m_Setting.GetOptionWarningLocaleID(nameof(RealZoningSettings.PrepareUninstall)));
+            Map("Options.GroupGrowth", m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kGrowthGroup));
+            Map("Rules.Variety", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.Variety)));
+            Map("Rules.VarietyTip", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.Variety)));
+            Map("Options.VarietyBand", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.VarietyBand)));
+            Map("Options.VarietyBandDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.VarietyBand)));
+            Map("Rules.FairDepth", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.FairDepth)));
+            Map("Rules.FairDepthTip", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.FairDepth)));
+            Map("Rules.PreferSame", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PreferSameDesign)));
+            Map("Options.PreferSameDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PreferSameDesign)));
+            Map("Options.MinDemand", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.MinDemand)));
+            Map("Options.MinDemandDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.MinDemand)));
+            Map("Options.TogglePanel", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.TogglePanelBinding)));
+            Map("Options.TogglePanelDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.TogglePanelBinding)));
+            Map("Options.TogglePanel", m_Setting.GetBindingKeyLocaleID(RealZoningSettings.kTogglePanelAction));
             Map("Options.Name", m_Setting.GetBindingMapLocaleID());
-            Map("Options.ResetHotkey", m_Setting.GetOptionLabelLocaleID(nameof(Setting.ResetHotkey)));
-            Map("Options.ResetHotkeyDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.ResetHotkey)));
+            Map("Options.ResetHotkey", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.ResetHotkey)));
+            Map("Options.ResetHotkeyDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.ResetHotkey)));
             Map("Toolbar.Tab", $"SubServices.NAME[{ZoneSetupSystem.CategoryName}]");
             Map("Toolbar.TabDesc", $"Assets.SUB_SERVICE_DESCRIPTION[{ZoneSetupSystem.CategoryName}]");
 

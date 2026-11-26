@@ -77,6 +77,8 @@ namespace RealZoningBuildingThemes.Zones
         private int m_GatePasses;
         private int m_GateCommercialOpen;
         private int m_GateCommercialRaw;
+        private bool m_LoggedFastSpawn;
+        private int m_GateFastSpawn;
 
         private System.Reflection.FieldInfo[] m_BarFields;
         private static readonly string[] kBarFieldNames =
@@ -286,6 +288,16 @@ namespace RealZoningBuildingThemes.Zones
         {
             // The game's overall gates: no type grows while its demand bar is empty.
             bool fastSpawn = m_ZoneSpawnSystem.debugFastSpawn;
+
+            // The game's "fast spawn" debug switch (developer mode's Super Fast Building, or a mod
+            // that turns it on) makes every zone, the game's and ours, grow regardless of demand.
+            if (fastSpawn != m_LoggedFastSpawn)
+            {
+                m_LoggedFastSpawn = fastSpawn;
+                Mod.log.Info(fastSpawn
+                    ? "Spawn: the game's fast-spawn debug switch was turned on (developer mode or another mod); every zone now grows regardless of demand, and the minimum demand option does not apply."
+                    : "Spawn: the game's fast-spawn debug switch was turned off; demand applies again.");
+            }
             int3 residentialDemand = m_ResidentialDemandSystem.buildingDemand;
             bool spawnResidential = fastSpawn || (residentialDemand.x + residentialDemand.y + residentialDemand.z) / 3 > 0;
             bool spawnCommercial = fastSpawn || m_CommercialDemandSystem.buildingDemand > 0;
@@ -301,16 +313,18 @@ namespace RealZoningBuildingThemes.Zones
 
             // Test build: what the gate saw, summarised about once a minute at normal speed.
             m_GatePasses++;
+            m_GateFastSpawn += fastSpawn ? 1 : 0;
             m_GateCommercialOpen += spawnCommercialOurs ? 1 : 0;
             m_GateCommercialRaw += spawnCommercial ? 1 : 0;
             if (m_GatePasses >= 225)
             {
-                Mod.log.Info($"Spawn gate: minimum {minBar:0}% (settings {(Mod.Settings == null ? "missing" : "loaded")}); bars as we smooth them: {Bars(bars)}; " +
+                Mod.log.Info($"Spawn gate: minimum {minBar:0}% (option {(Mod.Settings == null ? "missing" : (Mod.Settings.MinDemand * 100f).ToString("0") + "%")}, fast spawn on {m_GateFastSpawn} of {m_GatePasses} passes); bars as we smooth them: {Bars(bars)}; " +
                     $"panel: {(m_BarFields != null ? Bars(ReadBars()) : "unreadable")}; raw: {Bars(RawBars())}; " +
                     $"commercial open in custom zones on {m_GateCommercialOpen} of {m_GatePasses} passes (game rule alone: {m_GateCommercialRaw}).");
                 m_GatePasses = 0;
                 m_GateCommercialOpen = 0;
                 m_GateCommercialRaw = 0;
+                m_GateFastSpawn = 0;
             }
 
             var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
@@ -353,7 +367,7 @@ namespace RealZoningBuildingThemes.Zones
                 spawnStorage = spawnStorage,
                 bars = bars,
                 minBar = minBar,
-                varietyBand = (Mod.Settings?.Variety ?? true) ? math.clamp(Mod.Settings?.VarietyBand ?? Setting.kDefaultVarietyBand, 0.01f, 1f) : 0f,
+                varietyBand = (Mod.Settings?.Variety ?? true) ? math.clamp(Mod.Settings?.VarietyBand ?? RealZoningSettings.kDefaultVarietyBand, 0.01f, 1f) : 0f,
                 fullDepthCredit = Mod.Settings?.FairDepth ?? true,
                 zonePreferenceData = preferences,
                 industrialProcesses = m_ProcessQuery.ToComponentDataListAsync<IndustrialProcessData>(World.UpdateAllocator.ToAllocator, out var processJob),

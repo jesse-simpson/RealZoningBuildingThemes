@@ -187,7 +187,7 @@ namespace RealZoningBuildingThemes.Systems
         {
             if (m_ToggleAction == null)
             {
-                m_ToggleAction = Mod.Settings?.GetAction(Setting.kTogglePanelAction);
+                m_ToggleAction = Mod.Settings?.GetAction(RealZoningSettings.kTogglePanelAction);
                 if (m_ToggleAction == null)
                 {
                     return;
