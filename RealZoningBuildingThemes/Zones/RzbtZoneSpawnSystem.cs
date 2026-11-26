@@ -826,6 +826,10 @@ namespace RealZoningBuildingThemes.Zones
                 public Entity m_HomeZone;
                 public float m_Priority;
                 public int m_Index;
+
+                // The best among designs that face exactly the lot's corners (0 when none does).
+                public float m_FitPriority;
+                public int m_FitIndex;
             }
 
             /// <summary>A scored design, kept while a lot is evaluated so Variety can draw among the near-best.</summary>
@@ -834,7 +838,11 @@ namespace RealZoningBuildingThemes.Zones
                 public int m_Index;
                 public float m_Priority;
                 public Entity m_HomeZone;
+                public bool m_AccessFits;
             }
+
+            /// <summary>A home zone's best score for the draws: among designs that face exactly the lot's corners when any design does.</summary>
+            private static float GroupScore(in GroupBest group, bool anyFit) => anyFit ? group.m_FitPriority : group.m_Priority;
 
             private bool SelectBuilding(DynamicBuffer<RzbtAllowedBuilding> allowed, ref NativeList<Candidate> candidates, AreaType type, ref ZoneSpawnSystem.SpawnLocation location,
                 ref Random random, DynamicBuffer<ResourceAvailability> availabilities,
@@ -847,6 +855,8 @@ namespace RealZoningBuildingThemes.Zones
                 var groups = new FixedList4096Bytes<GroupBest>();
                 float overallBest = 0f;
                 bool variety = varietyBand > 0f;
+                bool anyFit = false;
+                float fitBest = 0f;
                 candidates.Clear();
 
                 for (int i = 0; i < allowed.Length; i++)
@@ -983,9 +993,12 @@ namespace RealZoningBuildingThemes.Zones
                     }
 
                     overallBest = math.max(overallBest, priority);
+                    bool accessFits = math.all(lotAccess == buildingAccess);
+                    anyFit |= accessFits;
+                    fitBest = accessFits ? math.max(fitBest, priority) : fitBest;
                     if (variety)
                     {
-                        candidates.Add(new Candidate { m_Index = i, m_Priority = priority, m_HomeZone = spawnableData.m_ZonePrefab });
+                        candidates.Add(new Candidate { m_Index = i, m_Priority = priority, m_HomeZone = spawnableData.m_ZonePrefab, m_AccessFits = accessFits });
                     }
 
                     int g = 0;
@@ -998,12 +1011,32 @@ namespace RealZoningBuildingThemes.Zones
                     {
                         if (groups.Length < groups.Capacity)
                         {
-                            groups.Add(new GroupBest { m_HomeZone = spawnableData.m_ZonePrefab, m_Priority = priority, m_Index = i });
+                            groups.Add(new GroupBest
+                            {
+                                m_HomeZone = spawnableData.m_ZonePrefab,
+                                m_Priority = priority,
+                                m_Index = i,
+                                m_FitPriority = accessFits ? priority : 0f,
+                                m_FitIndex = accessFits ? i : -1,
+                            });
                         }
                     }
-                    else if (priority > groups[g].m_Priority)
+                    else
                     {
-                        groups[g] = new GroupBest { m_HomeZone = spawnableData.m_ZonePrefab, m_Priority = priority, m_Index = i };
+                        GroupBest group = groups[g];
+                        if (priority > group.m_Priority)
+                        {
+                            group.m_Priority = priority;
+                            group.m_Index = i;
+                        }
+
+                        if (accessFits && priority > group.m_FitPriority)
+                        {
+                            group.m_FitPriority = priority;
+                            group.m_FitIndex = i;
+                        }
+
+                        groups[g] = group;
                     }
                 }
 
@@ -1020,20 +1053,29 @@ namespace RealZoningBuildingThemes.Zones
                 // The lot keeps the overall best priority, so how lots compete is unchanged.
                 // A mix range wider than the theme share widens the home zone draw too, so at 100%
                 // every design that fits has the same chance, whatever its score.
+                // Corners stay a hard preference however wide the mix: when any design faces exactly
+                // the lot's corners (a corner design on a corner, a mid-block design mid-block),
+                // only such designs take part in the draws.
                 float share = math.min(kThemeShare, 1f - varietyBand);
+                float reference = anyFit ? fitBest : overallBest;
                 int eligible = 0;
                 for (int g = 0; g < groups.Length; g++)
                 {
-                    if (groups[g].m_Priority >= overallBest * share)
+                    if (GroupScore(groups[g], anyFit) >= reference * share && GroupScore(groups[g], anyFit) > 0f)
                     {
                         eligible++;
                     }
                 }
 
+                if (eligible == 0)
+                {
+                    return false;
+                }
+
                 int pick = random.NextInt(eligible);
                 for (int g = 0; g < groups.Length; g++)
                 {
-                    if (groups[g].m_Priority < overallBest * share)
+                    if (GroupScore(groups[g], anyFit) < reference * share || GroupScore(groups[g], anyFit) <= 0f)
                     {
                         continue;
                     }
@@ -1042,14 +1084,14 @@ namespace RealZoningBuildingThemes.Zones
                     {
                         // Variety: any design of this home zone that scores within the band of its
                         // best has an equal chance; without it, the best wins, as in the game.
-                        int chosen = groups[g].m_Index;
+                        int chosen = anyFit ? groups[g].m_FitIndex : groups[g].m_Index;
                         if (variety)
                         {
-                            float floor = groups[g].m_Priority * (1f - varietyBand);
+                            float floor = GroupScore(groups[g], anyFit) * (1f - varietyBand);
                             int near = 0;
                             for (int c = 0; c < candidates.Length; c++)
                             {
-                                if (candidates[c].m_HomeZone == groups[g].m_HomeZone && candidates[c].m_Priority >= floor)
+                                if (candidates[c].m_HomeZone == groups[g].m_HomeZone && candidates[c].m_Priority >= floor && (candidates[c].m_AccessFits || !anyFit))
                                 {
                                     near++;
                                 }
@@ -1058,7 +1100,7 @@ namespace RealZoningBuildingThemes.Zones
                             int draw = near > 1 ? random.NextInt(near) : 0;
                             for (int c = 0; c < candidates.Length; c++)
                             {
-                                if (candidates[c].m_HomeZone == groups[g].m_HomeZone && candidates[c].m_Priority >= floor && draw-- == 0)
+                                if (candidates[c].m_HomeZone == groups[g].m_HomeZone && candidates[c].m_Priority >= floor && (candidates[c].m_AccessFits || !anyFit) && draw-- == 0)
                                 {
                                     chosen = candidates[c].m_Index;
                                     break;
