@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Budynki rosną w strefach własnych tylko wtedy, gdy pasek popytu ich typu jest co najmniej na tym poziomie: mieszkalne niskie, średnie lub wysokie, komercyjne, przemysłowe lub biurowe. Strefy gry nie są objęte tą zasadą. 0 = zasada gry (dowolny popyt powyżej zera).",
   "Options.GroupGrowth": "Wzrost w strefach własnych",
   "Options.VarietyBand": "Zakres mieszania",
-  "Options.VarietyBandDesc": "Jak blisko najlepszego wyniku musi być projekt, aby mógł zostać wylosowany. Szerszy zakres miesza więcej projektów, także gorzej pasujących do działki.",
+  "Options.VarietyBandDesc": "Jak blisko najlepszego wyniku musi być projekt, aby mógł zostać wylosowany. Szerszy zakres miesza więcej projektów, także gorzej pasujących do działki. Przy 100% każdy projekt mieszczący się na działce ma tę samą szansę, niezależnie od wyniku.",
   "Options.PreferSameDesc": "Gdy budynek awansuje, buduj kolejny poziom jego własnego projektu, jeśli strefa na to pozwala."
 }

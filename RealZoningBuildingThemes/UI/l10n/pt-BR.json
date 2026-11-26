@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Os edifícios crescem nas zonas personalizadas apenas enquanto a barra de demanda do seu tipo estiver pelo menos neste nível: residencial baixa, média ou alta, comercial, industrial ou escritórios. As zonas do jogo não são afetadas. 0 = regra do jogo (qualquer demanda acima de zero).",
   "Options.GroupGrowth": "Crescimento em zonas personalizadas",
   "Options.VarietyBand": "Faixa de mistura",
-  "Options.VarietyBandDesc": "Quão perto da melhor pontuação um projeto precisa estar para ser sorteado. Uma faixa maior mistura mais projetos, inclusive alguns que se encaixam pior no lote.",
+  "Options.VarietyBandDesc": "Quão perto da melhor pontuação um projeto precisa estar para ser sorteado. Uma faixa maior mistura mais projetos, inclusive alguns que se encaixam pior no lote. Em 100%, todo projeto que cabe no lote tem a mesma chance, seja qual for a pontuação.",
   "Options.PreferSameDesc": "Quando um edifício sobe de nível, construir o próximo nível do seu próprio projeto se a zona permitir."
 }

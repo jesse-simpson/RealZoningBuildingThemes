@@ -939,10 +939,13 @@ namespace RealZoningBuildingThemes.Zones
                 // Instead, every home zone whose best design scores at least half the overall best
                 // gets an equal chance at the lot, and the game's ranking picks the design within it.
                 // The lot keeps the overall best priority, so how lots compete is unchanged.
+                // A mix range wider than the theme share widens the home zone draw too, so at 100%
+                // every design that fits has the same chance, whatever its score.
+                float share = math.min(kThemeShare, 1f - varietyBand);
                 int eligible = 0;
                 for (int g = 0; g < groups.Length; g++)
                 {
-                    if (groups[g].m_Priority >= overallBest * kThemeShare)
+                    if (groups[g].m_Priority >= overallBest * share)
                     {
                         eligible++;
                     }
@@ -951,7 +954,7 @@ namespace RealZoningBuildingThemes.Zones
                 int pick = random.NextInt(eligible);
                 for (int g = 0; g < groups.Length; g++)
                 {
-                    if (groups[g].m_Priority < overallBest * kThemeShare)
+                    if (groups[g].m_Priority < overallBest * share)
                     {
                         continue;
                     }

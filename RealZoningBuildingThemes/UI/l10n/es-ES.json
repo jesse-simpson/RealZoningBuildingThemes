@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Los edificios crecen en las zonas personalizadas solo mientras la barra de demanda de su tipo esté al menos a este nivel: residencial baja, media o alta, comercial, industrial u oficinas. Las zonas del juego no se ven afectadas. 0 = la regla del juego (cualquier demanda mayor que cero).",
   "Options.GroupGrowth": "Crecimiento en zonas personalizadas",
   "Options.VarietyBand": "Margen de mezcla",
-  "Options.VarietyBandDesc": "Lo cerca de la mejor puntuación que debe quedar un diseño para poder salir. Un margen mayor mezcla más diseños, incluidos algunos que encajan peor en la parcela.",
+  "Options.VarietyBandDesc": "Lo cerca de la mejor puntuación que debe quedar un diseño para poder salir. Un margen mayor mezcla más diseños, incluidos algunos que encajan peor en la parcela. Al 100 %, todo diseño que quepa en la parcela tiene la misma probabilidad, sea cual sea su puntuación.",
   "Options.PreferSameDesc": "Cuando un edificio sube de nivel, construir el siguiente nivel de su propio diseño si la zona lo permite."
 }

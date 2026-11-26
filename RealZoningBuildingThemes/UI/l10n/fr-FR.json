@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Les bâtiments ne poussent dans les zones personnalisées que si la barre de demande de leur type atteint au moins ce niveau : résidentiel faible, moyen ou élevé, commercial, industriel ou bureaux. Les zones du jeu ne sont pas concernées. 0 = règle du jeu (toute demande supérieure à zéro).",
   "Options.GroupGrowth": "Croissance dans les zones personnalisées",
   "Options.VarietyBand": "Marge de mélange",
-  "Options.VarietyBandDesc": "À quel point un modèle doit approcher le meilleur score pour être tiré. Plus large mélange davantage de modèles, y compris certains moins adaptés à la parcelle.",
+  "Options.VarietyBandDesc": "À quel point un modèle doit approcher le meilleur score pour être tiré. Plus large mélange davantage de modèles, y compris certains moins adaptés à la parcelle. À 100 %, tout modèle qui tient sur la parcelle a la même chance, quel que soit son score.",
   "Options.PreferSameDesc": "Quand un bâtiment monte de niveau, construire le niveau suivant de son propre modèle si la zone l'autorise."
 }

@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Buildings grow in custom zones only while the demand bar of their type is at least this high: residential low, medium or high, commercial, industrial or office. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero).",
   "Options.GroupGrowth": "Growth in custom zones",
   "Options.VarietyBand": "Mix range",
-  "Options.VarietyBandDesc": "How close to the best a design must score to be drawn. Wider mixes more designs, including ones that fit the lot less well.",
+  "Options.VarietyBandDesc": "How close to the best a design must score to be drawn. Wider mixes more designs, including ones that fit the lot less well. At 100%, every design that fits the lot has the same chance, whatever its score.",
   "Options.PreferSameDesc": "When a building levels up, grow the next level of its own design if the zone allows it."
 }

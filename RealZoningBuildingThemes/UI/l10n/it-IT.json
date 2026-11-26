@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Gli edifici crescono nelle zone personalizzate solo finché la barra della domanda del loro tipo è almeno a questo livello: residenziale bassa, media o alta, commerciale, industriale o uffici. Le zone del gioco non sono interessate. 0 = regola del gioco (qualsiasi domanda sopra zero).",
   "Options.GroupGrowth": "Crescita nelle zone personalizzate",
   "Options.VarietyBand": "Margine di mescolanza",
-  "Options.VarietyBandDesc": "Quanto vicino al punteggio migliore deve essere un progetto per essere estratto. Più ampio mescola più progetti, anche alcuni meno adatti al lotto.",
+  "Options.VarietyBandDesc": "Quanto vicino al punteggio migliore deve essere un progetto per essere estratto. Più ampio mescola più progetti, anche alcuni meno adatti al lotto. Al 100%, ogni progetto che entra nel lotto ha la stessa probabilità, qualunque sia il suo punteggio.",
   "Options.PreferSameDesc": "Quando un edificio sale di livello, costruisci il livello successivo del suo stesso progetto se la zona lo consente."
 }

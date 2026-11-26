@@ -258,6 +258,6 @@
   "Options.MinDemandDesc": "Gebäude wachsen in eigenen Zonen nur, solange der Nachfragebalken ihres Typs mindestens so hoch ist: Wohnen niedrig, mittel oder hoch, Gewerbe, Industrie oder Büro. Die Zonen des Spiels sind nicht betroffen. 0 = Regel des Spiels (jede Nachfrage über null).",
   "Options.GroupGrowth": "Wachstum in eigenen Zonen",
   "Options.VarietyBand": "Mischbereich",
-  "Options.VarietyBandDesc": "Wie nah ein Entwurf an der besten Bewertung liegen muss, um gezogen zu werden. Breiter mischt mehr Entwürfe, auch solche, die weniger gut aufs Grundstück passen.",
+  "Options.VarietyBandDesc": "Wie nah ein Entwurf an der besten Bewertung liegen muss, um gezogen zu werden. Breiter mischt mehr Entwürfe, auch solche, die weniger gut aufs Grundstück passen. Bei 100 % hat jeder Entwurf, der aufs Grundstück passt, die gleiche Chance, unabhängig von seiner Bewertung.",
   "Options.PreferSameDesc": "Beim Aufstieg eines Gebäudes die nächste Stufe seines eigenen Entwurfs bauen, wenn die Zone sie erlaubt."
 }
