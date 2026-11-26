@@ -109,11 +109,13 @@ namespace RealZoningBuildingThemes
         public string Describe() =>
             $"minimum demand {MinDemand * 100f:0}%, mix similar designs {(Variety ? "on" : "off")}, mix range {VarietyBand * 100f:0}%, fair lot depth {(FairDepth ? "on" : "off")}, prefer same design {(PreferSameDesign ? "on" : "off")}";
 
+#if RZBT_DEV
         public override void Apply()
         {
             base.Apply();
             Mod.log.Info($"Options: {Describe()}.");
         }
+#endif
 
         public bool NoCityOpen() => GameManager.instance == null || !GameManager.instance.gameMode.IsGame();
 

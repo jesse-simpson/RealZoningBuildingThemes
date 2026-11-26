@@ -73,12 +73,15 @@ namespace RealZoningBuildingThemes.Zones
         private uint m_SmoothedFrame;
         private bool m_SmoothedReady;
 
-        // Test build: a summary of the minimum demand gate about once a minute of game time.
+        private bool m_LoggedFastSpawn;
+
+#if RZBT_DEV
+        // Test builds: a summary of the minimum demand gate about once a minute of game time.
         private int m_GatePasses;
         private int m_GateCommercialOpen;
         private int m_GateCommercialRaw;
-        private bool m_LoggedFastSpawn;
         private int m_GateFastSpawn;
+#endif
 
         private System.Reflection.FieldInfo[] m_BarFields;
         private static readonly string[] kBarFieldNames =
@@ -87,10 +90,12 @@ namespace RealZoningBuildingThemes.Zones
             "m_CommercialDemand", "m_IndustrialDemand", "m_OfficeDemand",
         };
 
+#if RZBT_DEV
         private readonly System.Diagnostics.Stopwatch m_Timer = new System.Diagnostics.Stopwatch();
         private int m_TimedPasses;
         private double m_TimedMs;
         private double m_MaxMs;
+#endif
 
         // Same pace as the game's ZoneSpawnSystem.
         public override int GetUpdateInterval(SystemUpdatePhase phase) => 16;
@@ -167,6 +172,8 @@ namespace RealZoningBuildingThemes.Zones
         {
             try
             {
+#if RZBT_DEV
+                // Test builds (RZBT_DEV defined): main-thread cost of the spawner, about every 4,096 passes.
                 m_Timer.Restart();
                 UpdateSpawn();
                 m_Timer.Stop();
@@ -180,6 +187,9 @@ namespace RealZoningBuildingThemes.Zones
                     m_TimedMs = 0;
                     m_MaxMs = 0;
                 }
+#else
+                UpdateSpawn();
+#endif
             }
             catch (System.Exception e)
             {
@@ -229,9 +239,12 @@ namespace RealZoningBuildingThemes.Zones
         {
             base.OnGameLoadingComplete(purpose, mode);
             m_SmoothedReady = false;
+#if RZBT_DEV
             m_GatePasses = 0;
             m_GateCommercialOpen = 0;
             m_GateCommercialRaw = 0;
+            m_GateFastSpawn = 0;
+#endif
         }
 
         /// <summary>The game's unsmoothed building demand, in percent.</summary>
@@ -312,6 +325,7 @@ namespace RealZoningBuildingThemes.Zones
             DemandBars bars = SmoothedBars();
             bool spawnCommercialOurs = spawnCommercial && bars.m_Commercial >= minBar;
 
+#if RZBT_DEV
             // Test build: what the gate saw, summarised about once a minute at normal speed.
             m_GatePasses++;
             m_GateFastSpawn += fastSpawn ? 1 : 0;
@@ -327,6 +341,7 @@ namespace RealZoningBuildingThemes.Zones
                 m_GateCommercialRaw = 0;
                 m_GateFastSpawn = 0;
             }
+#endif
 
             var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
             var commercialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);

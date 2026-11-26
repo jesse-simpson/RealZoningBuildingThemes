@@ -8,7 +8,8 @@ Tired of micromanaging 20 different zone types or plopping buildings by hand to 
 
 - **Custom zones**: each zone is based on a game zone (its demand, services and toolbar icon) and can be customized however you would like.
 - **Zoning rules**: restrict what grows by its use, theme or region pack, height, residential density, lot width and depth, side and front setbacks, and parking.
-- **Per-building control**: include or exclude any building by hand, with thumbnails and filters.
+- **Per-building control**: include or exclude any building by hand, with thumbnails and filters, including a filter by asset pack.
+- **Growth options**: in Options, set a minimum demand for custom zones to grow, mix designs so the same buildings repeat less, and fix the game passing over buildings one cell shallower than their lot.
 - **All sources**: vanilla, DLC, region packs and custom assets are all supported. Custom assets are grouped by the asset pack they came from.
 - **Saves that survive without the mod**: every save, autosaves included, is written with game zones in place of custom zones, so a city loads safely even if the mod is removed, broken by a game update, or no longer maintained. Your custom zones come back on load while the mod is installed.
 - **Safe retirement and uninstall**: retiring a custom zone rezones it back to game zones in the open city, with each building returned to its own game zone and empty lots given the zone's base zone. Retired zones can be restored or deleted. "Prepare for uninstall" (in Options) does this for every custom zone in a city, to make the change permanent.
@@ -22,6 +23,8 @@ Tired of micromanaging 20 different zone types or plopping buildings by hand to 
 
 Zones are saved in `ModsData\RealZoningBuildingThemes\zones.json` and shared by all your cities. Where you paint them is saved with each city.
 
+New installs start with seven ready-made zones (Residential Low, Rowhomes, Residential Medium, Mixed Use, Commercial Low, Commercial/Office High, Industrial/Office Low) to edit or build on.
+
 ## Requirements
 
 - **Unified Icon Library**: required for the zone type icons.
@@ -32,12 +35,13 @@ Zones are saved in `ModsData\RealZoningBuildingThemes\zones.json` and shared by 
 - **Placemaker**: supported. Buildings that Outgrow joins and bends count as the design they were made from, so they stay in custom zones that allow that design.
 - **Zone Organizer**: supported. Custom zones stay in a separate tab.
 - **Platter**: mostly works. Custom zones can be painted on parcels created by Platter and the appropriate buildings will grow; however, Platter's building counts will show 0 for each configuration.
+- **Zoning ByLaw Builder**: not compatible. Both mods replace how zones grow buildings, so use one or the other.
 
 ## Uninstalling
 
 Cities saved with version 1.0.2 or later load safely without the mod: custom-zoned areas come back as game zones, with every building on its own game zone, so nothing is demolished. Empty lots there grow buildings of the zone's base zone. Saving the city without the mod makes that permanent; with the mod installed again before that, the custom zones come back.
 
-Cities last saved with an earlier version are not protected until they are saved once with 1.0.2 or later. To make a city's game zones permanent while the mod is installed, go to Options > Real Zoning & Building Themes and press **Prepare for uninstall**, then save.
+Cities last saved with an earlier version are not protected until they are saved once with 1.0.2 or later. To make a city's game zones permanent while the mod is installed, go to Options > Real Zoning & Building Themes > Uninstall and press **Prepare for uninstall**, then save.
 
 Deleting a zone hides it but keeps it registered, so other cities that use it still load safely.
 

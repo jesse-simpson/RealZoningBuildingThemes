@@ -402,7 +402,9 @@ namespace RealZoningBuildingThemes.Zones
             }
 
             Mod.log.Info($"AllowList: indexed {m_Index.Count} growables in {timer.ElapsedMilliseconds} ms ({custom} custom assets from {sources.Count} sources){(m_VariantBase.Count > 0 ? $"; {m_VariantBase.Count} Placemaker reshaped copies count as their designs" : string.Empty)}.");
-            ExportIndexOnce();
+#if RZBT_DEV
+            ExportIndexOnce(); // test builds only
+#endif
         }
 
         private bool m_Exported;
