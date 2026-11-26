@@ -64,6 +64,20 @@ namespace RealZoningBuildingThemes.Zones
         // the city info panel's system: low, medium and high residential, commercial, industrial
         // (the higher of industry and storage) and office. Null when the fields cannot be found.
         private Game.UI.InGame.CityInfoUISystem m_CityInfoUISystem;
+        private SimulationSystem m_SimulationSystem;
+
+        // Our own copy of the bars, smoothed exactly as the game smooths the panel's (rises at
+        // most 0.0125 points a frame, falls at most 0.0625), so the minimum does not depend on
+        // reading the panel. Seeded from the panel when the first pass after a load runs.
+        private DemandBars m_Smoothed;
+        private uint m_SmoothedFrame;
+        private bool m_SmoothedReady;
+
+        // Test build: a summary of the minimum demand gate about once a minute of game time.
+        private int m_GatePasses;
+        private int m_GateCommercialOpen;
+        private int m_GateCommercialRaw;
+
         private System.Reflection.FieldInfo[] m_BarFields;
         private static readonly string[] kBarFieldNames =
         {
@@ -130,6 +144,7 @@ namespace RealZoningBuildingThemes.Zones
             m_CityConfigurationSystem = World.GetOrCreateSystemManaged<CityConfigurationSystem>();
             m_EndFrameBarrier = World.GetOrCreateSystemManaged<EndFrameBarrier>();
             m_CityInfoUISystem = World.GetOrCreateSystemManaged<Game.UI.InGame.CityInfoUISystem>();
+            m_SimulationSystem = World.GetOrCreateSystemManaged<SimulationSystem>();
             m_BarFields = new System.Reflection.FieldInfo[kBarFieldNames.Length];
             for (int i = 0; i < kBarFieldNames.Length; i++)
             {
@@ -208,6 +223,56 @@ namespace RealZoningBuildingThemes.Zones
             };
         }
 
+        protected override void OnGameLoadingComplete(Colossal.Serialization.Entities.Purpose purpose, GameMode mode)
+        {
+            base.OnGameLoadingComplete(purpose, mode);
+            m_SmoothedReady = false;
+            m_GatePasses = 0;
+            m_GateCommercialOpen = 0;
+            m_GateCommercialRaw = 0;
+        }
+
+        /// <summary>The game's unsmoothed building demand, in percent.</summary>
+        private DemandBars RawBars() => new DemandBars
+        {
+            m_Residential = m_ResidentialDemandSystem.buildingDemand,
+            m_Commercial = m_CommercialDemandSystem.buildingDemand,
+            m_Industrial = math.max(m_IndustrialDemandSystem.industrialBuildingDemand, m_IndustrialDemandSystem.storageBuildingDemand),
+            m_Office = m_IndustrialDemandSystem.officeBuildingDemand,
+        };
+
+        /// <summary>
+        /// Advances our smoothed bars to this frame with the game's own rule
+        /// (CityInfoUISystem.AdvanceSmoothDemand), and returns them.
+        /// </summary>
+        private DemandBars SmoothedBars()
+        {
+            uint frame = m_SimulationSystem.frameIndex;
+            if (!m_SmoothedReady || frame < m_SmoothedFrame)
+            {
+                m_Smoothed = ReadBars();
+                m_SmoothedFrame = frame;
+                m_SmoothedReady = true;
+                return m_Smoothed;
+            }
+
+            float delta = frame - m_SmoothedFrame;
+            m_SmoothedFrame = frame;
+            DemandBars raw = RawBars();
+            float Step(float current, float target) => math.clamp(target, current - 0.0625f * delta, current + 0.0125f * delta);
+            m_Smoothed.m_Residential = new float3(
+                Step(m_Smoothed.m_Residential.x, raw.m_Residential.x),
+                Step(m_Smoothed.m_Residential.y, raw.m_Residential.y),
+                Step(m_Smoothed.m_Residential.z, raw.m_Residential.z));
+            m_Smoothed.m_Commercial = Step(m_Smoothed.m_Commercial, raw.m_Commercial);
+            m_Smoothed.m_Industrial = Step(m_Smoothed.m_Industrial, raw.m_Industrial);
+            m_Smoothed.m_Office = Step(m_Smoothed.m_Office, raw.m_Office);
+            return m_Smoothed;
+        }
+
+        private static string Bars(DemandBars b) =>
+            $"residential {b.m_Residential.x:0.#}/{b.m_Residential.y:0.#}/{b.m_Residential.z:0.#}, commercial {b.m_Commercial:0.#}, industrial {b.m_Industrial:0.#}, office {b.m_Office:0.#}";
+
         /// <summary>The demand bars in percent (0 to 100).</summary>
         public struct DemandBars
         {
@@ -231,8 +296,22 @@ namespace RealZoningBuildingThemes.Zones
             // only while the demand bar of its own type (and residential density) is at least the
             // minimum set in Options. The game's own zones keep the game's rule.
             float minBar = fastSpawn ? 0f : (Mod.Settings?.MinDemand ?? 0);
-            DemandBars bars = minBar > 0f ? ReadBars() : default;
+            DemandBars bars = SmoothedBars();
             bool spawnCommercialOurs = spawnCommercial && bars.m_Commercial >= minBar;
+
+            // Test build: what the gate saw, summarised about once a minute at normal speed.
+            m_GatePasses++;
+            m_GateCommercialOpen += spawnCommercialOurs ? 1 : 0;
+            m_GateCommercialRaw += spawnCommercial ? 1 : 0;
+            if (m_GatePasses >= 225)
+            {
+                Mod.log.Info($"Spawn gate: minimum {minBar:0}% (settings {(Mod.Settings == null ? "missing" : "loaded")}); bars as we smooth them: {Bars(bars)}; " +
+                    $"panel: {(m_BarFields != null ? Bars(ReadBars()) : "unreadable")}; raw: {Bars(RawBars())}; " +
+                    $"commercial open in custom zones on {m_GateCommercialOpen} of {m_GatePasses} passes (game rule alone: {m_GateCommercialRaw}).");
+                m_GatePasses = 0;
+                m_GateCommercialOpen = 0;
+                m_GateCommercialRaw = 0;
+            }
 
             var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
             var commercialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
