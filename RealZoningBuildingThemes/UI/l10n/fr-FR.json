@@ -254,6 +254,6 @@
   "Density.Any": "Toute densité",
   "Why.TooSparse": "Trop peu dense ({d} logements/acre)",
   "Why.TooDense": "Trop dense ({d} logements/acre)",
-  "Options.MinCommercial": "Demande commerciale minimale",
-  "Options.MinCommercialDesc": "Les commerces ne poussent dans les zones personnalisées que si la barre de demande commerciale atteint au moins ce niveau. Les zones du jeu ne sont pas concernées. 0 = règle du jeu (toute demande supérieure à zéro)."
+  "Options.MinDemand": "Demande minimale",
+  "Options.MinDemandDesc": "Les bâtiments ne poussent dans les zones personnalisées que si la barre de demande de leur type atteint au moins ce niveau : résidentiel faible, moyen ou élevé, commercial, industriel ou bureaux. Les zones du jeu ne sont pas concernées. 0 = règle du jeu (toute demande supérieure à zéro)."
 }

@@ -254,6 +254,6 @@
   "Density.Any": "Qualquer densidade",
   "Why.TooSparse": "Pouco denso ({d} moradias/acre)",
   "Why.TooDense": "Denso demais ({d} moradias/acre)",
-  "Options.MinCommercial": "Demanda comercial mínima",
-  "Options.MinCommercialDesc": "Comércios crescem nas zonas personalizadas apenas enquanto a barra de demanda comercial estiver pelo menos neste nível. As zonas do jogo não são afetadas. 0 = regra do jogo (qualquer demanda acima de zero)."
+  "Options.MinDemand": "Demanda mínima",
+  "Options.MinDemandDesc": "Os edifícios crescem nas zonas personalizadas apenas enquanto a barra de demanda do seu tipo estiver pelo menos neste nível: residencial baixa, média ou alta, comercial, industrial ou escritórios. As zonas do jogo não são afetadas. 0 = regra do jogo (qualquer demanda acima de zero)."
 }

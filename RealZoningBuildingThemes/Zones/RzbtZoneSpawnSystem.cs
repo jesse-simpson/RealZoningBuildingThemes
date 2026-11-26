@@ -60,10 +60,16 @@ namespace RealZoningBuildingThemes.Zones
         private CityConfigurationSystem m_CityConfigurationSystem;
         private EndFrameBarrier m_EndFrameBarrier;
 
-        // The commercial demand bar as the player sees it (the game's smoothed value, 0 to 1),
-        // read from the city info panel's system. Null when the field cannot be found.
+        // The demand bars as the player sees them (the game's smoothed values, 0 to 1), read from
+        // the city info panel's system: low, medium and high residential, commercial, industrial
+        // (the higher of industry and storage) and office. Null when the fields cannot be found.
         private Game.UI.InGame.CityInfoUISystem m_CityInfoUISystem;
-        private System.Reflection.FieldInfo m_CommercialBarField;
+        private System.Reflection.FieldInfo[] m_BarFields;
+        private static readonly string[] kBarFieldNames =
+        {
+            "m_ResidentialLowDemand", "m_ResidentialMediumDemand", "m_ResidentialHighDemand",
+            "m_CommercialDemand", "m_IndustrialDemand", "m_OfficeDemand",
+        };
 
         private readonly System.Diagnostics.Stopwatch m_Timer = new System.Diagnostics.Stopwatch();
         private int m_TimedPasses;
@@ -124,12 +130,17 @@ namespace RealZoningBuildingThemes.Zones
             m_CityConfigurationSystem = World.GetOrCreateSystemManaged<CityConfigurationSystem>();
             m_EndFrameBarrier = World.GetOrCreateSystemManaged<EndFrameBarrier>();
             m_CityInfoUISystem = World.GetOrCreateSystemManaged<Game.UI.InGame.CityInfoUISystem>();
-            m_CommercialBarField = typeof(Game.UI.InGame.CityInfoUISystem).GetField("m_CommercialDemand",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            if (m_CommercialBarField == null || m_CommercialBarField.FieldType != typeof(float))
+            m_BarFields = new System.Reflection.FieldInfo[kBarFieldNames.Length];
+            for (int i = 0; i < kBarFieldNames.Length; i++)
             {
-                m_CommercialBarField = null;
-                Mod.log.Warn("Spawn: could not read the commercial demand bar; the minimum commercial demand option uses the unsmoothed demand instead.");
+                m_BarFields[i] = typeof(Game.UI.InGame.CityInfoUISystem).GetField(kBarFieldNames[i],
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                if (m_BarFields[i] == null || m_BarFields[i].FieldType != typeof(float))
+                {
+                    m_BarFields = null;
+                    Mod.log.Warn($"Spawn: could not read the demand bars ({kBarFieldNames[i]}); the minimum demand option uses the unsmoothed demand instead.");
+                    break;
+                }
             }
 
             RequireForUpdate(m_VacantLotsQuery);
@@ -162,24 +173,48 @@ namespace RealZoningBuildingThemes.Zones
         }
 
         /// <summary>
-        /// The commercial demand bar in percent, as the game shows it: the smoothed value, which
-        /// rises slowly and falls quickly, so a brief spike in demand does not count.
+        /// The demand bars in percent, as the game shows them: the smoothed values, which rise
+        /// slowly and fall quickly, so a brief spike in demand does not count. Falls back to the
+        /// unsmoothed demand if the panel's values cannot be read.
         /// </summary>
-        private float CommercialBarPercent()
+        private DemandBars ReadBars()
         {
-            if (m_CommercialBarField != null)
+            if (m_BarFields != null)
             {
                 try
                 {
-                    return (float)m_CommercialBarField.GetValue(m_CityInfoUISystem) * 100f;
+                    float Get(int i) => (float)m_BarFields[i].GetValue(m_CityInfoUISystem) * 100f;
+                    return new DemandBars
+                    {
+                        m_Residential = new float3(Get(0), Get(1), Get(2)),
+                        m_Commercial = Get(3),
+                        m_Industrial = Get(4),
+                        m_Office = Get(5),
+                    };
                 }
-                catch (System.Exception)
+                catch (System.Exception e)
                 {
-                    m_CommercialBarField = null;
+                    m_BarFields = null;
+                    Mod.log.Warn(e, "Spawn: reading the demand bars failed; the minimum demand option uses the unsmoothed demand instead.");
                 }
             }
 
-            return m_CommercialDemandSystem.buildingDemand;
+            return new DemandBars
+            {
+                m_Residential = m_ResidentialDemandSystem.buildingDemand,
+                m_Commercial = m_CommercialDemandSystem.buildingDemand,
+                m_Industrial = math.max(m_IndustrialDemandSystem.industrialBuildingDemand, m_IndustrialDemandSystem.storageBuildingDemand),
+                m_Office = m_IndustrialDemandSystem.officeBuildingDemand,
+            };
+        }
+
+        /// <summary>The demand bars in percent (0 to 100).</summary>
+        public struct DemandBars
+        {
+            public float3 m_Residential;
+            public float m_Commercial;
+            public float m_Industrial;
+            public float m_Office;
         }
 
         private void UpdateSpawn()
@@ -192,10 +227,12 @@ namespace RealZoningBuildingThemes.Zones
             bool spawnIndustrial = fastSpawn || (m_IndustrialDemandSystem.industrialBuildingDemand + m_IndustrialDemandSystem.officeBuildingDemand) / 2 > 0;
             bool spawnStorage = fastSpawn || m_IndustrialDemandSystem.storageBuildingDemand > 0;
 
-            // Custom zones can ask for more than the game's "above zero": commercial grows in them
-            // only while the commercial demand bar is at least the minimum set in Options. The
-            // game's own zones keep the game's rule.
-            bool spawnCommercialOurs = spawnCommercial && (fastSpawn || CommercialBarPercent() >= (Mod.Settings?.MinCommercialDemand ?? 0));
+            // Custom zones can ask for more than the game's "above zero": a building grows in them
+            // only while the demand bar of its own type (and residential density) is at least the
+            // minimum set in Options. The game's own zones keep the game's rule.
+            float minBar = fastSpawn ? 0f : (Mod.Settings?.MinDemand ?? 0);
+            DemandBars bars = minBar > 0f ? ReadBars() : default;
+            bool spawnCommercialOurs = spawnCommercial && bars.m_Commercial >= minBar;
 
             var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
             var commercialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
@@ -235,6 +272,8 @@ namespace RealZoningBuildingThemes.Zones
                 spawnCommercial = spawnCommercialOurs,
                 spawnIndustrial = spawnIndustrial,
                 spawnStorage = spawnStorage,
+                bars = bars,
+                minBar = minBar,
                 zonePreferenceData = preferences,
                 industrialProcesses = m_ProcessQuery.ToComponentDataListAsync<IndustrialProcessData>(World.UpdateAllocator.ToAllocator, out var processJob),
 
@@ -522,6 +561,8 @@ namespace RealZoningBuildingThemes.Zones
 
             public RandomSeed randomSeed;
             public int minDemand;
+            public DemandBars bars;
+            public float minBar;
 
             public void Execute(in ArchetypeChunk chunk, int unfilteredChunkIndex, bool useEnabledMask, in v128 chunkEnabledMask)
             {
@@ -782,6 +823,19 @@ namespace RealZoningBuildingThemes.Zones
                     if (demand < minDemand)
                     {
                         continue; // gate: the building's own density or type must be in demand
+                    }
+
+                    // Options' minimum demand: the bar of the building's own type and density.
+                    if (minBar > 0f)
+                    {
+                        float bar = evalAreaType == AreaType.Residential
+                            ? (zoneDensity == ZoneDensity.Low ? bars.m_Residential.x : zoneDensity == ZoneDensity.Medium ? bars.m_Residential.y : bars.m_Residential.z)
+                            : evalAreaType == AreaType.Commercial ? bars.m_Commercial
+                            : office ? bars.m_Office : bars.m_Industrial;
+                        if (bar < minBar)
+                        {
+                            continue;
+                        }
                     }
 
                     if (evalAreaType == AreaType.Residential && rankDemand >= 0)
