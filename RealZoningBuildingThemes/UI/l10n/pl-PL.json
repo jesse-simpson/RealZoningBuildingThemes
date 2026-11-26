@@ -245,7 +245,7 @@
   "Rules.Variety": "Mieszaj podobne projekty",
   "Rules.VarietyTip": "Każda działka dostaje losowy projekt spośród tych z wynikiem bliskim najlepszemu (w zakresie mieszania), zamiast zawsze najlepszego (sposób gry, który powtarza kilka projektów).",
   "Rules.FairDepth": "Sprawiedliwa głębokość",
-  "Rules.FairDepthTip": "Projekt o jedną komórkę płytszy niż działka dostaje punkty za komórkę za nim. Gra ich nie daje, więc na działkach o głębokości 6 stawia projekty o głębokości 5 niżej niż o głębokości 4.",
+  "Rules.FairDepthTip": "Poprawia jedną osobliwość oceny działek w grze: projekt dokładnie o jedną komórkę płytszy od działki nie dostaje punktów za tę ostatnią komórkę, więc wypada gorzej niż płytsze projekty (na działkach o głębokości 6 projekty o głębokości 5 wypadają gorzej niż te o głębokości 4). Po włączeniu ta komórka liczy się jak każda inna. Pozostałe projekty są oceniane jak w grze.",
   "Rules.Density": "Gęstość",
   "Rules.DensityTip": "Tylko budynki mieszkalne: mieszkania na akr własnej działki, z ogrodami (1 akr to około 0,4 ha, czyli 63 komórki). Każdy poziom oceniany jest osobno, więc maksimum blokuje też awans powyżej niego. Na poziomie 1 domy wolnostojące mają około 3–16, szeregowe około 63, a wysoka zabudowa około 380.",
   "Density.Range": "Od {min} do {max} mieszkań/akr",

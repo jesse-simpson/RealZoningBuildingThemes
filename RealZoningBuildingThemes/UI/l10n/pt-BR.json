@@ -245,7 +245,7 @@
   "Rules.Variety": "Misturar projetos parecidos",
   "Rules.VarietyTip": "Cada lote recebe um projeto sorteado entre os que pontuam perto do melhor (dentro da faixa de mistura), em vez de sempre o melhor (o método do jogo, que repete poucos projetos).",
   "Rules.FairDepth": "Profundidade justa",
-  "Rules.FairDepthTip": "Um projeto uma célula mais raso que o lote ganha crédito pela célula de trás. O jogo não dá, e assim em lotes de 6 classifica projetos de 5 abaixo dos de 4.",
+  "Rules.FairDepthTip": "Corrige uma peculiaridade na pontuação de lotes do jogo: um projeto exatamente uma célula mais raso que o lote não recebe crédito por essa última célula e fica abaixo de projetos mais rasos (em lotes de 6 de profundidade, projetos de 5 pontuam menos que os de 4). Com isto ativado, essa célula conta como qualquer outra. Os demais projetos são pontuados como no jogo.",
   "Rules.Density": "Densidade",
   "Rules.DensityTip": "Só edifícios residenciais: moradias por acre do próprio lote, quintais incluídos (1 acre é cerca de 0,4 ha, ou 63 células). Cada nível é avaliado à parte, então um máximo também impede subir de nível além dele. No nível 1, casas isoladas têm de 3 a 16, casas geminadas em fileira cerca de 63 e alta densidade cerca de 380.",
   "Density.Range": "De {min} a {max} moradias/acre",

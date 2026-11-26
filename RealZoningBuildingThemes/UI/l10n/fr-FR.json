@@ -245,7 +245,7 @@
   "Rules.Variety": "Mélanger les modèles proches",
   "Rules.VarietyTip": "Chaque parcelle reçoit un modèle tiré au hasard parmi ceux proches du meilleur score (dans la marge de mélange), au lieu de toujours le meilleur (la méthode du jeu, qui répète quelques modèles).",
   "Rules.FairDepth": "Profondeur équitable",
-  "Rules.FairDepthTip": "Un modèle moins profond d'une case que sa parcelle est crédité de la case derrière lui. Le jeu ne la compte pas, et classe ainsi sur des parcelles de 6 les modèles de 5 sous ceux de 4.",
+  "Rules.FairDepthTip": "Corrige une particularité du score des parcelles du jeu : un modèle exactement une cellule moins profond que sa parcelle ne reçoit aucun crédit pour cette dernière cellule et passe derrière des modèles moins profonds (sur des parcelles de 6 de profondeur, les modèles de 5 font moins bien que ceux de 4). Activé, cette cellule compte comme les autres. Tous les autres modèles sont notés comme dans le jeu.",
   "Rules.Density": "Densité",
   "Rules.DensityTip": "Bâtiments résidentiels seulement : logements par acre de leur propre parcelle, jardins compris (1 acre vaut environ 0,4 ha, soit 63 cases). Chaque niveau est jugé à part, donc un maximum empêche aussi de monter de niveau au-delà. Au niveau 1, les maisons individuelles comptent environ 3 à 16, les maisons en rangée environ 63 et la haute densité environ 380.",
   "Density.Range": "{min} à {max} logements/acre",

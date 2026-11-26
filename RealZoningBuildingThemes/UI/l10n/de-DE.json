@@ -245,7 +245,7 @@
   "Rules.Variety": "Ähnliche Entwürfe mischen",
   "Rules.VarietyTip": "Jedes Grundstück erhält einen zufälligen Entwurf aus denen, die nah an der besten Bewertung liegen (innerhalb des Mischbereichs), statt immer den besten (die Methode des Spiels, die wenige Entwürfe wiederholt).",
   "Rules.FairDepth": "Faire Grundstückstiefe",
-  "Rules.FairDepthTip": "Ein Entwurf, der eine Zelle weniger tief ist als sein Grundstück, bekommt die Zelle dahinter angerechnet. Das Spiel rechnet sie nicht an und stuft so auf 6 Zellen tiefen Grundstücken 5 tiefe Entwürfe unter 4 tiefe.",
+  "Rules.FairDepthTip": "Behebt eine Eigenheit in der Grundstücksbewertung des Spiels: Ein Entwurf, der genau eine Zelle weniger tief ist als sein Grundstück, erhält für diese letzte Zelle keine Punkte und landet hinter weniger tiefen Entwürfen (auf 6 Zellen tiefen Grundstücken liegen 5 Zellen tiefe Entwürfe hinter 4 Zellen tiefen). Ist dies aktiv, zählt diese Zelle wie jede andere. Alle anderen Entwürfe werden wie im Spiel bewertet.",
   "Rules.Density": "Dichte",
   "Rules.DensityTip": "Nur Wohngebäude: Wohnungen pro Acre des eigenen Grundstücks, Gärten eingeschlossen (1 Acre sind etwa 0,4 ha oder 63 Zellen). Jede Stufe wird für sich bewertet, ein Höchstwert verhindert also auch Aufstiege darüber hinaus. Auf Stufe 1 haben Einfamilienhäuser etwa 3 bis 16, Reihenhäuser etwa 63 und hohe Dichte etwa 380.",
   "Density.Range": "{min} bis {max} Wohnungen/Acre",

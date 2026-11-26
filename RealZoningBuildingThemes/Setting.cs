@@ -155,7 +155,7 @@ namespace RealZoningBuildingThemes
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.VarietyBand)), "Mix range" },
                 { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.VarietyBand)), "How close to the best a design must score to be drawn. Wider mixes more designs, including ones that fit the lot less well. At 100%, every design that fits the lot has the same chance, whatever its score." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.FairDepth)), "Fair lot depth" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.FairDepth)), "Give a design one cell shallower than its lot credit for the cell behind it. The game gives none, so on 6-deep lots it ranks 5-deep designs below 4-deep ones." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.FairDepth)), "Fixes one quirk in the game's lot scoring: a design exactly one cell shallower than its lot gets no credit for that last cell, so it ranks below shallower designs (on 6-deep lots, 5-deep designs score below 4-deep ones). With this on, that cell counts like any other. All other designs are scored as in the game." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PreferSameDesign)), "Prefer same design on level-up" },
                 { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PreferSameDesign)), "When a building levels up, grow the next level of its own design if the zone allows it." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.TogglePanelBinding)), "Open or close the zone panel" },

@@ -245,7 +245,7 @@
   "Rules.Variety": "Mescola progetti simili",
   "Rules.VarietyTip": "Ogni lotto riceve un progetto scelto a caso tra quelli vicini al punteggio migliore (entro il margine di mescolanza), invece di sempre il migliore (il metodo del gioco, che ripete pochi progetti).",
   "Rules.FairDepth": "Profondità equa",
-  "Rules.FairDepthTip": "Un progetto profondo una cella meno del lotto ottiene il credito per la cella dietro. Il gioco non lo dà, quindi sui lotti profondi 6 mette i progetti da 5 sotto quelli da 4.",
+  "Rules.FairDepthTip": "Corregge una particolarità del punteggio dei lotti del gioco: un progetto esattamente una cella meno profondo del lotto non riceve credito per quell'ultima cella e finisce dietro progetti meno profondi (sui lotti profondi 6, i progetti da 5 valgono meno di quelli da 4). Con questa opzione, quella cella conta come le altre. Tutti gli altri progetti sono valutati come nel gioco.",
   "Rules.Density": "Densità",
   "Rules.DensityTip": "Solo edifici residenziali: abitazioni per acro del proprio lotto, giardini inclusi (1 acro è circa 0,4 ha, o 63 celle). Ogni livello è valutato a sé, quindi un massimo impedisce anche di salire di livello oltre. Al livello 1 le case singole hanno circa 3-16, le case a schiera circa 63 e l'alta densità circa 380.",
   "Density.Range": "Da {min} a {max} abitazioni/acro",
