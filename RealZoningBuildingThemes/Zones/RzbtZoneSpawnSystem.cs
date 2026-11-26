@@ -295,7 +295,7 @@ namespace RealZoningBuildingThemes.Zones
             // Custom zones can ask for more than the game's "above zero": a building grows in them
             // only while the demand bar of its own type (and residential density) is at least the
             // minimum set in Options. The game's own zones keep the game's rule.
-            float minBar = fastSpawn ? 0f : (Mod.Settings?.MinDemand ?? 0);
+            float minBar = fastSpawn ? 0f : (Mod.Settings?.MinDemand ?? 0f) * 100f;
             DemandBars bars = SmoothedBars();
             bool spawnCommercialOurs = spawnCommercial && bars.m_Commercial >= minBar;
 
@@ -353,7 +353,7 @@ namespace RealZoningBuildingThemes.Zones
                 spawnStorage = spawnStorage,
                 bars = bars,
                 minBar = minBar,
-                varietyBand = (Mod.Settings?.Variety ?? true) ? (Mod.Settings?.VarietyBand ?? Setting.kDefaultVarietyBand) / 100f : 0f,
+                varietyBand = (Mod.Settings?.Variety ?? true) ? math.clamp(Mod.Settings?.VarietyBand ?? Setting.kDefaultVarietyBand, 0.01f, 1f) : 0f,
                 fullDepthCredit = Mod.Settings?.FairDepth ?? true,
                 zonePreferenceData = preferences,
                 industrialProcesses = m_ProcessQuery.ToComponentDataListAsync<IndustrialProcessData>(World.UpdateAllocator.ToAllocator, out var processJob),

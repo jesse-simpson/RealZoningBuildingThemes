@@ -37,6 +37,7 @@ namespace RealZoningBuildingThemes
             Settings = m_Setting;
 
             AssetDatabase.global.LoadSettings(nameof(RealZoningBuildingThemes), m_Setting, new Setting(this));
+            log.Info($"Options at load: {m_Setting.Describe()}.");
 
 
             // Phase 2, step 1: our zones. ZoneInitSystem finishes each zone entity right after the

@@ -49,11 +49,12 @@ namespace RealZoningBuildingThemes
         /// low, medium or high, commercial, industrial or office) is at least this high, in
         /// percent. The game's own zones are not affected. 0 = the game's rule (above zero).
         /// </summary>
-        [SettingsUISlider(min = 0, max = 50, step = 1, unit = Game.UI.Unit.kPercentage)]
+        /// <remarks>Stored as a fraction (0.1 = 10%), shown in percent, as the game's own percentage sliders do.</remarks>
+        [SettingsUISlider(min = 0, max = 50, step = 1, unit = Game.UI.Unit.kPercentage, scalarMultiplier = 100)]
         [SettingsUISection(kSection, kGrowthGroup)]
-        public int MinDemand { get; set; } = kDefaultMinDemand;
+        public float MinDemand { get; set; } = kDefaultMinDemand;
 
-        public const int kDefaultMinDemand = 10;
+        public const float kDefaultMinDemand = 0.1f;
 
         /// <summary>
         /// Mix similar designs: each lot in a custom zone grows a design drawn at random from
@@ -68,12 +69,12 @@ namespace RealZoningBuildingThemes
         /// it also widens the draw between home zones; at 100% every design that fits the lot
         /// has the same chance, whatever its score.
         /// </summary>
-        [SettingsUISlider(min = 1, max = 100, step = 1, unit = Game.UI.Unit.kPercentage)]
+        [SettingsUISlider(min = 1, max = 100, step = 1, unit = Game.UI.Unit.kPercentage, scalarMultiplier = 100)]
         [SettingsUISection(kSection, kGrowthGroup)]
         [SettingsUIDisableByCondition(typeof(Setting), nameof(VarietyOff))]
-        public int VarietyBand { get; set; } = kDefaultVarietyBand;
+        public float VarietyBand { get; set; } = kDefaultVarietyBand;
 
-        public const int kDefaultVarietyBand = 10;
+        public const float kDefaultVarietyBand = 0.1f;
 
         /// <summary>
         /// Fair lot depth: a design one cell shallower than its lot gets credit for the cell
@@ -103,6 +104,16 @@ namespace RealZoningBuildingThemes
         }
 
         public bool VarietyOff() => !Variety;
+
+        /// <summary>The Growth options in one line, for the log.</summary>
+        public string Describe() =>
+            $"minimum demand {MinDemand * 100f:0}%, mix similar designs {(Variety ? "on" : "off")}, mix range {VarietyBand * 100f:0}%, fair lot depth {(FairDepth ? "on" : "off")}, prefer same design {(PreferSameDesign ? "on" : "off")}";
+
+        public override void Apply()
+        {
+            base.Apply();
+            Mod.log.Info($"Options: {Describe()}.");
+        }
 
         public bool NoCityOpen() => GameManager.instance == null || !GameManager.instance.gameMode.IsGame();
 
