@@ -12,8 +12,8 @@ using Unity.Entities;
 namespace RealZoningBuildingThemes
 {
     [FileLocation(nameof(RealZoningBuildingThemes))]
-    [SettingsUIGroupOrder(kZonesGroup, kGrowthGroup, kHotkeyGroup)]
-    [SettingsUIShowGroupName(kZonesGroup, kGrowthGroup, kHotkeyGroup)]
+    [SettingsUIGroupOrder(kGrowthGroup, kHotkeyGroup, kZonesGroup)]
+    [SettingsUIShowGroupName(kGrowthGroup, kHotkeyGroup, kZonesGroup)]
     [SettingsUIKeyboardAction(kTogglePanelAction, ActionType.Button, usages: new[] { Usages.kDefaultUsage, Usages.kToolUsage })]
     public class RealZoningSettings : ModSetting
     {
@@ -69,7 +69,7 @@ namespace RealZoningBuildingThemes
         /// it also widens the draw between home zones; at 100% every design that fits the lot
         /// has the same chance, whatever its score.
         /// </summary>
-        [SettingsUISlider(min = 1, max = 100, step = 1, unit = Game.UI.Unit.kPercentage, scalarMultiplier = 100)]
+        [SettingsUISlider(min = 0, max = 100, step = 1, unit = Game.UI.Unit.kPercentage, scalarMultiplier = 100)]
         [SettingsUISection(kSection, kGrowthGroup)]
         [SettingsUIDisableByCondition(typeof(RealZoningSettings), nameof(VarietyOff))]
         public float VarietyBand { get; set; } = kDefaultVarietyBand;
@@ -142,27 +142,27 @@ namespace RealZoningBuildingThemes
             {
                 { m_Setting.GetSettingsLocaleID(), "Real Zoning & Building Themes" },
                 { m_Setting.GetOptionTabLocaleID(RealZoningSettings.kSection), "Main" },
-                { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kZonesGroup), "Zones" },
-                { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kHotkeyGroup), "Hotkey" },
+                { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kZonesGroup), "Uninstall" },
+                { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kHotkeyGroup), "Keyboard shortcut" },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Prepare for uninstall" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Makes this city safe to load without the mod" },
-                { m_Setting.GetOptionWarningLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Rezone every custom zone in this city to the game's zones? Buildings keep their own game zone under them; empty lots get each zone's base zone. Then save the city. Do this in each city before uninstalling the mod." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Turns this city's custom zones into game zones, so it loads safely without the mod. Do this in each city before uninstalling." },
+                { m_Setting.GetOptionWarningLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Turn every custom zone in this city into game zones? Each building keeps its own game zone, and empty lots get the custom zone's base zone. Save the city afterwards." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.MinDemand)), "Minimum demand" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.MinDemand)), "Buildings grow in custom zones only while the demand bar of their type is at least this high: residential low, medium or high, commercial, industrial or office. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero)." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.MinDemand)), "Custom zones only build a type of building while its demand bar is at least this high. Also applies with fast spawn on. Vanilla: 0%. Recommended: 10%." },
                 { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kGrowthGroup), "Growth in custom zones" },
-                { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.Variety)), "Mix similar designs" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.Variety)), "Each lot grows a design drawn at random from those scoring close to the best, instead of always the best one (the game's way, which repeats a few designs)." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.Variety)), "Mix designs" },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.Variety)), "Randomize how each lot picks from the buildings that fit it well, instead of always the single best fit, so buildings repeat less. Vanilla: off. Recommended: on." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.VarietyBand)), "Mix range" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.VarietyBand)), "How close to the best a design must score to be drawn. Wider mixes more designs, including ones that fit the lot less well. At 100%, every design that fits the lot has the same chance, whatever its score." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.VarietyBand)), "Modify how close to the best a design must score to be chosen. Higher means more variety but more empty space behind buildings. Corner buildings stay on corners. Vanilla: 0%. Recommended: 10%." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.FairDepth)), "Fair lot depth" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.FairDepth)), "The game gives buildings partial credit for empty lot depth behind them, but not when a building is exactly one cell shallower than its lot. A 5-deep building on a 6-deep lot therefore scores lower than a 4-deep one. This setting gives that last cell the same credit as any other. Nothing else changes." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.FairDepth)), "Fixes a game quirk that passes over buildings exactly one cell shallower than their lot. Vanilla: off. Recommended: on." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PreferSameDesign)), "Prefer same design on level-up" },
                 { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PreferSameDesign)), "When a building levels up, grow the next level of its own design if the zone allows it." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.TogglePanelBinding)), "Open or close the zone panel" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.TogglePanelBinding)), "Keyboard shortcut for the zone panel. Clear it to turn the shortcut off." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.TogglePanelBinding)), "Clear it to turn the shortcut off." },
                 { m_Setting.GetBindingKeyLocaleID(RealZoningSettings.kTogglePanelAction), "Open or close the zone panel" },
                 { m_Setting.GetBindingMapLocaleID(), "Real Zoning & Building Themes" },
-                { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.ResetHotkey)), "Reset hotkey" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.ResetHotkey)), "Reset shortcut" },
                 { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.ResetHotkey)), "Sets the shortcut back to Shift+Z." },
 
                 // Toolbar tabs (UIAssetCategoryPrefab) use the SubServices / SUB_SERVICE keys.

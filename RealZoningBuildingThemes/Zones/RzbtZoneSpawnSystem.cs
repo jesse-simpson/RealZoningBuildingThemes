@@ -368,7 +368,7 @@ namespace RealZoningBuildingThemes.Zones
                 spawnStorage = spawnStorage,
                 bars = bars,
                 minBar = minBar,
-                varietyBand = (Mod.Settings?.Variety ?? true) ? math.clamp(Mod.Settings?.VarietyBand ?? RealZoningSettings.kDefaultVarietyBand, 0.01f, 1f) : 0f,
+                varietyBand = (Mod.Settings?.Variety ?? true) ? math.clamp(Mod.Settings?.VarietyBand ?? RealZoningSettings.kDefaultVarietyBand, 0f, 1f) : 0f,
                 fullDepthCredit = Mod.Settings?.FairDepth ?? true,
                 zonePreferenceData = preferences,
                 industrialProcesses = m_ProcessQuery.ToComponentDataListAsync<IndustrialProcessData>(World.UpdateAllocator.ToAllocator, out var processJob),
