@@ -43,6 +43,16 @@ namespace RealZoningBuildingThemes
             }
         }
 
+        /// <summary>
+        /// Commercial buildings grow in custom zones only while the commercial demand bar is at
+        /// least this high (percent). The game's own zones are not affected. 0 = the game's rule.
+        /// </summary>
+        [SettingsUISlider(min = 0, max = 50, step = 1, unit = Game.UI.Unit.kPercentage)]
+        [SettingsUISection(kSection, kZonesGroup)]
+        public int MinCommercialDemand { get; set; } = kDefaultMinCommercialDemand;
+
+        public const int kDefaultMinCommercialDemand = 10;
+
         /// <summary>Keyboard shortcut that opens and closes the zone panel (Shift+Z by default; can be cleared).</summary>
         [SettingsUIKeyboardBinding(BindingKeyboard.Z, kTogglePanelAction, shift: true)]
         [SettingsUISection(kSection, kHotkeyGroup)]
@@ -63,7 +73,7 @@ namespace RealZoningBuildingThemes
 
         public override void SetDefaults()
         {
-            // No stored options besides the key binding, which has its own default.
+            MinCommercialDemand = kDefaultMinCommercialDemand;
         }
     }
 
@@ -87,6 +97,8 @@ namespace RealZoningBuildingThemes
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.PrepareUninstall)), "Prepare for uninstall" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.PrepareUninstall)), "Makes this city safe to load without the mod" },
                 { m_Setting.GetOptionWarningLocaleID(nameof(Setting.PrepareUninstall)), "Rezone every custom zone in this city to the game's zones? Buildings keep their own game zone under them; empty lots get each zone's base zone. Then save the city. Do this in each city before uninstalling the mod." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.MinCommercialDemand)), "Minimum commercial demand" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.MinCommercialDemand)), "Shops grow in custom zones only while the commercial demand bar is at least this high. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero)." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.TogglePanelBinding)), "Open or close the zone panel" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.TogglePanelBinding)), "Keyboard shortcut for the zone panel. Clear it to turn the shortcut off." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kTogglePanelAction), "Open or close the zone panel" },

@@ -108,6 +108,8 @@ namespace RealZoningBuildingThemes
             Map("Zones.Uninstall", m_Setting.GetOptionLabelLocaleID(nameof(Setting.PrepareUninstall)));
             Map("Zones.UninstallTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.PrepareUninstall)));
             Map("Zones.UninstallConfirm", m_Setting.GetOptionWarningLocaleID(nameof(Setting.PrepareUninstall)));
+            Map("Options.MinCommercial", m_Setting.GetOptionLabelLocaleID(nameof(Setting.MinCommercialDemand)));
+            Map("Options.MinCommercialDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.MinCommercialDemand)));
             Map("Options.TogglePanel", m_Setting.GetOptionLabelLocaleID(nameof(Setting.TogglePanelBinding)));
             Map("Options.TogglePanelDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.TogglePanelBinding)));
             Map("Options.TogglePanel", m_Setting.GetBindingKeyLocaleID(Setting.kTogglePanelAction));

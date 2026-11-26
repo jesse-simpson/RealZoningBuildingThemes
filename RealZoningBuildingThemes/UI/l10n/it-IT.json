@@ -253,5 +253,7 @@
   "Density.Max": "Fino a {max} abitazioni/acro",
   "Density.Any": "Qualsiasi densità",
   "Why.TooSparse": "Troppo rado ({d} abitazioni/acro)",
-  "Why.TooDense": "Troppo denso ({d} abitazioni/acro)"
+  "Why.TooDense": "Troppo denso ({d} abitazioni/acro)",
+  "Options.MinCommercial": "Domanda commerciale minima",
+  "Options.MinCommercialDesc": "I negozi crescono nelle zone personalizzate solo finché la barra della domanda commerciale è almeno a questo livello. Le zone del gioco non sono interessate. 0 = regola del gioco (qualsiasi domanda sopra zero)."
 }

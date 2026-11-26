@@ -253,5 +253,7 @@
   "Density.Max": "Bis {max} Wohnungen/Acre",
   "Density.Any": "Beliebige Dichte",
   "Why.TooSparse": "Zu dünn besiedelt ({d} Wohnungen/Acre)",
-  "Why.TooDense": "Zu dicht ({d} Wohnungen/Acre)"
+  "Why.TooDense": "Zu dicht ({d} Wohnungen/Acre)",
+  "Options.MinCommercial": "Mindestnachfrage Gewerbe",
+  "Options.MinCommercialDesc": "Geschäfte wachsen in eigenen Zonen nur, solange der Gewerbenachfragebalken mindestens so hoch ist. Die Zonen des Spiels sind nicht betroffen. 0 = Regel des Spiels (jede Nachfrage über null)."
 }

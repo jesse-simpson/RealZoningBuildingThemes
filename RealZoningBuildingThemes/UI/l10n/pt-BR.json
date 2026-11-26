@@ -253,5 +253,7 @@
   "Density.Max": "Até {max} moradias/acre",
   "Density.Any": "Qualquer densidade",
   "Why.TooSparse": "Pouco denso ({d} moradias/acre)",
-  "Why.TooDense": "Denso demais ({d} moradias/acre)"
+  "Why.TooDense": "Denso demais ({d} moradias/acre)",
+  "Options.MinCommercial": "Demanda comercial mínima",
+  "Options.MinCommercialDesc": "Comércios crescem nas zonas personalizadas apenas enquanto a barra de demanda comercial estiver pelo menos neste nível. As zonas do jogo não são afetadas. 0 = regra do jogo (qualquer demanda acima de zero)."
 }

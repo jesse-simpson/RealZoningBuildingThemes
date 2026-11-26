@@ -253,5 +253,7 @@
   "Density.Max": "Up to {max} homes/acre",
   "Density.Any": "Any density",
   "Why.TooSparse": "Too sparse ({d} homes/acre)",
-  "Why.TooDense": "Too dense ({d} homes/acre)"
+  "Why.TooDense": "Too dense ({d} homes/acre)",
+  "Options.MinCommercial": "Minimum commercial demand",
+  "Options.MinCommercialDesc": "Shops grow in custom zones only while the commercial demand bar is at least this high. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero)."
 }

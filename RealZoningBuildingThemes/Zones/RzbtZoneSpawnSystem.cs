@@ -60,6 +60,11 @@ namespace RealZoningBuildingThemes.Zones
         private CityConfigurationSystem m_CityConfigurationSystem;
         private EndFrameBarrier m_EndFrameBarrier;
 
+        // The commercial demand bar as the player sees it (the game's smoothed value, 0 to 1),
+        // read from the city info panel's system. Null when the field cannot be found.
+        private Game.UI.InGame.CityInfoUISystem m_CityInfoUISystem;
+        private System.Reflection.FieldInfo m_CommercialBarField;
+
         private readonly System.Diagnostics.Stopwatch m_Timer = new System.Diagnostics.Stopwatch();
         private int m_TimedPasses;
         private double m_TimedMs;
@@ -118,6 +123,14 @@ namespace RealZoningBuildingThemes.Zones
             m_ResourceSystem = World.GetOrCreateSystemManaged<ResourceSystem>();
             m_CityConfigurationSystem = World.GetOrCreateSystemManaged<CityConfigurationSystem>();
             m_EndFrameBarrier = World.GetOrCreateSystemManaged<EndFrameBarrier>();
+            m_CityInfoUISystem = World.GetOrCreateSystemManaged<Game.UI.InGame.CityInfoUISystem>();
+            m_CommercialBarField = typeof(Game.UI.InGame.CityInfoUISystem).GetField("m_CommercialDemand",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            if (m_CommercialBarField == null || m_CommercialBarField.FieldType != typeof(float))
+            {
+                m_CommercialBarField = null;
+                Mod.log.Warn("Spawn: could not read the commercial demand bar; the minimum commercial demand option uses the unsmoothed demand instead.");
+            }
 
             RequireForUpdate(m_VacantLotsQuery);
         }
@@ -148,6 +161,27 @@ namespace RealZoningBuildingThemes.Zones
             }
         }
 
+        /// <summary>
+        /// The commercial demand bar in percent, as the game shows it: the smoothed value, which
+        /// rises slowly and falls quickly, so a brief spike in demand does not count.
+        /// </summary>
+        private float CommercialBarPercent()
+        {
+            if (m_CommercialBarField != null)
+            {
+                try
+                {
+                    return (float)m_CommercialBarField.GetValue(m_CityInfoUISystem) * 100f;
+                }
+                catch (System.Exception)
+                {
+                    m_CommercialBarField = null;
+                }
+            }
+
+            return m_CommercialDemandSystem.buildingDemand;
+        }
+
         private void UpdateSpawn()
         {
             // The game's overall gates: no type grows while its demand bar is empty.
@@ -157,6 +191,11 @@ namespace RealZoningBuildingThemes.Zones
             bool spawnCommercial = fastSpawn || m_CommercialDemandSystem.buildingDemand > 0;
             bool spawnIndustrial = fastSpawn || (m_IndustrialDemandSystem.industrialBuildingDemand + m_IndustrialDemandSystem.officeBuildingDemand) / 2 > 0;
             bool spawnStorage = fastSpawn || m_IndustrialDemandSystem.storageBuildingDemand > 0;
+
+            // Custom zones can ask for more than the game's "above zero": commercial grows in them
+            // only while the commercial demand bar is at least the minimum set in Options. The
+            // game's own zones keep the game's rule.
+            bool spawnCommercialOurs = spawnCommercial && (fastSpawn || CommercialBarPercent() >= (Mod.Settings?.MinCommercialDemand ?? 0));
 
             var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
             var commercialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
@@ -193,7 +232,7 @@ namespace RealZoningBuildingThemes.Zones
                 airPollutionMap = m_AirPollutionSystem.GetMap(true, out var airPollutionJob),
                 noisePollutionMap = m_NoisePollutionSystem.GetMap(true, out var noisePollutionJob),
                 spawnResidential = spawnResidential,
-                spawnCommercial = spawnCommercial,
+                spawnCommercial = spawnCommercialOurs,
                 spawnIndustrial = spawnIndustrial,
                 spawnStorage = spawnStorage,
                 zonePreferenceData = preferences,

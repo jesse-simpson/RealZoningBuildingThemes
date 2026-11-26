@@ -253,5 +253,7 @@
   "Density.Max": "最多 {max} 户/英亩",
   "Density.Any": "任意密度",
   "Why.TooSparse": "太稀疏（{d} 户/英亩）",
-  "Why.TooDense": "太密集（{d} 户/英亩）"
+  "Why.TooDense": "太密集（{d} 户/英亩）",
+  "Options.MinCommercial": "最低商业需求",
+  "Options.MinCommercialDesc": "只有当商业需求条至少达到此值时，自定义分区中才会生成商业建筑。不影响游戏自带的分区。设为 0 则沿用游戏规则（需求大于零即可）。"
 }

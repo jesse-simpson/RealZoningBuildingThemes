@@ -253,5 +253,7 @@
   "Density.Max": "Do {max} mieszkań/akr",
   "Density.Any": "Dowolna gęstość",
   "Why.TooSparse": "Za rzadko ({d} mieszkań/akr)",
-  "Why.TooDense": "Za gęsto ({d} mieszkań/akr)"
+  "Why.TooDense": "Za gęsto ({d} mieszkań/akr)",
+  "Options.MinCommercial": "Minimalny popyt komercyjny",
+  "Options.MinCommercialDesc": "Sklepy rosną w strefach własnych tylko wtedy, gdy pasek popytu komercyjnego jest co najmniej na tym poziomie. Strefy gry nie są objęte tą zasadą. 0 = zasada gry (dowolny popyt powyżej zera)."
 }

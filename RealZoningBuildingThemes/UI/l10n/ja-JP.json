@@ -253,5 +253,7 @@
   "Density.Max": "{max} 戸/エーカーまで",
   "Density.Any": "密度指定なし",
   "Why.TooSparse": "密度が低すぎる（{d} 戸/エーカー）",
-  "Why.TooDense": "密度が高すぎる（{d} 戸/エーカー）"
+  "Why.TooDense": "密度が高すぎる（{d} 戸/エーカー）",
+  "Options.MinCommercial": "商業需要の最小値",
+  "Options.MinCommercialDesc": "カスタムゾーンでは、商業需要バーがこの値以上のときだけ商業施設が建ちます。ゲーム本来のゾーンには影響しません。0 にするとゲームと同じ規則（需要が 0 より大きければ建つ）になります。"
 }
