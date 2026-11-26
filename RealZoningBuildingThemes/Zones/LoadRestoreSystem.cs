@@ -27,6 +27,7 @@ namespace RealZoningBuildingThemes.Zones
         private PrefabSystem m_PrefabSystem;
         private EntityQuery m_ZonePrefabQuery;
         private EntityQuery m_BuildingPrefabQuery;
+        private EntityQuery m_OurZonesQuery;
 
         protected override void OnCreate()
         {
@@ -35,10 +36,46 @@ namespace RealZoningBuildingThemes.Zones
             m_PrefabSystem = World.GetOrCreateSystemManaged<PrefabSystem>();
             m_ZonePrefabQuery = GetEntityQuery(ComponentType.ReadOnly<ZoneData>(), ComponentType.ReadOnly<PrefabData>());
             m_BuildingPrefabQuery = GetEntityQuery(ComponentType.ReadOnly<BuildingData>(), ComponentType.ReadOnly<SpawnableBuildingData>(), ComponentType.ReadOnly<PrefabData>());
+            m_OurZonesQuery = GetEntityQuery(ComponentType.ReadOnly<RzbtZone>(), ComponentType.ReadOnly<Locked>());
+        }
+
+        /// <summary>
+        /// Our zones have no milestone, so they must always be unlocked. On every load the game
+        /// re-locks each prefab: a new game locks them all and then unlocks what milestone 0
+        /// allows, and a saved game restores only the prefabs the save knew. A zone made after the
+        /// save, or any zone in a new game, would stay locked (black in the toolbar, unusable,
+        /// even with unlock-all). This runs right after the game has set those states.
+        /// </summary>
+        private void UnlockOurZones()
+        {
+            var entities = m_OurZonesQuery.ToEntityArray(Allocator.Temp);
+            try
+            {
+                int unlocked = 0;
+                for (int i = 0; i < entities.Length; i++)
+                {
+                    if (EntityManager.IsComponentEnabled<Locked>(entities[i]))
+                    {
+                        EntityManager.SetComponentEnabled<Locked>(entities[i], false);
+                        unlocked++;
+                    }
+                }
+
+                if (unlocked > 0)
+                {
+                    Mod.log.Info($"LoadRestore: unlocked {unlocked} custom zones the game had locked on load (zones are never locked by milestones).");
+                }
+            }
+            finally
+            {
+                entities.Dispose();
+            }
         }
 
         protected override void OnUpdate()
         {
+            UnlockOurZones();
+
             if (m_Swap.LoadedBlocks.Count == 0 && m_Swap.LoadedLevelUps.Count == 0)
             {
                 return;
