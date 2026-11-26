@@ -243,7 +243,7 @@
   "List.PacksSome": "{n} sources personnalisées",
   "List.PacksClear": "Effacer",
   "Rules.Variety": "Mélanger les modèles proches",
-  "Rules.VarietyTip": "Chaque parcelle reçoit un modèle tiré au hasard parmi ceux à moins de 10 % du meilleur, au lieu de toujours le meilleur (la méthode du jeu, qui répète quelques modèles).",
+  "Rules.VarietyTip": "Chaque parcelle reçoit un modèle tiré au hasard parmi ceux proches du meilleur score (dans la marge de mélange), au lieu de toujours le meilleur (la méthode du jeu, qui répète quelques modèles).",
   "Rules.FairDepth": "Profondeur équitable",
   "Rules.FairDepthTip": "Un modèle moins profond d'une case que sa parcelle est crédité de la case derrière lui. Le jeu ne la compte pas, et classe ainsi sur des parcelles de 6 les modèles de 5 sous ceux de 4.",
   "Rules.Density": "Densité",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "Trop peu dense ({d} logements/acre)",
   "Why.TooDense": "Trop dense ({d} logements/acre)",
   "Options.MinDemand": "Demande minimale",
-  "Options.MinDemandDesc": "Les bâtiments ne poussent dans les zones personnalisées que si la barre de demande de leur type atteint au moins ce niveau : résidentiel faible, moyen ou élevé, commercial, industriel ou bureaux. Les zones du jeu ne sont pas concernées. 0 = règle du jeu (toute demande supérieure à zéro)."
+  "Options.MinDemandDesc": "Les bâtiments ne poussent dans les zones personnalisées que si la barre de demande de leur type atteint au moins ce niveau : résidentiel faible, moyen ou élevé, commercial, industriel ou bureaux. Les zones du jeu ne sont pas concernées. 0 = règle du jeu (toute demande supérieure à zéro).",
+  "Options.GroupGrowth": "Croissance dans les zones personnalisées",
+  "Options.VarietyBand": "Marge de mélange",
+  "Options.VarietyBandDesc": "À quel point un modèle doit approcher le meilleur score pour être tiré. Plus large mélange davantage de modèles, y compris certains moins adaptés à la parcelle.",
+  "Options.PreferSameDesc": "Quand un bâtiment monte de niveau, construire le niveau suivant de son propre modèle si la zone l'autorise."
 }

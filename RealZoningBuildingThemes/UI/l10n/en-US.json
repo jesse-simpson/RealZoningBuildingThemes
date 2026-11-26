@@ -243,7 +243,7 @@
   "List.PacksSome": "{n} custom sources",
   "List.PacksClear": "Clear",
   "Rules.Variety": "Mix similar designs",
-  "Rules.VarietyTip": "Each lot grows a design drawn at random from those scoring within 10% of the best, instead of always the best one (the game's way, which repeats a few designs).",
+  "Rules.VarietyTip": "Each lot grows a design drawn at random from those scoring close to the best (within the mix range), instead of always the best one (the game's way, which repeats a few designs).",
   "Rules.FairDepth": "Fair lot depth",
   "Rules.FairDepthTip": "Give a design one cell shallower than its lot credit for the cell behind it. The game gives none, so on 6-deep lots it ranks 5-deep designs below 4-deep ones.",
   "Rules.Density": "Density",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "Too sparse ({d} homes/acre)",
   "Why.TooDense": "Too dense ({d} homes/acre)",
   "Options.MinDemand": "Minimum demand",
-  "Options.MinDemandDesc": "Buildings grow in custom zones only while the demand bar of their type is at least this high: residential low, medium or high, commercial, industrial or office. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero)."
+  "Options.MinDemandDesc": "Buildings grow in custom zones only while the demand bar of their type is at least this high: residential low, medium or high, commercial, industrial or office. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero).",
+  "Options.GroupGrowth": "Growth in custom zones",
+  "Options.VarietyBand": "Mix range",
+  "Options.VarietyBandDesc": "How close to the best a design must score to be drawn. Wider mixes more designs, including ones that fit the lot less well.",
+  "Options.PreferSameDesc": "When a building levels up, grow the next level of its own design if the zone allows it."
 }

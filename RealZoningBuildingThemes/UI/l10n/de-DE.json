@@ -243,7 +243,7 @@
   "List.PacksSome": "{n} eigene Quellen",
   "List.PacksClear": "Leeren",
   "Rules.Variety": "Ähnliche Entwürfe mischen",
-  "Rules.VarietyTip": "Jedes Grundstück erhält einen zufälligen Entwurf aus denen, die höchstens 10 % unter dem besten liegen, statt immer des besten (so macht es das Spiel, das wenige Entwürfe wiederholt).",
+  "Rules.VarietyTip": "Jedes Grundstück erhält einen zufälligen Entwurf aus denen, die nah an der besten Bewertung liegen (innerhalb des Mischbereichs), statt immer den besten (die Methode des Spiels, die wenige Entwürfe wiederholt).",
   "Rules.FairDepth": "Faire Grundstückstiefe",
   "Rules.FairDepthTip": "Ein Entwurf, der eine Zelle weniger tief ist als sein Grundstück, bekommt die Zelle dahinter angerechnet. Das Spiel rechnet sie nicht an und stuft so auf 6 Zellen tiefen Grundstücken 5 tiefe Entwürfe unter 4 tiefe.",
   "Rules.Density": "Dichte",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "Zu dünn besiedelt ({d} Wohnungen/Acre)",
   "Why.TooDense": "Zu dicht ({d} Wohnungen/Acre)",
   "Options.MinDemand": "Mindestnachfrage",
-  "Options.MinDemandDesc": "Gebäude wachsen in eigenen Zonen nur, solange der Nachfragebalken ihres Typs mindestens so hoch ist: Wohnen niedrig, mittel oder hoch, Gewerbe, Industrie oder Büro. Die Zonen des Spiels sind nicht betroffen. 0 = Regel des Spiels (jede Nachfrage über null)."
+  "Options.MinDemandDesc": "Gebäude wachsen in eigenen Zonen nur, solange der Nachfragebalken ihres Typs mindestens so hoch ist: Wohnen niedrig, mittel oder hoch, Gewerbe, Industrie oder Büro. Die Zonen des Spiels sind nicht betroffen. 0 = Regel des Spiels (jede Nachfrage über null).",
+  "Options.GroupGrowth": "Wachstum in eigenen Zonen",
+  "Options.VarietyBand": "Mischbereich",
+  "Options.VarietyBandDesc": "Wie nah ein Entwurf an der besten Bewertung liegen muss, um gezogen zu werden. Breiter mischt mehr Entwürfe, auch solche, die weniger gut aufs Grundstück passen.",
+  "Options.PreferSameDesc": "Beim Aufstieg eines Gebäudes die nächste Stufe seines eigenen Entwurfs bauen, wenn die Zone sie erlaubt."
 }

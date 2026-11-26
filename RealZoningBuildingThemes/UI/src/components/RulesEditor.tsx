@@ -6,7 +6,7 @@ import {
 } from "model";
 import { TextInput } from "vanilla";
 import { t } from "i18n";
-import { Checkbox, Chip, IconToggle, RangeSlider, RangeStepper, Segmented, Stepper, Switch } from "./controls";
+import { Checkbox, Chip, IconToggle, RangeSlider, RangeStepper, Segmented, Stepper } from "./controls";
 import customIcon from "../images/custom.svg";
 import controls from "./controls.module.scss";
 import styles from "./ZonePanel.module.scss";
@@ -201,23 +201,6 @@ export const RulesEditor = ({ zone, installed, sources, onChange }: Props) => {
           />
         </div>
       </Section>
-
-      <div className={styles.optionRow}>
-        <div className={styles.optionLabel}>{t("Rules.PreferSame")}</div>
-        <Switch on={zone.preferSameDesign} onChange={(v) => onChange({ ...zone, preferSameDesign: v })} />
-      </div>
-      <div className={styles.optionRow}>
-        <Tooltip tooltip={t("Rules.VarietyTip")}>
-          <div className={styles.optionLabel}>{t("Rules.Variety")}</div>
-        </Tooltip>
-        <Switch on={zone.variety} onChange={(v) => onChange({ ...zone, variety: v })} />
-      </div>
-      <div className={styles.optionRow}>
-        <Tooltip tooltip={t("Rules.FairDepthTip")}>
-          <div className={styles.optionLabel}>{t("Rules.FairDepth")}</div>
-        </Tooltip>
-        <Switch on={zone.fairDepth} onChange={(v) => onChange({ ...zone, fairDepth: v })} />
-      </div>
     </div>
   );
 };

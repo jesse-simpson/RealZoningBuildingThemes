@@ -243,7 +243,7 @@
   "List.PacksSome": "{n} fontes personalizadas",
   "List.PacksClear": "Limpar",
   "Rules.Variety": "Misturar projetos parecidos",
-  "Rules.VarietyTip": "Cada lote recebe um projeto sorteado entre os que pontuam até 10% abaixo do melhor, em vez de sempre o melhor (o jeito do jogo, que repete poucos projetos).",
+  "Rules.VarietyTip": "Cada lote recebe um projeto sorteado entre os que pontuam perto do melhor (dentro da faixa de mistura), em vez de sempre o melhor (o método do jogo, que repete poucos projetos).",
   "Rules.FairDepth": "Profundidade justa",
   "Rules.FairDepthTip": "Um projeto uma célula mais raso que o lote ganha crédito pela célula de trás. O jogo não dá, e assim em lotes de 6 classifica projetos de 5 abaixo dos de 4.",
   "Rules.Density": "Densidade",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "Pouco denso ({d} moradias/acre)",
   "Why.TooDense": "Denso demais ({d} moradias/acre)",
   "Options.MinDemand": "Demanda mínima",
-  "Options.MinDemandDesc": "Os edifícios crescem nas zonas personalizadas apenas enquanto a barra de demanda do seu tipo estiver pelo menos neste nível: residencial baixa, média ou alta, comercial, industrial ou escritórios. As zonas do jogo não são afetadas. 0 = regra do jogo (qualquer demanda acima de zero)."
+  "Options.MinDemandDesc": "Os edifícios crescem nas zonas personalizadas apenas enquanto a barra de demanda do seu tipo estiver pelo menos neste nível: residencial baixa, média ou alta, comercial, industrial ou escritórios. As zonas do jogo não são afetadas. 0 = regra do jogo (qualquer demanda acima de zero).",
+  "Options.GroupGrowth": "Crescimento em zonas personalizadas",
+  "Options.VarietyBand": "Faixa de mistura",
+  "Options.VarietyBandDesc": "Quão perto da melhor pontuação um projeto precisa estar para ser sorteado. Uma faixa maior mistura mais projetos, inclusive alguns que se encaixam pior no lote.",
+  "Options.PreferSameDesc": "Quando um edifício sobe de nível, construir o próximo nível do seu próprio projeto se a zona permitir."
 }

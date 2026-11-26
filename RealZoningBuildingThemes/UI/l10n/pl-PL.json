@@ -243,7 +243,7 @@
   "List.PacksSome": "Własne źródła: {n}",
   "List.PacksClear": "Wyczyść",
   "Rules.Variety": "Mieszaj podobne projekty",
-  "Rules.VarietyTip": "Każda działka dostaje losowy projekt spośród tych, które mają wynik do 10% gorszy od najlepszego, zamiast zawsze najlepszego (jak robi gra, powtarzając kilka projektów).",
+  "Rules.VarietyTip": "Każda działka dostaje losowy projekt spośród tych z wynikiem bliskim najlepszemu (w zakresie mieszania), zamiast zawsze najlepszego (sposób gry, który powtarza kilka projektów).",
   "Rules.FairDepth": "Sprawiedliwa głębokość",
   "Rules.FairDepthTip": "Projekt o jedną komórkę płytszy niż działka dostaje punkty za komórkę za nim. Gra ich nie daje, więc na działkach o głębokości 6 stawia projekty o głębokości 5 niżej niż o głębokości 4.",
   "Rules.Density": "Gęstość",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "Za rzadko ({d} mieszkań/akr)",
   "Why.TooDense": "Za gęsto ({d} mieszkań/akr)",
   "Options.MinDemand": "Minimalny popyt",
-  "Options.MinDemandDesc": "Budynki rosną w strefach własnych tylko wtedy, gdy pasek popytu ich typu jest co najmniej na tym poziomie: mieszkalne niskie, średnie lub wysokie, komercyjne, przemysłowe lub biurowe. Strefy gry nie są objęte tą zasadą. 0 = zasada gry (dowolny popyt powyżej zera)."
+  "Options.MinDemandDesc": "Budynki rosną w strefach własnych tylko wtedy, gdy pasek popytu ich typu jest co najmniej na tym poziomie: mieszkalne niskie, średnie lub wysokie, komercyjne, przemysłowe lub biurowe. Strefy gry nie są objęte tą zasadą. 0 = zasada gry (dowolny popyt powyżej zera).",
+  "Options.GroupGrowth": "Wzrost w strefach własnych",
+  "Options.VarietyBand": "Zakres mieszania",
+  "Options.VarietyBandDesc": "Jak blisko najlepszego wyniku musi być projekt, aby mógł zostać wylosowany. Szerszy zakres miesza więcej projektów, także gorzej pasujących do działki.",
+  "Options.PreferSameDesc": "Gdy budynek awansuje, buduj kolejny poziom jego własnego projektu, jeśli strefa na to pozwala."
 }

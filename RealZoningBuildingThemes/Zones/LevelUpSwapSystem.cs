@@ -542,7 +542,7 @@ namespace RealZoningBuildingThemes.Zones
                 return Entity.Null;
             }
 
-            bool sameDesign = zone.Definition.PreferSameDesign;
+            bool sameDesign = Mod.Settings?.PreferSameDesign ?? true;
             var candidates = new List<Entity>();
             var own = new List<Entity>();
             bool gameChoiceOk = false;

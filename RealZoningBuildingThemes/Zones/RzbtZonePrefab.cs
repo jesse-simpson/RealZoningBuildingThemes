@@ -7,11 +7,6 @@ namespace RealZoningBuildingThemes.Zones
     /// <summary>Tag on the entity of every zone this mod creates.</summary>
     public struct RzbtZone : IComponentData
     {
-        /// <summary>Share below a home zone's best score within which designs are drawn at random (0 = the best always wins, as in the game).</summary>
-        public float m_VarietyBand;
-
-        /// <summary>Count every spare cell behind a design, also when it is one cell shallower than the lot (the game counts none then).</summary>
-        public bool m_FullDepthCredit;
     }
 
     /// <summary>

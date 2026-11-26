@@ -108,6 +108,15 @@ namespace RealZoningBuildingThemes
             Map("Zones.Uninstall", m_Setting.GetOptionLabelLocaleID(nameof(Setting.PrepareUninstall)));
             Map("Zones.UninstallTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.PrepareUninstall)));
             Map("Zones.UninstallConfirm", m_Setting.GetOptionWarningLocaleID(nameof(Setting.PrepareUninstall)));
+            Map("Options.GroupGrowth", m_Setting.GetOptionGroupLocaleID(Setting.kGrowthGroup));
+            Map("Rules.Variety", m_Setting.GetOptionLabelLocaleID(nameof(Setting.Variety)));
+            Map("Rules.VarietyTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.Variety)));
+            Map("Options.VarietyBand", m_Setting.GetOptionLabelLocaleID(nameof(Setting.VarietyBand)));
+            Map("Options.VarietyBandDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.VarietyBand)));
+            Map("Rules.FairDepth", m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairDepth)));
+            Map("Rules.FairDepthTip", m_Setting.GetOptionDescLocaleID(nameof(Setting.FairDepth)));
+            Map("Rules.PreferSame", m_Setting.GetOptionLabelLocaleID(nameof(Setting.PreferSameDesign)));
+            Map("Options.PreferSameDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.PreferSameDesign)));
             Map("Options.MinDemand", m_Setting.GetOptionLabelLocaleID(nameof(Setting.MinDemand)));
             Map("Options.MinDemandDesc", m_Setting.GetOptionDescLocaleID(nameof(Setting.MinDemand)));
             Map("Options.TogglePanel", m_Setting.GetOptionLabelLocaleID(nameof(Setting.TogglePanelBinding)));

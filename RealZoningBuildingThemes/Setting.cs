@@ -12,13 +12,14 @@ using Unity.Entities;
 namespace RealZoningBuildingThemes
 {
     [FileLocation(nameof(RealZoningBuildingThemes))]
-    [SettingsUIGroupOrder(kZonesGroup, kHotkeyGroup)]
-    [SettingsUIShowGroupName(kZonesGroup, kHotkeyGroup)]
+    [SettingsUIGroupOrder(kZonesGroup, kGrowthGroup, kHotkeyGroup)]
+    [SettingsUIShowGroupName(kZonesGroup, kGrowthGroup, kHotkeyGroup)]
     [SettingsUIKeyboardAction(kTogglePanelAction, ActionType.Button, usages: new[] { Usages.kDefaultUsage, Usages.kToolUsage })]
     public class Setting : ModSetting
     {
         public const string kSection = "Main";
         public const string kZonesGroup = "Zones";
+        public const string kGrowthGroup = "Growth";
         public const string kHotkeyGroup = "Hotkey";
         public const string kTogglePanelAction = "TogglePanel";
 
@@ -49,10 +50,37 @@ namespace RealZoningBuildingThemes
         /// percent. The game's own zones are not affected. 0 = the game's rule (above zero).
         /// </summary>
         [SettingsUISlider(min = 0, max = 50, step = 1, unit = Game.UI.Unit.kPercentage)]
-        [SettingsUISection(kSection, kZonesGroup)]
+        [SettingsUISection(kSection, kGrowthGroup)]
         public int MinDemand { get; set; } = kDefaultMinDemand;
 
         public const int kDefaultMinDemand = 10;
+
+        /// <summary>
+        /// Mix similar designs: each lot in a custom zone grows a design drawn at random from
+        /// those scoring within <see cref="VarietyBand"/> of the best of their home zone, instead
+        /// of always the best (the game's way, which repeats a few designs).
+        /// </summary>
+        [SettingsUISection(kSection, kGrowthGroup)]
+        public bool Variety { get; set; } = true;
+
+        /// <summary>How far below the best a design may score and still be drawn, in percent.</summary>
+        [SettingsUISlider(min = 1, max = 30, step = 1, unit = Game.UI.Unit.kPercentage)]
+        [SettingsUISection(kSection, kGrowthGroup)]
+        [SettingsUIDisableByCondition(typeof(Setting), nameof(VarietyOff))]
+        public int VarietyBand { get; set; } = kDefaultVarietyBand;
+
+        public const int kDefaultVarietyBand = 10;
+
+        /// <summary>
+        /// Fair lot depth: a design one cell shallower than its lot gets credit for the cell
+        /// behind it, like any other spare depth. The game gives none.
+        /// </summary>
+        [SettingsUISection(kSection, kGrowthGroup)]
+        public bool FairDepth { get; set; } = true;
+
+        /// <summary>On level-up in a custom zone, prefer the next level of the building's own design.</summary>
+        [SettingsUISection(kSection, kGrowthGroup)]
+        public bool PreferSameDesign { get; set; } = true;
 
         /// <summary>Keyboard shortcut that opens and closes the zone panel (Shift+Z by default; can be cleared).</summary>
         [SettingsUIKeyboardBinding(BindingKeyboard.Z, kTogglePanelAction, shift: true)]
@@ -70,11 +98,17 @@ namespace RealZoningBuildingThemes
             }
         }
 
+        public bool VarietyOff() => !Variety;
+
         public bool NoCityOpen() => GameManager.instance == null || !GameManager.instance.gameMode.IsGame();
 
         public override void SetDefaults()
         {
             MinDemand = kDefaultMinDemand;
+            Variety = true;
+            VarietyBand = kDefaultVarietyBand;
+            FairDepth = true;
+            PreferSameDesign = true;
         }
     }
 
@@ -100,6 +134,15 @@ namespace RealZoningBuildingThemes
                 { m_Setting.GetOptionWarningLocaleID(nameof(Setting.PrepareUninstall)), "Rezone every custom zone in this city to the game's zones? Buildings keep their own game zone under them; empty lots get each zone's base zone. Then save the city. Do this in each city before uninstalling the mod." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.MinDemand)), "Minimum demand" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.MinDemand)), "Buildings grow in custom zones only while the demand bar of their type is at least this high: residential low, medium or high, commercial, industrial or office. The game's own zones are not affected. Set to 0 for the game's rule (any demand above zero)." },
+                { m_Setting.GetOptionGroupLocaleID(Setting.kGrowthGroup), "Growth in custom zones" },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.Variety)), "Mix similar designs" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.Variety)), "Each lot grows a design drawn at random from those scoring close to the best, instead of always the best one (the game's way, which repeats a few designs)." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.VarietyBand)), "Mix range" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.VarietyBand)), "How close to the best a design must score to be drawn. Wider mixes more designs, including ones that fit the lot less well." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.FairDepth)), "Fair lot depth" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.FairDepth)), "Give a design one cell shallower than its lot credit for the cell behind it. The game gives none, so on 6-deep lots it ranks 5-deep designs below 4-deep ones." },
+                { m_Setting.GetOptionLabelLocaleID(nameof(Setting.PreferSameDesign)), "Prefer same design on level-up" },
+                { m_Setting.GetOptionDescLocaleID(nameof(Setting.PreferSameDesign)), "When a building levels up, grow the next level of its own design if the zone allows it." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(Setting.TogglePanelBinding)), "Open or close the zone panel" },
                 { m_Setting.GetOptionDescLocaleID(nameof(Setting.TogglePanelBinding)), "Keyboard shortcut for the zone panel. Clear it to turn the shortcut off." },
                 { m_Setting.GetBindingKeyLocaleID(Setting.kTogglePanelAction), "Open or close the zone panel" },

@@ -243,7 +243,7 @@
   "List.PacksSome": "{n} 個自訂來源",
   "List.PacksClear": "清除",
   "Rules.Variety": "混合相近的設計",
-  "Rules.VarietyTip": "每個地塊從得分不低於最佳 10% 以內的設計中隨機選一個建造，而不是總選最佳（遊戲的做法，會重複少數設計）。",
+  "Rules.VarietyTip": "每個地塊從得分接近最佳（在混合範圍內）的設計中隨機選一個建造，而不是總選最佳（遊戲的做法，會重複少數設計）。",
   "Rules.FairDepth": "公平的地塊深度",
   "Rules.FairDepthTip": "比地塊淺一格的設計也計入其後方那一格。遊戲不計入，因此在 6 格深的地塊上會把 5 格深的設計排在 4 格深的之下。",
   "Rules.Density": "密度",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "太稀疏（{d} 戶/英畝）",
   "Why.TooDense": "太密集（{d} 戶/英畝）",
   "Options.MinDemand": "最低需求",
-  "Options.MinDemandDesc": "只有當建築所屬類型的需求條（低、中、高密度住宅，商業，工業或辦公）至少達到此值時，自訂分區中才會生成該建築。不影響遊戲內建的分區。設為 0 則沿用遊戲規則（需求大於零即可）。"
+  "Options.MinDemandDesc": "只有當建築所屬類型的需求條（低、中、高密度住宅，商業，工業或辦公）至少達到此值時，自訂分區中才會生成該建築。不影響遊戲內建的分區。設為 0 則沿用遊戲規則（需求大於零即可）。",
+  "Options.GroupGrowth": "自訂分區中的成長",
+  "Options.VarietyBand": "混合範圍",
+  "Options.VarietyBandDesc": "設計的得分需要多接近最佳才能被抽中。範圍越寬，混入的設計越多，也包括不太適合地塊的設計。",
+  "Options.PreferSameDesc": "建築升級時，如果分區允許，則建造其自身設計的下一級。"
 }

@@ -27,8 +27,6 @@ export function parseZones(json: string): ZoneEntry[] {
     zones.forEach((z) => {
       z.def.setbacks = z.def.setbacks ?? [];
       z.def.fronts = z.def.fronts ?? [];
-      z.def.variety = z.def.variety ?? true;
-      z.def.fairDepth = z.def.fairDepth ?? true;
     });
     return zones;
   } catch {

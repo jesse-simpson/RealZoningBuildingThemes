@@ -243,7 +243,7 @@
   "List.PacksSome": "{n} fonti personalizzate",
   "List.PacksClear": "Cancella",
   "Rules.Variety": "Mescola progetti simili",
-  "Rules.VarietyTip": "Ogni lotto riceve un progetto scelto a caso tra quelli entro il 10% dal migliore, invece che sempre il migliore (come fa il gioco, che ripete pochi progetti).",
+  "Rules.VarietyTip": "Ogni lotto riceve un progetto scelto a caso tra quelli vicini al punteggio migliore (entro il margine di mescolanza), invece di sempre il migliore (il metodo del gioco, che ripete pochi progetti).",
   "Rules.FairDepth": "Profondità equa",
   "Rules.FairDepthTip": "Un progetto profondo una cella meno del lotto ottiene il credito per la cella dietro. Il gioco non lo dà, quindi sui lotti profondi 6 mette i progetti da 5 sotto quelli da 4.",
   "Rules.Density": "Densità",
@@ -255,5 +255,9 @@
   "Why.TooSparse": "Troppo rado ({d} abitazioni/acro)",
   "Why.TooDense": "Troppo denso ({d} abitazioni/acro)",
   "Options.MinDemand": "Domanda minima",
-  "Options.MinDemandDesc": "Gli edifici crescono nelle zone personalizzate solo finché la barra della domanda del loro tipo è almeno a questo livello: residenziale bassa, media o alta, commerciale, industriale o uffici. Le zone del gioco non sono interessate. 0 = regola del gioco (qualsiasi domanda sopra zero)."
+  "Options.MinDemandDesc": "Gli edifici crescono nelle zone personalizzate solo finché la barra della domanda del loro tipo è almeno a questo livello: residenziale bassa, media o alta, commerciale, industriale o uffici. Le zone del gioco non sono interessate. 0 = regola del gioco (qualsiasi domanda sopra zero).",
+  "Options.GroupGrowth": "Crescita nelle zone personalizzate",
+  "Options.VarietyBand": "Margine di mescolanza",
+  "Options.VarietyBandDesc": "Quanto vicino al punteggio migliore deve essere un progetto per essere estratto. Più ampio mescola più progetti, anche alcuni meno adatti al lotto.",
+  "Options.PreferSameDesc": "Quando un edificio sale di livello, costruisci il livello successivo del suo stesso progetto se la zona lo consente."
 }
