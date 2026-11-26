@@ -245,7 +245,7 @@
   "Rules.Variety": "Mezclar diseños parecidos",
   "Rules.VarietyTip": "Cada parcela recibe un diseño al azar entre los que puntúan cerca del mejor (dentro del margen de mezcla), en lugar de siempre el mejor (el método del juego, que repite unos pocos diseños).",
   "Rules.FairDepth": "Profundidad justa",
-  "Rules.FairDepthTip": "Corrige una peculiaridad de la puntuación de parcelas del juego: un diseño exactamente una celda menos profundo que su parcela no recibe crédito por esa última celda, así que queda por debajo de diseños menos profundos (en parcelas de 6 de fondo, los diseños de 5 puntúan menos que los de 4). Con esto activado, esa celda cuenta como cualquier otra. Los demás diseños se puntúan como en el juego.",
+  "Rules.FairDepthTip": "El juego da a los edificios un crédito parcial por la profundidad vacía de la parcela detrás de ellos, pero no cuando el edificio tiene exactamente una celda menos de fondo que su parcela. Por eso, un edificio de 5 de fondo en una parcela de 6 puntúa menos que uno de 4. Este ajuste da a esa última celda el mismo crédito que a cualquier otra. Nada más cambia.",
   "Rules.Density": "Densidad",
   "Rules.DensityTip": "Solo edificios residenciales: viviendas por acre de su propia parcela, jardines incluidos (1 acre son unas 0,4 ha, o 63 celdas). Cada nivel se evalúa por separado, así que un máximo también impide subir de nivel por encima de él. En el nivel 1, las casas aisladas tienen de 3 a 16, las adosadas unas 63 y la alta densidad unas 380.",
   "Density.Range": "De {min} a {max} viviendas/acre",

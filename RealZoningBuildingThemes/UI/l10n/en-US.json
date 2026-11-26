@@ -245,7 +245,7 @@
   "Rules.Variety": "Mix similar designs",
   "Rules.VarietyTip": "Each lot grows a design drawn at random from those scoring close to the best (within the mix range), instead of always the best one (the game's way, which repeats a few designs).",
   "Rules.FairDepth": "Fair lot depth",
-  "Rules.FairDepthTip": "Fixes one quirk in the game's lot scoring: a design exactly one cell shallower than its lot gets no credit for that last cell, so it ranks below shallower designs (on 6-deep lots, 5-deep designs score below 4-deep ones). With this on, that cell counts like any other. All other designs are scored as in the game.",
+  "Rules.FairDepthTip": "The game gives buildings partial credit for empty lot depth behind them, but not when a building is exactly one cell shallower than its lot. A 5-deep building on a 6-deep lot therefore scores lower than a 4-deep one. This setting gives that last cell the same credit as any other. Nothing else changes.",
   "Rules.Density": "Density",
   "Rules.DensityTip": "Residential buildings only: homes per acre of the building's own lot, yards included (1 acre is about 0.4 ha, or 63 cells). Each level is judged on its own, so a maximum also stops buildings from levelling up past it. At level 1, detached houses are about 3 to 16, row houses about 63 and high density about 380.",
   "Density.Range": "{min} to {max} homes/acre",
