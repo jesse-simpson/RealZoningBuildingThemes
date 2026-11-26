@@ -295,8 +295,8 @@ namespace RealZoningBuildingThemes.Zones
             {
                 m_LoggedFastSpawn = fastSpawn;
                 Mod.log.Info(fastSpawn
-                    ? "Spawn: the game's fast-spawn debug switch was turned on (developer mode or another mod); every zone now grows regardless of demand, and the minimum demand option does not apply."
-                    : "Spawn: the game's fast-spawn debug switch was turned off; demand applies again.");
+                    ? "Spawn: the game's fast-spawn debug switch was turned on (developer mode or another mod); zones grow regardless of the game's demand rule; the minimum demand option still applies in custom zones."
+                    : "Spawn: the game's fast-spawn debug switch was turned off; the game's demand rule applies again.");
             }
             int3 residentialDemand = m_ResidentialDemandSystem.buildingDemand;
             bool spawnResidential = fastSpawn || (residentialDemand.x + residentialDemand.y + residentialDemand.z) / 3 > 0;
@@ -307,7 +307,8 @@ namespace RealZoningBuildingThemes.Zones
             // Custom zones can ask for more than the game's "above zero": a building grows in them
             // only while the demand bar of its own type (and residential density) is at least the
             // minimum set in Options. The game's own zones keep the game's rule.
-            float minBar = fastSpawn ? 0f : (Mod.Settings?.MinDemand ?? 0f) * 100f;
+            // It applies under fast spawn too: fast spawn skips the game's demand rule, not this one.
+            float minBar = (Mod.Settings?.MinDemand ?? 0f) * 100f;
             DemandBars bars = SmoothedBars();
             bool spawnCommercialOurs = spawnCommercial && bars.m_Commercial >= minBar;
 
