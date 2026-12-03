@@ -339,6 +339,7 @@ namespace RealZoningBuildingThemes.Zones
                 m_PrefabRefData = GetComponentLookup<PrefabRef>(true),
                 m_SpawnableData = GetComponentLookup<SpawnableBuildingData>(true),
                 m_SignatureData = GetComponentLookup<SignatureBuildingData>(true),
+                m_PlaceableZonedData = GetComponentLookup<PlaceableZonedBuildingData>(true),
                 m_Queue = queue.AsParallelWriter(),
             };
 
@@ -553,6 +554,7 @@ namespace RealZoningBuildingThemes.Zones
             [ReadOnly] public ComponentLookup<PrefabRef> m_PrefabRefData;
             [ReadOnly] public ComponentLookup<SpawnableBuildingData> m_SpawnableData;
             [ReadOnly] public ComponentLookup<SignatureBuildingData> m_SignatureData;
+            [ReadOnly] public ComponentLookup<PlaceableZonedBuildingData> m_PlaceableZonedData;
             public NativeQueue<Entity>.ParallelWriter m_Queue;
 
             public void Execute(int index)
@@ -564,6 +566,7 @@ namespace RealZoningBuildingThemes.Zones
                     m_PrefabRefData = m_PrefabRefData,
                     m_SpawnableData = m_SpawnableData,
                     m_SignatureData = m_SignatureData,
+                    m_PlaceableZonedData = m_PlaceableZonedData,
                     m_Queue = m_Queue,
                 };
                 m_SearchTree.Iterate(ref iterator);
@@ -576,6 +579,7 @@ namespace RealZoningBuildingThemes.Zones
                 public ComponentLookup<PrefabRef> m_PrefabRefData;
                 public ComponentLookup<SpawnableBuildingData> m_SpawnableData;
                 public ComponentLookup<SignatureBuildingData> m_SignatureData;
+                public ComponentLookup<PlaceableZonedBuildingData> m_PlaceableZonedData;
                 public NativeQueue<Entity>.ParallelWriter m_Queue;
 
                 public bool Intersect(QuadTreeBoundsXZ bounds)
@@ -591,7 +595,9 @@ namespace RealZoningBuildingThemes.Zones
                     }
 
                     Entity prefab = m_PrefabRefData[entity].m_Prefab;
-                    if (m_SpawnableData.HasComponent(prefab) && !m_SignatureData.HasComponent(prefab))
+                    // Like the game's own zone check since 1.7: placeable zoned buildings (signature
+                    // buildings among them) are placed, not grown, and are never checked.
+                    if (m_SpawnableData.HasComponent(prefab) && !m_SignatureData.HasComponent(prefab) && !m_PlaceableZonedData.HasComponent(prefab))
                     {
                         m_Queue.Enqueue(entity);
                     }

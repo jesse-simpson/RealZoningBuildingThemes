@@ -202,6 +202,7 @@ namespace RealZoningBuildingThemes.Zones
             if (!EntityManager.HasComponent<SpawnableBuildingData>(prefab) ||
                 !EntityManager.HasComponent<BuildingData>(prefab) ||
                 EntityManager.HasComponent<SignatureBuildingData>(prefab) ||
+                EntityManager.HasComponent<PlaceableZonedBuildingData>(prefab) ||
                 PlopCompat.IsPlopped(EntityManager, building))
             {
                 return false;

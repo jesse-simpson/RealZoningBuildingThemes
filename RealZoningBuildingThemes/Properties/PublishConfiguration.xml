@@ -65,7 +65,7 @@ This mod is released under the MIT License.
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/real-zoning-building-themes.1949785/" />
 	<!--Version of the mod-->
-	<ModVersion Value="1.1.0" />
+	<ModVersion Value="1.1.1" />
 	<!--Recommended version of the base game to use the mod-->
 	<GameVersion Value="1.6.*" />
 	<!--Dependency for the mod, can be set multiple times-->
@@ -74,6 +74,10 @@ This mod is released under the MIT License.
 	<RequiredDLC Value="" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 	<ChangeLog>
+**1.1.1**
+- Updated for game version 1.7.
+- Buildings that can only be placed from the asset menu (new in 1.7) are no longer listed in the zone panel or checked in custom zones.
+
 **1.1.0**
 - Added residential density rule (homes per acre).
 - Added front setback rule.

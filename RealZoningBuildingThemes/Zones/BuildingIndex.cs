@@ -135,7 +135,9 @@ namespace RealZoningBuildingThemes.Zones
             prefabs.TryGetPrefab(entity, out PrefabBase prefab);
             info.Name = prefab != null ? prefab.name : prefabs.GetPrefabName(entity);
             info.Family = s_Level.Replace(info.Name, string.Empty);
-            info.Signature = em.HasComponent<SignatureBuildingData>(entity);
+            // Signature buildings, and since game 1.7 any placeable zoned building (placed with the
+            // asset menu, never grown from zoning; signature buildings are a kind of it), stay out.
+            info.Signature = em.HasComponent<SignatureBuildingData>(entity) || em.HasComponent<PlaceableZonedBuildingData>(entity);
 
             if (prefab != null && prefab.TryGet(out AssetPackItem packItem) && packItem.m_Packs != null)
             {
@@ -547,7 +549,7 @@ namespace RealZoningBuildingThemes.Zones
         /// <summary>For the log: the first rule a building fails in a zone (mirrors <see cref="Matches"/>).</summary>
         public static string Explain(ZoneDefinition zone, BuildingInfo b)
         {
-            if (b.Signature) return "signature building";
+            if (b.Signature) return "signature or placed-only building";
             if (zone.Exclude.Contains(b.Name) || zone.Exclude.Contains(b.Family)) return "excluded by hand";
             if (zone.Include.Contains(b.Name) || zone.Include.Contains(b.Family)) return "added by hand (allowed)";
             if (zone.Uses.Count > 0 && !zone.Uses.Contains(b.Use)) return $"use is {b.Use}";
