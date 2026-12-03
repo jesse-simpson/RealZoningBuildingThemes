@@ -77,6 +77,7 @@ This mod is released under the MIT License.
 **1.1.2**
 - Fixed memory warnings in the game log around saves.
 - Zone panel: buildings without a picture show the placeholder right away.
+- New option (Options > Zone panel): tooltips in the building list, off by default. Turn it on if you want them; leave it off if the game crashes while you scroll the list.
 
 **1.1.1**
 - Updated for game version 1.7.

@@ -33,7 +33,6 @@ namespace RealZoningBuildingThemes.Systems
         private ValueBinding<string> m_Zones;
         private ValueBinding<string> m_Buildings;
         private ValueBinding<string> m_Notice;
-        private ValueBinding<bool> m_ShowPictures;
         private ValueBinding<bool> m_ListTooltips;
         private RezoneSystem m_Rezone;
         private int m_SentNoticeVersion;
@@ -63,8 +62,7 @@ namespace RealZoningBuildingThemes.Systems
             AddBinding(new TriggerBinding<string>(Group, "restoreZone", RestoreZone));
             AddBinding(new TriggerBinding<string>(Group, "deleteZone", DeleteZone));
             AddBinding(m_TogglePanel = new ValueBinding<int>(Group, "togglePanel", 0));
-            AddBinding(m_ShowPictures = new ValueBinding<bool>(Group, "showPictures", true));
-            AddBinding(m_ListTooltips = new ValueBinding<bool>(Group, "listTooltips", true));
+            AddBinding(m_ListTooltips = new ValueBinding<bool>(Group, "listTooltips", false));
         }
 
         /// <summary>A copy of the zone (rules, hand-picks, base), created in the game at once.</summary>
@@ -267,8 +265,7 @@ namespace RealZoningBuildingThemes.Systems
         {
             base.OnUpdate();
             CheckHotkey();
-            m_ShowPictures.Update(Mod.Settings?.PanelPictures ?? true);
-            m_ListTooltips.Update(Mod.Settings?.ListTooltips ?? true);
+            m_ListTooltips.Update(Mod.Settings?.ListTooltips ?? false);
             if (m_AllowList.IndexVersion != m_SentIndexVersion)
             {
                 m_SentIndexVersion = m_AllowList.IndexVersion;

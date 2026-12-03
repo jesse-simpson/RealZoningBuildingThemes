@@ -104,19 +104,18 @@ namespace RealZoningBuildingThemes
             }
         }
 
-        /// <summary>Building pictures in the zone panel's building list.</summary>
+        /// <summary>
+        /// The game's tooltips in the building list (its filters and the rows' theme icons). Off by
+        /// default: with them off, scrolling the list in game 1.7 crashed less in testing.
+        /// </summary>
         [SettingsUISection(kSection, kPanelGroup)]
-        public bool PanelPictures { get; set; } = true;
-
-        /// <summary>The game's tooltips in the building list (its filters and the rows' theme icons).</summary>
-        [SettingsUISection(kSection, kPanelGroup)]
-        public bool ListTooltips { get; set; } = true;
+        public bool ListTooltips { get; set; } = false;
 
         public bool VarietyOff() => !Variety;
 
         /// <summary>The Growth options in one line, for the log.</summary>
         public string Describe() =>
-            $"minimum demand {MinDemand * 100f:0}%, mix similar designs {(Variety ? "on" : "off")}, mix range {VarietyBand * 100f:0}%, fair lot depth {(FairDepth ? "on" : "off")}, prefer same design {(PreferSameDesign ? "on" : "off")}; zone panel: building pictures {(PanelPictures ? "on" : "off")}, list tooltips {(ListTooltips ? "on" : "off")}";
+            $"minimum demand {MinDemand * 100f:0}%, mix similar designs {(Variety ? "on" : "off")}, mix range {VarietyBand * 100f:0}%, fair lot depth {(FairDepth ? "on" : "off")}, prefer same design {(PreferSameDesign ? "on" : "off")}; building list tooltips {(ListTooltips ? "on" : "off")}";
 
 #if RZBT_DEV
         public override void Apply()
@@ -135,8 +134,7 @@ namespace RealZoningBuildingThemes
             VarietyBand = kDefaultVarietyBand;
             FairDepth = true;
             PreferSameDesign = true;
-            PanelPictures = true;
-            ListTooltips = true;
+            ListTooltips = false;
         }
     }
 
@@ -158,10 +156,8 @@ namespace RealZoningBuildingThemes
                 { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kZonesGroup), "Uninstall" },
                 { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kHotkeyGroup), "Keyboard shortcut" },
                 { m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kPanelGroup), "Zone panel" },
-                { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PanelPictures)), "Building pictures in the zone panel" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PanelPictures)), "Show a picture of each building in the zone panel's building list." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.ListTooltips)), "Tooltips in the building list" },
-                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.ListTooltips)), "Show tooltips on the building list's filters and theme icons." },
+                { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.ListTooltips)), "Show tooltips on the building list's filters and theme icons. Leave off if the game crashes while you scroll the list." },
                 { m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Prepare for uninstall" },
                 { m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Turns this city's custom zones into game zones, so it loads safely without the mod. Do this in each city before uninstalling." },
                 { m_Setting.GetOptionWarningLocaleID(nameof(RealZoningSettings.PrepareUninstall)), "Turn every custom zone in this city into game zones? Each building keeps its own game zone, and empty lots get the custom zone's base zone. Save the city afterwards." },

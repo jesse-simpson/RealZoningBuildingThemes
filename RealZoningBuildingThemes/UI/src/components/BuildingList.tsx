@@ -7,7 +7,7 @@ import {
   ACTION_LABEL, ALL_ICON, Bldg, CUSTOM_ALL, CustomSource, Evaluation, PLACEHOLDER, STATUS_LABEL, Sign, Status, THEMES, USE_FILTERS, USE_SHORT, ZONE_TYPES, ZoneDef, evaluate, passesValue,
   actionLabel, prettyName, rowAction, sourceKind, sourceName, statusLabel, themeDef, themeName, useFilterName, useShortName, zoneTypeName,
 } from "model";
-import { listTooltips$, reportMissingThumb, showPictures$ } from "bindings";
+import { listTooltips$, reportMissingThumb } from "bindings";
 import { t, upper } from "i18n";
 import { TextInput, ToolButton, toolButtonTheme } from "vanilla";
 import { Checkbox, IconToggle, Picker, RangeStepper, Segmented, ValueFilter } from "./controls";
@@ -37,7 +37,6 @@ interface Props {
  */
 export const BuildingList = ({ zone, buildings, installed, sources, onChange }: Props) => {
   const { translate } = useLocalization();
-  const showPictures = useValue(showPictures$);
   const listTooltips = useValue(listTooltips$);
   // With tooltips off (Options > Zone panel), the element shows without the game's tooltip.
   const tip = (text: string, el: ReactElement) => (listTooltips ? <Tooltip tooltip={text}>{el}</Tooltip> : el);
@@ -266,7 +265,7 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
                 <Checkbox on={selected.has(b.name)} onChange={(v) => { const s = new Set(selected); v ? s.add(b.name) : s.delete(b.name); setSelected(s); }} />
               </span>
               <span className={styles.colThumb}>
-                {showPictures ? <img className={styles.thumb} src={brokenThumbs.has(b.name) ? PLACEHOLDER : b.thumb} onError={() => thumbFailed(b)} /> : null}
+                <img className={styles.thumb} src={brokenThumbs.has(b.name) ? PLACEHOLDER : b.thumb} onError={() => thumbFailed(b)} />
               </span>
               <span className={styles.colName}>
                 <span className={styles.name}>{displayName(b)}</span>

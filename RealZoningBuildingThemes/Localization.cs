@@ -106,8 +106,6 @@ namespace RealZoningBuildingThemes
             Map("Options.GroupZones", m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kZonesGroup));
             Map("Options.GroupHotkey", m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kHotkeyGroup));
             Map("Options.GroupPanel", m_Setting.GetOptionGroupLocaleID(RealZoningSettings.kPanelGroup));
-            Map("Options.PanelPictures", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PanelPictures)));
-            Map("Options.PanelPicturesDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.PanelPictures)));
             Map("Options.ListTooltips", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.ListTooltips)));
             Map("Options.ListTooltipsDesc", m_Setting.GetOptionDescLocaleID(nameof(RealZoningSettings.ListTooltips)));
             Map("Zones.Uninstall", m_Setting.GetOptionLabelLocaleID(nameof(RealZoningSettings.PrepareUninstall)));
