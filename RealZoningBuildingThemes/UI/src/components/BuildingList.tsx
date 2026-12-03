@@ -7,7 +7,7 @@ import {
   actionLabel, prettyName, rowAction, sourceKind, sourceName, statusLabel, themeDef, themeName, useFilterName, useShortName, zoneTypeName,
 } from "model";
 import { reportMissingThumb } from "bindings";
-import { t } from "i18n";
+import { t, upper } from "i18n";
 import { TextInput, ToolButton, toolButtonTheme } from "vanilla";
 import { Checkbox, IconToggle, Picker, RangeStepper, Segmented, ValueFilter } from "./controls";
 import searchIcon from "../images/search.svg";
@@ -135,7 +135,7 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
   return (
     <div className={styles.list}>
       <div className={styles.toolbar}>
-        <div className={styles.title}>{t("List.Title")}</div>
+        <div className={styles.title}>{upper(t("List.Title"))}</div>
         <div className={styles.titleCounts}>{t("List.Counts", { allowed: counts.rule + counts.manual, manual: counts.manual, excluded: counts.excluded })}</div>
         <div className={styles.flex} />
         <div className={styles.search}>
@@ -227,12 +227,12 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
       <div className={styles.header}>
         <span className={styles.colCheck} />
         <span className={styles.colThumb} />
-        <span className={styles.colName}>{t("List.ColBuilding")}</span>
-        <span className={styles.colTheme}>{t("List.ColTheme")}</span>
-        <span className={styles.colUse}>{t("List.ColUse")}</span>
-        <span className={styles.colLevel}>{t("List.ColLevel")}</span>
-        <span className={styles.colLot}>{t("List.ColLot")}</span>
-        <span className={styles.colHeight}>{t("List.ColHeight")}</span>
+        <span className={styles.colName}>{upper(t("List.ColBuilding"))}</span>
+        <span className={styles.colTheme}>{upper(t("List.ColTheme"))}</span>
+        <span className={styles.colUse}>{upper(t("List.ColUse"))}</span>
+        <span className={styles.colLevel}>{upper(t("List.ColLevel"))}</span>
+        <span className={styles.colLot}>{upper(t("List.ColLot"))}</span>
+        <span className={styles.colHeight}>{upper(t("List.ColHeight"))}</span>
         <span className={styles.colStatus}>
           <Picker
             flush

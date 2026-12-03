@@ -265,7 +265,6 @@
   font-family: var(--fontFamily);
   font-size: var(--fontSizeXS);
   font-weight: bold;
-  text-transform: uppercase;
 
   &:hover {
     background-color: var(--hoverColor);
@@ -278,7 +277,6 @@
   padding: 5rem 8rem;
   font-size: var(--fontSizeS);
   font-weight: normal;
-  text-transform: none;
   color: var(--textColor);
 }
 

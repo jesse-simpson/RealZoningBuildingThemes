@@ -101,7 +101,7 @@ export function parseBuildings(json: string): Bldg[] {
       setback: r[8] ?? null, // negative when the model overhangs the lot
       parking: r[9] === 1,
       signature: r[10] === 1,
-      thumb: r[11] ?? (data.thumb ? data.thumb.replace("{0}", r[0]) : PLACEHOLDER),
+      thumb: r[11] === "" ? PLACEHOLDER : r[11] ?? (data.thumb ? data.thumb.replace("{0}", r[0]) : PLACEHOLDER), // "": no picture
       zoneType: r[12] ?? "",
       origin: r[13] ?? "game",
       source: r[14] ?? "",

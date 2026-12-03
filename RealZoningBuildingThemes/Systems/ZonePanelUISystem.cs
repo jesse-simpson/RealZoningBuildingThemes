@@ -7,6 +7,7 @@ using Game.Input;
 using Game.Prefabs;
 using Game.SceneFlow;
 using Game.UI;
+using Game.UI.Thumbnails;
 using Newtonsoft.Json;
 using RealZoningBuildingThemes.Zones;
 using UnityEngine;
@@ -176,6 +177,58 @@ namespace RealZoningBuildingThemes.Systems
             }
         }
 
+        /// <summary>
+        /// The thumbnail for the panel's list, or null when the game has no picture for it. A
+        /// "thumbnail://" address is looked up in the game's thumbnail table here, the same lookup
+        /// the game makes when the address is requested, so the panel shows its placeholder instead
+        /// of requesting a picture that is not there.
+        /// </summary>
+        private string PanelThumbnail(Unity.Entities.Entity entity)
+        {
+            try
+            {
+                if (!m_PrefabSystem.TryGetPrefab(entity, out PrefabBase prefab))
+                {
+                    return null;
+                }
+
+                string url = ImageSystem.GetThumbnail(prefab);
+                ThumbnailCache cache = GameManager.instance?.thumbnailCache;
+                if (url == null || cache == null || !url.StartsWith("thumbnail://", StringComparison.Ordinal))
+                {
+                    return url;
+                }
+
+                ThumbnailCache.ThumbnailInfo info = cache.GetThumbnail(prefab, QueryInt(url, "width"), QueryInt(url, "height"));
+                return info != null && info.status != ThumbnailCache.Status.Unavailable ? url : null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>An integer from a URL's query ("width=128"), or 0 when absent, as the game reads it.</summary>
+        private static int QueryInt(string url, string key)
+        {
+            int q = url.IndexOf('?');
+            if (q < 0)
+            {
+                return 0;
+            }
+
+            foreach (string part in url.Substring(q + 1).Split('&'))
+            {
+                int eq = part.IndexOf('=');
+                if (eq > 0 && part.Substring(0, eq) == key && int.TryParse(part.Substring(eq + 1), out int value))
+                {
+                    return value;
+                }
+            }
+
+            return 0;
+        }
+
         private ValueBinding<int> m_TogglePanel;
         private ProxyAction m_ToggleAction;
 
@@ -317,7 +370,7 @@ namespace RealZoningBuildingThemes.Systems
         /// front setback (null without model data; negative when the model overhangs the lot's front),
         /// residential density in homes per acre of its lot (null for non-residential)]. Thumbnails usually share one
         /// pattern around the prefab name; then "thumb" holds that pattern with {0} for the name and
-        /// the per-row thumbnail is left empty.
+        /// the per-row thumbnail is left null. A building without a picture gets "" (the placeholder).
         /// </summary>
         private string BuildBuildings()
         {
@@ -325,20 +378,23 @@ namespace RealZoningBuildingThemes.Systems
             var thumbs = new string[index.Count];
             for (int i = 0; i < index.Count; i++)
             {
-                thumbs[i] = SafeThumbnail(index[i].Entity);
+                thumbs[i] = PanelThumbnail(index[i].Entity);
             }
 
+            // The shared pattern comes from the first building with a picture; buildings without
+            // one are sent as "" (the panel's placeholder) and do not break the pattern.
             string pattern = null;
-            if (index.Count > 0 && thumbs[0] != null)
+            int first = Array.FindIndex(thumbs, u => u != null);
+            if (first >= 0)
             {
-                int at = thumbs[0].IndexOf(index[0].Name, StringComparison.Ordinal);
+                int at = thumbs[first].IndexOf(index[first].Name, StringComparison.Ordinal);
                 if (at >= 0)
                 {
-                    string candidate = thumbs[0].Substring(0, at) + "{0}" + thumbs[0].Substring(at + index[0].Name.Length);
+                    string candidate = thumbs[first].Substring(0, at) + "{0}" + thumbs[first].Substring(at + index[first].Name.Length);
                     bool all = true;
                     for (int i = 0; i < index.Count && all; i++)
                     {
-                        all = thumbs[i] != null && thumbs[i] == candidate.Replace("{0}", index[i].Name);
+                        all = thumbs[i] == null || thumbs[i] == candidate.Replace("{0}", index[i].Name);
                     }
 
                     pattern = all ? candidate : null;
@@ -356,7 +412,7 @@ namespace RealZoningBuildingThemes.Systems
                     b.SetbackMin.HasValue ? (object)Math.Round(b.SetbackMin.Value, 2) : null,
                     b.Parking ? 1 : 0,
                     b.Signature ? 1 : 0,
-                    pattern != null ? null : thumbs[i],
+                    thumbs[i] == null ? string.Empty : pattern != null ? null : thumbs[i],
                     b.ZoneType,
                     b.Origin,
                     b.Source,

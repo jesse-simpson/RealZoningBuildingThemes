@@ -7,7 +7,7 @@ import {
   applyZone, buildingsJson$, createZone, deleteZone, duplicateZone, notice$, panelOpen$, parseZones, restoreZone, retireZone, ZoneEntry, zonesJson$,
 } from "bindings";
 import { Bldg, CustomSource, USE_GROUPS, ZoneDef, countChanges, customSources, evaluate, installedThemes, parseBuildings, useGroupName, useName } from "model";
-import { t, tn, useI18n } from "i18n";
+import { t, tn, upper, useI18n } from "i18n";
 import { TextInput } from "vanilla";
 import { Picker } from "./controls";
 import { RulesEditor } from "./RulesEditor";
@@ -68,7 +68,7 @@ export const ZonePanel = () => {
       <InputActionConsumer actions={{ Back: close }} ignoreFocusState />
       <div className={styles.titleBar}>
         <div className={styles.titleSpace} />
-        <div className={styles.title}>{t("Panel.Title")}</div>
+        <div className={styles.title}>{upper(t("Panel.Title"))}</div>
         <Tooltip tooltip={t("Panel.Close")}>
           <button className={styles.close} onClick={close}>
             <img src={closeIcon} />
@@ -128,17 +128,17 @@ const ZoneList = ({ zones, drafts, selectedId, onSelect }: { zones: ZoneEntry[];
   return (
     <div className={styles.zoneColumn}>
       <div className={styles.zoneColumnHeader}>
-        <div className={styles.columnHeader}>{t("Zones.Header", { n: active.length })}</div>
+        <div className={styles.columnHeader}>{upper(t("Zones.Header", { n: active.length }))}</div>
         <button className={styles.newZone} onClick={() => setCreating(!creating)}>
           {creating ? t("Common.Cancel") : t("Zones.New")}
         </button>
       </div>
       {creating ? (
         <div className={styles.creator}>
-          <div className={styles.creatorLabel}>{t("Zones.Name")}</div>
+          <div className={styles.creatorLabel}>{upper(t("Zones.Name"))}</div>
           <TextInput className={styles.textField} value={name} placeholder={t("Zones.NewName")} onChange={(e) => setName(e.target.value)} />
           <Tooltip tooltip={t("Zones.StartsAsTip")}>
-            <div className={styles.creatorLabel}>{t("Zones.StartsAs")}</div>
+            <div className={styles.creatorLabel}>{upper(t("Zones.StartsAs"))}</div>
           </Tooltip>
           <Picker plain className={styles.creatorPicker} value={use} options={useOptions()} onChange={setUse} />
           <button className={styles.createButton} onClick={create}>
@@ -160,7 +160,7 @@ const ZoneList = ({ zones, drafts, selectedId, onSelect }: { zones: ZoneEntry[];
         ))}
         {retired.length > 0 ? (
           <button className={styles.retiredHeader} onClick={() => setShowRetired(!showRetired)}>
-            {t("Zones.Retired", { n: retired.length })}
+            {upper(t("Zones.Retired", { n: retired.length }))}
             <img className={styles.customArrow} src={showRetired ? "Media/Glyphs/ThickStrokeArrowUp.svg" : "Media/Glyphs/ThickStrokeArrowDown.svg"} />
           </button>
         ) : null}

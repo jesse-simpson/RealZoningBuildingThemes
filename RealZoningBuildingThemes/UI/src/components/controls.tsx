@@ -11,7 +11,7 @@ import opEq from "../images/op_eq.svg";
 import opNe from "../images/op_ne.svg";
 import opGt from "../images/op_gt.svg";
 import opLt from "../images/op_lt.svg";
-import { t } from "i18n";
+import { t, upper } from "i18n";
 import styles from "./controls.module.scss";
 
 export const Chip = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) => (
@@ -120,7 +120,7 @@ export function Picker<T extends string>({ value, options, onChange, className, 
   return (
     <div className={classNames(styles.picker, className)}>
       <button className={classNames(styles.pickerButton, plain && styles.pickerButtonPlain, flush && styles.pickerButtonFlush)} onClick={() => setOpen(!open)}>
-        {label}
+        {plain ? label : upper(label)}
         <img className={styles.pickerArrow} src="Media/Glyphs/ThickStrokeArrowDown.svg" />
       </button>
       {open ? (

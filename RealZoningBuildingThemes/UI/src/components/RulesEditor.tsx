@@ -5,7 +5,7 @@ import {
   ALL_ICON, CUSTOM_ALL, CustomSource, THEME_ROWS, THEMES, USE_GROUPS, ZoneDef, customKey, customOn, selectedThemes, sourceName, themeName, themeRowName, useGroupName, useName, withThemes,
 } from "model";
 import { TextInput } from "vanilla";
-import { t } from "i18n";
+import { t, upper } from "i18n";
 import { Checkbox, Chip, IconToggle, RangeSlider, RangeStepper, Segmented, Stepper } from "./controls";
 import customIcon from "../images/custom.svg";
 import controls from "./controls.module.scss";
@@ -214,7 +214,7 @@ const heightText = (min?: number | null, max?: number | null) =>
 export const Section = ({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) => (
   <div className={styles.section}>
     <div className={styles.sectionHeader}>
-      <span>{title}</span>
+      <span>{upper(title)}</span>
       {aside ? <span className={styles.sectionAside}>{aside}</span> : null}
     </div>
     <div className={styles.sectionBody}>{children}</div>

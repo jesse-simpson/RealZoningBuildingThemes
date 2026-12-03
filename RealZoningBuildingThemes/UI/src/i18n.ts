@@ -32,3 +32,11 @@ export function t(key: string, vars?: Record<string, string | number>): string {
 export function tn(key: string, n: number, vars?: Record<string, string | number>): string {
   return t(n === 1 ? `${key}.One` : `${key}.Other`, { n, ...vars });
 }
+
+/**
+ * Capitals for headers and labels, written into the text here instead of with CSS
+ * text-transform, which makes the UI engine call back into the game for every redraw.
+ */
+export function upper(text: string): string {
+  return (text ?? "").toUpperCase();
+}

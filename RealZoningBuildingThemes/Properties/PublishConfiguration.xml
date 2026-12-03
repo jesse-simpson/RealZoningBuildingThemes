@@ -76,6 +76,7 @@ This mod is released under the MIT License.
 	<ChangeLog>
 **1.1.2**
 - Fixed memory warnings in the game log around saves.
+- Zone panel: buildings without a picture show the placeholder right away.
 
 **1.1.1**
 - Updated for game version 1.7.
