@@ -327,9 +327,11 @@ namespace RealZoningBuildingThemes.Zones
             NativeQuadTree<Entity, QuadTreeBoundsXZ> objects = m_ObjectSearch.GetStaticSearchTree(true, out JobHandle objectDeps);
             NativeQuadTree<Entity, Bounds2> zoneTree = m_ZoneSearch.GetSearchTree(true, out JobHandle zoneDeps);
 
-            var queue = new NativeQueue<Entity>(Allocator.TempJob);
-            m_Buildings = new NativeList<Entity>(Allocator.TempJob);
-            m_Results = new NativeQueue<Result>(Allocator.TempJob);
+            // Persistent, not TempJob: the results are read on the next update, and while the game
+            // saves no update runs for several frames, past TempJob's four-frame limit.
+            var queue = new NativeQueue<Entity>(Allocator.Persistent);
+            m_Buildings = new NativeList<Entity>(Allocator.Persistent);
+            m_Results = new NativeQueue<Result>(Allocator.Persistent);
 
             var find = new FindBuildingsJob
             {
