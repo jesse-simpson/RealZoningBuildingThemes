@@ -20,6 +20,9 @@ export interface ZoneEntry {
 
 export const zonesJson$ = bindValue<string>(GROUP, "zones", "[]");
 export const buildingsJson$ = bindValue<string>(GROUP, "buildings", '{"thumb":null,"rows":[]}');
+/** Options > Zone panel: building pictures in the list, and tooltips in the building list. */
+export const showPictures$ = bindValue<boolean>(GROUP, "showPictures", true);
+export const listTooltips$ = bindValue<boolean>(GROUP, "listTooltips", true);
 
 export function parseZones(json: string): ZoneEntry[] {
   try {

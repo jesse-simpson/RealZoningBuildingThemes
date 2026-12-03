@@ -1,12 +1,13 @@
-import { useMemo, useState } from "react";
+import { ReactElement, useMemo, useState } from "react";
 import classNames from "classnames";
 import { Scrollable, Tooltip } from "cs2/ui";
+import { useValue } from "cs2/api";
 import { useLocalization } from "cs2/l10n";
 import {
   ACTION_LABEL, ALL_ICON, Bldg, CUSTOM_ALL, CustomSource, Evaluation, PLACEHOLDER, STATUS_LABEL, Sign, Status, THEMES, USE_FILTERS, USE_SHORT, ZONE_TYPES, ZoneDef, evaluate, passesValue,
   actionLabel, prettyName, rowAction, sourceKind, sourceName, statusLabel, themeDef, themeName, useFilterName, useShortName, zoneTypeName,
 } from "model";
-import { reportMissingThumb } from "bindings";
+import { listTooltips$, reportMissingThumb, showPictures$ } from "bindings";
 import { t, upper } from "i18n";
 import { TextInput, ToolButton, toolButtonTheme } from "vanilla";
 import { Checkbox, IconToggle, Picker, RangeStepper, Segmented, ValueFilter } from "./controls";
@@ -36,6 +37,10 @@ interface Props {
  */
 export const BuildingList = ({ zone, buildings, installed, sources, onChange }: Props) => {
   const { translate } = useLocalization();
+  const showPictures = useValue(showPictures$);
+  const listTooltips = useValue(listTooltips$);
+  // With tooltips off (Options > Zone panel), the element shows without the game's tooltip.
+  const tip = (text: string, el: ReactElement) => (listTooltips ? <Tooltip tooltip={text}>{el}</Tooltip> : el);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<"all" | Status>("all");
   const [useFilter, setUseFilter] = useState("all");
@@ -156,7 +161,7 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
                 className={classNames(tb.button, styles.zoneTypeButton)}
                 src={icon}
                 selected={zoneType === k}
-                tooltip={k === "" ? zoneTypeName(k) : t("List.ZoneTypeTip", { type: zoneTypeName(k) })}
+                tooltip={listTooltips ? (k === "" ? zoneTypeName(k) : t("List.ZoneTypeTip", { type: zoneTypeName(k) })) : undefined}
                 onSelect={() => { setZoneType(k); resetPaging(); }}
               />
             ))}
@@ -165,24 +170,24 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
         <div className={styles.filterRow}>
           <div className={styles.filterLabel}>{t("List.Theme")}</div>
           <div className={styles.themeFilters}>
-            <IconToggle on={themeFilter.length === 0 && packFilter.length === 0} isAll src={ALL_ICON} label={t("List.AllThemes")} onClick={() => { setThemeFilter([]); setPackFilter([]); resetPaging(); }} />
+            <IconToggle on={themeFilter.length === 0 && packFilter.length === 0} isAll src={ALL_ICON} label={listTooltips ? t("List.AllThemes") : ""} onClick={() => { setThemeFilter([]); setPackFilter([]); resetPaging(); }} />
             {visibleThemes.map((th, i) => (
               <div key={th.key} className={classNames(styles.themeFilterItem, i > 0 && visibleThemes[i - 1].row !== th.row && styles.themeSep)}>
                 <IconToggle
                   on={themeFilter.includes(th.key)}
                   src={th.icon}
-                  label={th.full ? themeName(th.key) : ""}
+                  label={listTooltips && th.full ? themeName(th.key) : ""}
                   onClick={() => toggleTheme(th.key)}
                 />
               </div>
             ))}
             {sources.length > 0 ? (
-              <Tooltip tooltip={t("List.PacksTip")}>
+              tip(t("List.PacksTip"),
                 <button className={classNames(zoneStyles.customToggle, styles.packToggle, packFilter.length > 0 && styles.packToggleOn)} onClick={() => setPacksOpen(!packsOpen)}>
                   {packFilter.length === 0 ? t("List.PacksNone") : packFilter.length === 1 ? sourceName(packFilter[0]) : t("List.PacksSome", { n: packFilter.length })}
                   <img className={zoneStyles.customArrow} src={packsOpen ? "Media/Glyphs/ThickStrokeArrowUp.svg" : "Media/Glyphs/ThickStrokeArrowDown.svg"} />
                 </button>
-              </Tooltip>
+              )
             ) : null}
           </div>
         </div>
@@ -261,7 +266,7 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
                 <Checkbox on={selected.has(b.name)} onChange={(v) => { const s = new Set(selected); v ? s.add(b.name) : s.delete(b.name); setSelected(s); }} />
               </span>
               <span className={styles.colThumb}>
-                <img className={styles.thumb} src={brokenThumbs.has(b.name) ? PLACEHOLDER : b.thumb} onError={() => thumbFailed(b)} />
+                {showPictures ? <img className={styles.thumb} src={brokenThumbs.has(b.name) ? PLACEHOLDER : b.thumb} onError={() => thumbFailed(b)} /> : null}
               </span>
               <span className={styles.colName}>
                 <span className={styles.name}>{displayName(b)}</span>
@@ -269,13 +274,11 @@ export const BuildingList = ({ zone, buildings, installed, sources, onChange }: 
               </span>
               <span className={styles.colTheme}>
                 {b.origin === "custom" ? (
-                  <Tooltip tooltip={t("List.SourceTip", { kind: sourceKind(b.source), name: sourceName(b.source) }) + (b.modId ? t("List.ModId", { id: b.modId }) : "")}>
+                  tip(t("List.SourceTip", { kind: sourceKind(b.source), name: sourceName(b.source) }) + (b.modId ? t("List.ModId", { id: b.modId }) : ""),
                     <img className={styles.themeIcon} src={customIcon} />
-                  </Tooltip>
+                  )
                 ) : td ? (
-                  <Tooltip tooltip={themeName(td.key)}>
-                    <img className={styles.themeIcon} src={td.icon} />
-                  </Tooltip>
+                  tip(themeName(td.key), <img className={styles.themeIcon} src={td.icon} />)
                 ) : (
                   <span className={styles.themeCode}>{b.theme || "?"}</span>
                 )}
