@@ -343,9 +343,11 @@ namespace RealZoningBuildingThemes.Zones
             }
 #endif
 
-            var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
-            var commercialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
-            var industrialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.TempJob);
+            // Persistent, not TempJob: the queues are freed when the spawn job ends, and a burst
+            // of zoning work or a save can push that past TempJob's four-frame limit.
+            var residentialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.Persistent);
+            var commercialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.Persistent);
+            var industrialQ = new NativeQueue<ZoneSpawnSystem.SpawnLocation>(Allocator.Persistent);
             var preferences = m_PreferenceQuery.GetSingleton<ZonePreferenceData>();
 
             var ours = new EvaluateOurZones
